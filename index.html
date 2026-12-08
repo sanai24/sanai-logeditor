@@ -2,7 +2,7 @@
 
 <html lang="ko">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrKIB5biefm3a+1uZ6raduQh8VQEkfnvcFidcQez52w=' 'sha256-HcYfeu8raUwZNgHzGPHerK8q9k/eevgb0xldtXK6Xco=' 'sha256-1Q/cIGPwNSIp91hQLf7yZsBQkPL+HT4hWmpG1j0mXW8=' 'sha256-NknKzQ4wP3KRfiRFGJ+GxMnf9jwYasSQcLKgDEgVCiA='; script-src-attr 'none'; style-src 'unsafe-inline' https:; img-src https: http: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrKIB5biefm3a+1uZ6raduQh8VQEkfnvcFidcQez52w=' 'sha256-HcYfeu8raUwZNgHzGPHerK8q9k/eevgb0xldtXK6Xco=' 'sha256-1Q/cIGPwNSIp91hQLf7yZsBQkPL+HT4hWmpG1j0mXW8=' 'sha256-A+xJrmWEysSx4qQ0Zwf8CcOG/e8RzIuHhErC67/2bKM='; script-src-attr 'none'; style-src 'unsafe-inline' https:; img-src https: http: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -3746,6 +3746,36 @@ body.light-mode .excerptField input[type="text"],body.light-mode .excerptField i
 .excerptPageBar{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;}
 .excerptPageLabel{min-width:48px;text-align:center;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;}
 .excerptFooterActions{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;flex:0 0 auto;}
+/* v10.2.0: 발췌 창 보강(접는 섹션·문장 목록·프리셋·색 조합) */
+details.excerptSection>summary.excerptSectionTitle{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;margin-bottom:0;user-select:none;}
+details.excerptSection>summary.excerptSectionTitle::-webkit-details-marker{display:none;}
+details.excerptSection>summary.excerptSectionTitle::before{content:"▸";font-size:10px;color:var(--muted);transition:transform .12s ease;display:inline-block;width:10px;}
+details.excerptSection[open]>summary.excerptSectionTitle::before{transform:rotate(90deg);}
+details.excerptSection[open]>summary.excerptSectionTitle{margin-bottom:8px;}
+.excerptControls>.excerptIsolationNote+details.excerptSection{border-top:0;}
+.excerptSectionHint{margin-left:auto;font-size:9px;font-weight:600;color:var(--muted);}
+.excerptPresetGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
+.excerptPresetChip{height:30px;padding:0 8px;border:2px solid rgba(127,127,127,.2);border-radius:9px;font:800 11px/1.2 var(--sans);cursor:pointer;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.excerptPresetChip:hover{border-color:rgba(90,167,255,.8);transform:translateY(-1px);}
+.excerptPresetMine{margin-top:9px;padding-top:8px;border-top:1px dashed var(--border);display:flex;flex-direction:column;gap:2px;}
+.excerptEntryList{display:flex;flex-direction:column;gap:3px;max-height:190px;overflow:auto;padding-right:2px;}
+.excerptEntryRow{display:grid;grid-template-columns:16px minmax(0,1fr) 24px;gap:6px;align-items:center;padding:3px 5px;border:1px solid var(--border);border-radius:7px;font-size:10px;line-height:1.35;cursor:pointer;background:rgba(127,127,127,.04);}
+.excerptEntryRow input{margin:0;}
+.excerptEntryRow.is-off .excerptEntryText{opacity:.42;text-decoration:line-through;}
+.excerptEntryRow.has-break{border-top:2px solid #e66c9d;}
+.excerptEntryText{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--text);}
+.excerptEntryText b{margin-right:5px;}
+.excerptEntryBreak{width:24px;height:22px;padding:0;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--muted);font:700 12px/1 var(--sans);cursor:pointer;}
+.excerptEntryBreak:disabled{visibility:hidden;}
+.excerptEntryRow.has-break .excerptEntryBreak{border-color:#e66c9d;color:#e66c9d;background:rgba(230,108,157,.12);}
+.excerptPalette.is-mine{border-style:dashed;}
+.excerptPaletteDel{position:absolute;top:1px;right:3px;font:800 11px/1 var(--sans);color:var(--palette-text,#222);opacity:0;z-index:1;padding:1px 2px;}
+.excerptPalette.is-mine:hover .excerptPaletteDel{opacity:.85;}
+.excerptDateRow{grid-template-columns:minmax(0,1fr) auto;}
+.excerptDateRow .btn{height:30px;}
+.excerptResetRow{margin-top:12px;padding-top:10px;border-top:1px solid var(--border);}
+.excerptZipToggle{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--muted);white-space:nowrap;}
+.excerptZipToggle[hidden]{display:none!important;}
 
 /* footer image cropper */
 #excerptCropModal{z-index:18000;}
@@ -5456,11 +5486,11 @@ body > header{position:relative;z-index:60;}
 <body class="light-mode">
 <header>
 <div class="title">
-<h1 aria-label="사나이 Roll20 로그 편집기 v10.1.0">
+<h1 aria-label="사나이 Roll20 로그 편집기 v10.2.0">
 <span class="headerName" title="사나이 Roll20 로그 편집기">
 <span class="headerNameFull" aria-hidden="true">사나이 Roll20 로그 편집기</span><span class="headerNameCompact" aria-hidden="true">로그 편집기</span>
 </span>
-<span class="headerVersion">v10.1.0</span>
+<span class="headerVersion">v10.2.0</span>
 </h1>
 <div class="sub">Roll20·코코포리아 로그를 경량화해 티스토리 등에 가볍게 백업할 수 있는 다기능 편집기입니다.</div>
 </div>
@@ -6063,44 +6093,85 @@ body > header{position:relative;z-index:60;}
     <div class="modalBody">
       <div class="excerptModalGrid">
         <div class="excerptControls">
-          <div class="excerptIsolationNote"><b id="excerptSelectedSummary">선택 문장 0개</b> · 원래 로그 순서로 배치<br/>여기서 바꾼 설정은 PNG에만 반영되며 이 브라우저에 자동 저장됩니다. 원본·프리뷰 본문·최종 HTML은 변경하지 않습니다.</div>
+          <div class="excerptIsolationNote"><b id="excerptSelectedSummary">선택 문장 0개</b> · 원래 로그 순서로 배치<br/>설정은 PNG에만 반영되고 이 브라우저에 자동 저장됩니다. 원본·프리뷰·최종 HTML은 바뀌지 않습니다.</div>
 
-          <section class="excerptSection">
-            <div class="excerptSectionTitle">기본 설정</div>
-            <div class="excerptGrid2">
-              <label class="excerptField"><span>화면 비율</span><select id="excerptRatio"><option value="square">1:1 · 1080×1080</option><option value="portrait23">2:3 · 1080×1620</option><option value="portrait">4:5 · 1080×1350</option><option value="landscape43">4:3 · 1200×900</option><option value="landscape">16:9 · 1200×675</option></select></label>
-              <label class="excerptField"><span>본문·제목 정렬</span><select id="excerptTextAlign"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label>
-              <label class="excerptField excerptFieldWide"><span>타이틀(선택)</span><input id="excerptTitle" type="text" placeholder="예: 시나리오명"/></label>
-              <label class="excerptField excerptFieldWide"><span>서브타이틀(선택)</span><input id="excerptSession" type="text" placeholder="예: 2회차"/></label>
-              <div class="excerptInlineToggles excerptFieldWide"><label><input id="excerptShowTitle" type="checkbox" checked/>하단 제목 표시</label></div>
-              <div class="excerptGrid2 excerptFieldWide excerptConditional" id="excerptTitleSizeWrap">
-                <label class="excerptField"><span>타이틀 크기 (px)</span><div class="excerptRangeRow"><input id="excerptTitleSize" type="range" min="20" max="90" step="1" value="46"/><input id="excerptTitleSizeNumber" type="number" min="16" max="140" step="1" value="46"/></div></label>
-                <label class="excerptField"><span>서브타이틀 크기 (px)</span><div class="excerptRangeRow"><input id="excerptSubtitleSize" type="range" min="12" max="50" step="1" value="21"/><input id="excerptSubtitleSizeNumber" type="number" min="10" max="80" step="1" value="21"/></div></label>
+          <details class="excerptSection" data-section="display" open>
+            <summary class="excerptSectionTitle">표시 요소</summary>
+            <div class="excerptInlineToggles">
+              <label><input id="excerptShowSpeaker" type="checkbox"/>화자명</label>
+              <label><input id="excerptShowAvatar" type="checkbox"/>아이콘·아바타</label>
+              <label><input id="excerptShowDivider" type="checkbox"/>블록 구분선</label>
+              <label title="다음 화자 또는 desc가 나오기 전까지 이어진 메시지를 한 문단으로 묶습니다."><input id="excerptGroupSame" type="checkbox" checked/>연속 메시지 묶기</label>
+              <label title="띄엄띄엄 고른 문장 사이에 ⋯ 표시를 넣어 끊긴 곳을 보여줍니다."><input id="excerptGapMarker" type="checkbox"/>건너뛴 곳에 ⋯</label>
+            </div>
+            <div class="excerptImageAdjust excerptConditional" id="excerptSpeakerOptions" hidden>
+              <div class="excerptGrid2">
+                <label class="excerptField" id="excerptSpeakerLayoutWrap"><span>화자명 위치</span><select id="excerptSpeakerLayout"><option value="above">본문 위 줄</option><option value="inline">이름: 본문 (한 줄)</option></select></label>
+                <label class="excerptField excerptConditional" id="excerptSpeakerColorWrap"><span>화자명 색상</span><select id="excerptSpeakerColorMode"><option value="body">본문색 따라가기</option><option value="character">캐릭터 설정색</option><option value="accent">강조색</option></select></label>
+                <label class="excerptField excerptFieldWide" id="excerptSpeakerGapWrap"><span>화자와 본문 간격 (px)</span><div class="excerptRangeRow"><input id="excerptSpeakerGap" type="range" min="0" max="40" step="1" value="8"/><input id="excerptSpeakerGapNumber" type="number" min="0" max="80" step="1" value="8"/></div></label>
               </div>
             </div>
-            <div class="excerptSubActions"><button class="btn tiny" id="btnExcerptReset" type="button" title="발췌 이미지 설정과 업로드 이미지를 초기 상태로 되돌립니다.">발췌 설정 기본값으로</button></div>
-          </section>
+          </details>
 
-          <section class="excerptSection">
-            <div class="excerptSectionTitle">텍스트</div>
+          <details class="excerptSection" data-section="list" open>
+            <summary class="excerptSectionTitle">선택한 문장 <span class="excerptSectionHint">체크 해제로 빼기 · ↵로 새 장</span></summary>
+            <div class="excerptEntryList" id="excerptEntryList"></div>
+          </details>
+
+          <details class="excerptSection" data-section="preset" open>
+            <summary class="excerptSectionTitle">프리셋</summary>
+            <div class="excerptPresetGrid" id="excerptPresetGrid" aria-label="기본 프리셋"></div>
+            <div class="excerptPresetMine">
+              <label class="excerptField"><span>내 프리셋 (고르면 바로 적용)</span><select id="excerptMyPreset"><option value="">— 저장한 프리셋 —</option></select></label>
+              <div class="excerptSubActions">
+                <button class="btn tiny primary" id="btnExcerptPresetSave" type="button" title="지금 설정을 새 프리셋으로 저장합니다.">새로 저장</button>
+                <button class="btn tiny" id="btnExcerptPresetOverwrite" type="button" title="고른 프리셋을 지금 설정으로 덮어씁니다.">덮어쓰기</button>
+                <button class="btn tiny" id="btnExcerptPresetRename" type="button">이름 바꾸기</button>
+                <button class="btn tiny danger" id="btnExcerptPresetDelete" type="button">삭제</button>
+              </div>
+              <div class="excerptSubActions">
+                <button class="btn tiny" id="btnExcerptPresetUndo" type="button" title="마지막 프리셋을 고르기 전 설정으로 돌아갑니다." disabled>적용 전으로</button>
+                <button class="btn tiny" id="btnExcerptPresetExport" type="button" title="내 프리셋을 파일로 저장합니다.">파일로 내보내기</button>
+                <button class="btn tiny" id="btnExcerptPresetImport" type="button">파일 가져오기</button>
+                <input id="excerptPresetFile" type="file" accept=".json,application/json" hidden/>
+              </div>
+              <div class="excerptInlineToggles"><label title="배경·하단 이미지를 프리셋과 내보낸 파일에 함께 담습니다. 이미지가 크면 저장 공간을 많이 씁니다."><input id="excerptPresetWithImages" type="checkbox"/>이미지도 함께 저장</label></div>
+            </div>
+          </details>
+
+          <details class="excerptSection" data-section="text" open>
+            <summary class="excerptSectionTitle">텍스트</summary>
             <div class="excerptGrid2">
               <label class="excerptField"><span>글꼴</span><select id="excerptFont"><option value="preview">현재 프리뷰 본문 폰트</option><option value="system">기본 고딕</option><option value="pretendard">Pretendard</option><option value="notoSans">Noto Sans KR</option><option value="notoSerif">Noto Serif KR</option><option value="nanumMyeongjo">나눔명조</option><option value="kopubBatang" selected>KoPub 바탕</option><option value="maruBuri">마루 부리</option><option value="custom">직접 입력</option></select></label>
               <label class="excerptField"><span>본문 굵기</span><select id="excerptFontWeight"><option value="400">보통 · 400</option><option value="500">중간 · 500</option><option value="600">반굵게 · 600</option><option value="700">굵게 · 700</option></select></label>
               <label class="excerptField excerptFieldWide excerptHidden" id="excerptCustomFontWrap"><span>font-family 이름</span><input id="excerptCustomFont" type="text" placeholder="예: Eulyoo1945"/></label>
+              <label class="excerptField"><span>본문·제목 정렬</span><select id="excerptTextAlign"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label>
               <label class="excerptField"><span>글자 크기 (px)</span><div class="excerptRangeRow"><input id="excerptFontSize" type="range" min="20" max="80" step="1" value="40"/><input id="excerptFontSizeNumber" type="number" min="16" max="120" step="1" value="40"/></div></label>
               <label class="excerptField"><span>줄 간격</span><div class="excerptRangeRow"><input id="excerptLineHeight" type="range" min="1" max="2.5" step="0.05" value="1.5"/><input id="excerptLineHeightNumber" type="number" min="0.8" max="3" step="0.05" value="1.5"/></div></label>
               <label class="excerptField"><span>문단 간격 (px)</span><div class="excerptRangeRow"><input id="excerptParagraphGap" type="range" min="0" max="200" step="2" value="50"/><input id="excerptParagraphGapNumber" type="number" min="0" max="300" step="2" value="50"/></div></label>
               <label class="excerptField"><span>바깥 여백 (px)</span><div class="excerptRangeRow"><input id="excerptPadding" type="range" min="20" max="200" step="2" value="90"/><input id="excerptPaddingNumber" type="number" min="0" max="300" step="2" value="90"/></div></label>
-              <label class="excerptField excerptFieldWide"><span>자간 (em)</span><div class="excerptRangeRow"><input id="excerptLetterSpacing" type="range" min="-0.1" max="0.2" step="0.01" value="-0.02"/><input id="excerptLetterSpacingNumber" type="number" min="-0.3" max="0.5" step="0.01" value="-0.02"/></div></label>
+              <label class="excerptField"><span>자간 (em)</span><div class="excerptRangeRow"><input id="excerptLetterSpacing" type="range" min="-0.1" max="0.2" step="0.01" value="-0.02"/><input id="excerptLetterSpacingNumber" type="number" min="-0.3" max="0.5" step="0.01" value="-0.02"/></div></label>
             </div>
             <div class="excerptInlineToggles" style="margin-top:8px;">
               <label title="문장 내부의 굵기·기울임·글자색을 가능한 범위에서 이미지에 반영합니다."><input id="excerptPreserveStyles" type="checkbox" checked/>본문 꾸밈 보존</label>
             </div>
-          </section>
+            <div class="excerptImageAdjust">
+              <div class="excerptGrid2">
+                <label class="excerptField"><span>대사(따옴표 안) 색</span><select id="excerptQuoteColorMode"><option value="none">본문과 같게</option><option value="accent">강조색</option><option value="custom">직접 고르기</option></select></label>
+                <label class="excerptField excerptConditional" id="excerptQuoteColorWrap"><span>대사 색</span><div class="excerptFieldRow"><input id="excerptQuoteColor" type="color" value="#B05A7A"/><input id="excerptQuoteHex" type="text" value="B05A7A" maxlength="8"/></div></label>
+                <label class="excerptField"><span>서술(desc·emote)</span><select id="excerptDescStyle"><option value="italic">기울임</option><option value="muted">기울임 + 흐리게</option><option value="mutedPlain">흐리게</option><option value="plain">본문과 같게</option></select></label>
+              </div>
+              <div class="excerptInlineToggles"><label><input id="excerptQuoteBold" type="checkbox"/>대사 굵게</label></div>
+            </div>
+          </details>
 
-          <section class="excerptSection">
-            <div class="excerptSectionTitle">배경·색상</div>
-            <div class="excerptGrid2">
+          <details class="excerptSection" data-section="color" open>
+            <summary class="excerptSectionTitle">배경·색상</summary>
+            <div class="excerptPaletteGrid" id="excerptPaletteGrid" aria-label="색상 조합"></div>
+            <div class="excerptSubActions">
+              <button class="btn tiny" id="btnExcerptPaletteSave" type="button" title="지금 고른 배경·본문·강조색을 색 조합 칩으로 저장합니다. 저장한 칩은 오른쪽 위 ×로 지웁니다.">＋ 내 색 저장</button>
+            </div>
+            <div class="excerptGrid2" style="margin-top:8px;">
               <label class="excerptField"><span>배경 방식</span><select id="excerptBgMode"><option value="solid">단색</option><option value="gradient" selected>그라데이션</option><option value="image">이미지</option></select></label>
               <div class="excerptField"><span>그라데이션 끝 방향</span><input id="excerptGradientAngle" type="hidden" value="45"/><div class="excerptDirectionGrid" id="excerptDirectionGrid">
                 <button type="button" data-angle="315" title="끝 방향: 왼쪽 위">↖</button><button type="button" data-angle="0" title="끝 방향: 위">↑</button><button type="button" class="active" data-angle="45" title="끝 방향: 오른쪽 위">↗</button>
@@ -6111,16 +6182,6 @@ body > header{position:relative;z-index:60;}
               <label class="excerptField"><span>끝 색상</span><div class="excerptFieldRow"><input id="excerptBgColor2" type="color" value="#E9E3F5"/><input id="excerptBgHex2" type="text" value="E9E3F5" maxlength="8"/></div></label>
               <label class="excerptField"><span>본문색</span><div class="excerptFieldRow"><input id="excerptTextColor" type="color" value="#25272D"/><input id="excerptTextHex" type="text" value="25272D" maxlength="8"/></div></label>
               <label class="excerptField"><span>강조색</span><div class="excerptFieldRow"><input id="excerptAccentColor" type="color" value="#6E78A8"/><input id="excerptAccentHex" type="text" value="6E78A8" maxlength="8"/></div></label>
-            </div>
-            <div class="excerptPaletteGrid" id="excerptPaletteGrid" aria-label="색상 조합">
-              <button class="excerptPalette active" type="button" data-short="Aa" data-name="크림·라벤더" data-bg1="#F7F4F0" data-bg2="#E9E3F5" data-text="#25272D" data-accent="#6E78A8" style="background:linear-gradient(45deg,#F7F4F0,#E9E3F5);--palette-text:#25272D" title="크림·라벤더"></button>
-              <button class="excerptPalette" type="button" data-short="Aa" data-name="파스텔 핑크·스카이블루" data-bg1="#F9DFEA" data-bg2="#DCEEFF" data-text="#2D3342" data-accent="#C85C8E" style="background:linear-gradient(45deg,#F9DFEA,#DCEEFF);--palette-text:#2D3342" title="파스텔 핑크·스카이블루"></button>
-              <button class="excerptPalette" type="button" data-short="Aa" data-name="피치·로즈" data-bg1="#FFF0E7" data-bg2="#F4D6E3" data-text="#3B2930" data-accent="#C7657F" style="background:linear-gradient(45deg,#FFF0E7,#F4D6E3);--palette-text:#3B2930" title="피치·로즈"></button>
-              <button class="excerptPalette" type="button" data-short="Aa" data-name="스카이·민트" data-bg1="#E7F5FF" data-bg2="#DCF4E8" data-text="#24363D" data-accent="#3B827A" style="background:linear-gradient(45deg,#E7F5FF,#DCF4E8);--palette-text:#24363D" title="스카이·민트"></button>
-              <button class="excerptPalette" type="button" data-short="Aa" data-name="네이비·바이올렛" data-bg1="#151A28" data-bg2="#392D50" data-text="#F3F2F8" data-accent="#D5A1D0" style="background:linear-gradient(45deg,#151A28,#392D50);--palette-text:#F3F2F8" title="네이비·바이올렛"></button>
-              <button class="excerptPalette" type="button" data-short="Aa" data-name="딥그린·블루그레이" data-bg1="#102724" data-bg2="#263A4A" data-text="#F1F8F5" data-accent="#80CDBC" style="background:linear-gradient(45deg,#102724,#263A4A);--palette-text:#F1F8F5" title="딥그린·블루그레이"></button>
-              <button class="excerptPalette" type="button" data-short="Aa" data-name="보라·녹색" data-bg1="#2D183F" data-bg2="#173C31" data-text="#F6F2F8" data-accent="#B9D977" style="background:linear-gradient(45deg,#2D183F,#173C31);--palette-text:#F6F2F8" title="어두운 보라·녹색"></button>
-              <button class="excerptPalette" type="button" data-short="Aa" data-name="차콜·그레이" data-bg1="#1B1D21" data-bg2="#34373D" data-text="#F3F4F6" data-accent="#B9BEC8" style="background:linear-gradient(45deg,#1B1D21,#34373D);--palette-text:#F3F4F6" title="차콜·그레이"></button>
             </div>
             <div class="excerptSubActions">
               <button class="btn tiny excerptHidden" id="btnExcerptBgUpload" type="button">배경 이미지 선택</button>
@@ -6139,11 +6200,46 @@ body > header{position:relative;z-index:60;}
               <div class="excerptInlineToggles"><label title="밝고 어두운 부분이 섞인 사진 위에서도 글자를 읽기 쉽게 합니다."><input id="excerptTextShadow" type="checkbox" checked/>텍스트 그림자</label></div>
               <div class="excerptSubActions"><button class="btn tiny excerptPositionBtn" id="btnExcerptBgPosition" type="button">캔버스에서 위치 조정</button><button class="btn tiny" id="btnExcerptBgCenter" type="button">위치 초기화</button></div>
             </div>
-          </section>
+          </details>
 
-          <section class="excerptSection">
-            <div class="excerptSectionTitle">하단 이미지</div>
-            <div class="excerptInlineToggles"><label><input id="excerptShowFooterImage" type="checkbox"/>사용자 이미지 표시</label></div>
+          <details class="excerptSection" data-section="deco">
+            <summary class="excerptSectionTitle">꾸밈</summary>
+            <div class="excerptGrid2">
+              <label class="excerptField"><span>본문 받침</span><select id="excerptCardMode"><option value="none">없음</option><option value="card">반투명 카드</option><option value="border">테두리</option><option value="double">이중 테두리</option></select></label>
+              <label class="excerptField excerptConditional" id="excerptCardOpacityWrap"><span>카드 진하기 (%)</span><div class="excerptRangeRow"><input id="excerptCardOpacity" type="range" min="5" max="95" step="5" value="55"/><input id="excerptCardOpacityNumber" type="number" min="0" max="100" step="5" value="55"/></div></label>
+              <label class="excerptField"><span>질감</span><select id="excerptTexture"><option value="none">없음</option><option value="noise">노이즈</option><option value="paper">종이</option><option value="dots">점 무늬</option><option value="lines">줄 노트</option><option value="grid">모눈</option></select></label>
+              <label class="excerptField excerptConditional" id="excerptTextureStrengthWrap"><span>질감 세기 (%)</span><div class="excerptRangeRow"><input id="excerptTextureStrength" type="range" min="5" max="100" step="5" value="35"/><input id="excerptTextureStrengthNumber" type="number" min="0" max="100" step="5" value="35"/></div></label>
+            </div>
+            <div class="excerptInlineToggles" style="margin-top:8px;">
+              <label><input id="excerptTopBar" type="checkbox" checked/>위쪽 강조색 띠</label>
+              <label title="첫 장 왼쪽 위에 큰 따옴표 장식을 넣습니다."><input id="excerptQuoteMark" type="checkbox"/>큰 따옴표 장식</label>
+            </div>
+          </details>
+
+          <details class="excerptSection" data-section="page" open>
+            <summary class="excerptSectionTitle">크기·장 나누기</summary>
+            <div class="excerptGrid2">
+              <label class="excerptField"><span>화면 비율</span><select id="excerptRatio"><option value="square">1:1 · 1080×1080</option><option value="portrait23">2:3 · 1080×1620</option><option value="portrait">4:5 · 1080×1350</option><option value="landscape43">4:3 · 1200×900</option><option value="landscape">16:9 · 1200×675</option><option value="auto">내용 맞춤 · 가로 1080, 세로로 길게</option></select></label>
+              <label class="excerptField"><span>장 번호</span><select id="excerptPageNumber"><option value="topRight">오른쪽 위</option><option value="bottomRight">오른쪽 아래</option><option value="bottomCenter">가운데 아래</option><option value="off">표시 안 함</option></select></label>
+            </div>
+            <div class="excerptInlineToggles" style="margin-top:8px;">
+              <label title="한 장에 다 들어가는 메시지는 중간에서 자르지 않고 통째로 다음 장으로 넘깁니다."><input id="excerptKeepTogether" type="checkbox"/>메시지 중간에서 자르지 않기</label>
+            </div>
+          </details>
+
+          <details class="excerptSection" data-section="footer">
+            <summary class="excerptSectionTitle">제목·하단 이미지</summary>
+            <div class="excerptGrid2">
+              <label class="excerptField excerptFieldWide"><span>타이틀(선택)</span><input id="excerptTitle" type="text" placeholder="예: 시나리오명"/></label>
+              <label class="excerptField excerptFieldWide"><span>서브타이틀(선택)</span><input id="excerptSession" type="text" placeholder="예: 2회차"/></label>
+              <label class="excerptField excerptFieldWide"><span>날짜(선택, 서브타이틀 옆에 붙음)</span><div class="excerptFieldRow excerptDateRow"><input id="excerptDate" type="text" placeholder="예: 2026.12.08"/><button class="btn tiny" id="btnExcerptDateToday" type="button">오늘</button></div></label>
+              <div class="excerptInlineToggles excerptFieldWide"><label><input id="excerptShowTitle" type="checkbox" checked/>하단 제목 표시</label></div>
+              <div class="excerptGrid2 excerptFieldWide excerptConditional" id="excerptTitleSizeWrap">
+                <label class="excerptField"><span>타이틀 크기 (px)</span><div class="excerptRangeRow"><input id="excerptTitleSize" type="range" min="20" max="90" step="1" value="46"/><input id="excerptTitleSizeNumber" type="number" min="16" max="140" step="1" value="46"/></div></label>
+                <label class="excerptField"><span>서브타이틀 크기 (px)</span><div class="excerptRangeRow"><input id="excerptSubtitleSize" type="range" min="12" max="50" step="1" value="21"/><input id="excerptSubtitleSizeNumber" type="number" min="10" max="80" step="1" value="21"/></div></label>
+              </div>
+            </div>
+            <div class="excerptInlineToggles" style="margin-top:10px;"><label><input id="excerptShowFooterImage" type="checkbox"/>하단 사용자 이미지 표시</label></div>
             <div class="excerptSubActions">
               <button class="btn tiny" id="btnExcerptFooterUpload" type="button">이미지 선택</button>
               <button class="btn tiny" id="btnExcerptFooterCrop" type="button" disabled>자르기·조정</button>
@@ -6158,25 +6254,9 @@ body > header{position:relative;z-index:60;}
                 <label class="excerptField excerptFieldWide"><span>투명도 (%)</span><div class="excerptRangeRow"><input id="excerptFooterOpacity" type="range" min="10" max="100" step="5" value="100"/><input id="excerptFooterOpacityNumber" type="number" min="0" max="100" step="5" value="100"/></div></label>
               </div>
             </div>
-          </section>
+          </details>
 
-          <section class="excerptSection">
-            <div class="excerptSectionTitle">표시 요소</div>
-            <div class="excerptInlineToggles">
-              <label><input id="excerptShowSpeaker" type="checkbox"/>화자명 표시</label>
-              <label><input id="excerptShowAvatar" type="checkbox"/>아이콘·아바타 표시</label>
-              <label><input id="excerptShowDivider" type="checkbox"/>블록 구분선 표시</label>
-              <label title="다음 화자 또는 desc가 나오기 전까지 이어진 메시지를 한 문단으로 묶습니다."><input id="excerptGroupSame" type="checkbox" checked/>연속 메시지 묶기</label>
-            </div>
-            <div class="excerptImageAdjust excerptConditional" id="excerptSpeakerOptions" hidden>
-              <div class="excerptGrid2">
-                <label class="excerptField excerptConditional" id="excerptSpeakerColorWrap"><span>화자명 색상</span><select id="excerptSpeakerColorMode"><option value="body">본문색 따라가기</option><option value="character">캐릭터 설정색</option><option value="accent">강조색</option></select></label>
-                <label class="excerptField" id="excerptSpeakerGapWrap"><span>화자와 본문 간격 (px)</span><div class="excerptRangeRow"><input id="excerptSpeakerGap" type="range" min="0" max="40" step="1" value="8"/><input id="excerptSpeakerGapNumber" type="number" min="0" max="80" step="1" value="8"/></div></label>
-              </div>
-            </div>
-            <div class="excerptInlineNote">기본적으로 본문만 출력합니다. 같은 대화 덩어리 안에는 줄 간격을, 화자·서술이 바뀌는 지점에는 문단 간격을 적용합니다.</div>
-          </section>
-
+          <div class="excerptSubActions excerptResetRow"><button class="btn tiny" id="btnExcerptReset" type="button" title="발췌 이미지 설정과 업로드 이미지를 초기 상태로 되돌립니다. 저장한 프리셋·색 조합은 그대로 둡니다.">발췌 설정 기본값으로</button></div>
         </div>
 
         <div class="excerptPreviewPane">
@@ -6188,8 +6268,10 @@ body > header{position:relative;z-index:60;}
             <button class="btn tiny" id="btnExcerptNextPage" type="button">다음 장 〉</button>
           </div>
           <div class="excerptFooterActions">
+            <button class="btn small" id="btnExcerptCopy" type="button" title="현재 장을 이미지로 복사합니다. 디스코드·트위터 등에 바로 붙여넣을 수 있어요.">클립보드 복사</button>
             <button class="btn small" id="btnExcerptDownloadCurrent" type="button">현재 장 PNG 저장</button>
-            <button class="btn small primary" id="btnExcerptDownloadAll" type="button">모든 장 PNG 저장</button>
+            <button class="btn small primary" id="btnExcerptDownloadAll" type="button">모든 장 저장</button>
+            <label class="excerptZipToggle" title="여러 장일 때 PNG를 ZIP 파일 하나로 묶어 받습니다."><input id="excerptZip" type="checkbox" checked/>ZIP으로 묶기</label>
           </div>
         </div>
       </div>
@@ -26698,8 +26780,20 @@ rleV10Init();
     cropRect:null,
     cropDrag:null,
     lastSelectionIndex:null,
-    remoteDrag:null
+    remoteDrag:null,
+    // v10.2.0
+    bgImageSrc:"",
+    footerImageSrc:"",
+    listIndices:[],
+    breaks:new Set(),
+    autoHeight:0,
+    presetUndo:null
   };
+  const PRESET_KEY = "rle_excerpt_presets_v1";
+  const PALETTE_KEY = "rle_excerpt_palettes_v1";
+  const SECTION_KEY = "rle_excerpt_sections_v1";
+  // 프리셋에 담지 않는 값(로그마다 달라지는 글자)
+  const CONTENT_KEYS = ["title","session","date"];
   const defaults = {
     ratio:"square",textAlign:"left",title:"",session:"",showTitle:true,titleSize:46,subtitleSize:21,
     font:"kopubBatang",customFont:"",fontWeight:400,fontSize:40,lineHeight:1.5,paragraphGap:50,padding:90,letterSpacing:-0.02,
@@ -26707,7 +26801,11 @@ rleV10Init();
     bgColor:"#F7F4F0",bgColor2:"#E9E3F5",textColor:"#25272D",accentColor:"#6E78A8",
     bgFit:"cover",bgScale:100,bgX:0,bgY:0,bgBrightness:0,textShadow:true,
     showFooterImage:false,footerPosition:"right",footerSize:18,footerOpacity:100,
-    showSpeaker:false,showAvatar:false,showDivider:false,groupSame:true,speakerColorMode:"body",speakerGap:8
+    showSpeaker:false,showAvatar:false,showDivider:false,groupSame:true,speakerColorMode:"body",speakerGap:8,
+    // v10.2.0
+    gapMarker:false,speakerLayout:"above",quoteColorMode:"none",quoteColor:"#B05A7A",quoteBold:false,descStyle:"italic",
+    cardMode:"none",cardOpacity:55,texture:"none",textureStrength:35,topBar:true,quoteMark:false,
+    pageNumber:"topRight",keepTogether:false,date:""
   };
   let settings = loadSettings();
 
@@ -27023,7 +27121,7 @@ rleV10Init();
         const prev = grouped[grouped.length-1];
         const adjacent = !!prev && entry.index === prev.lastIndex + 1;
         const generalFlow = adjacent && prev.type === "general" && entry.type === "general";
-        const continuesCurrentSpeaker = generalFlow && (!entry.speaker || entry.speaker === prev.speaker);
+        const continuesCurrentSpeaker = generalFlow && (!entry.speaker || entry.speaker === prev.speaker) && !state.breaks.has(entry.index);
         if(continuesCurrentSpeaker){
           prev.runs = normalizeRuns(prev.runs.concat([{text:"\n",bold:false,italic:false,color:""}],entry.runs));
           prev.text = prev.runs.map(run => run.text).join("").trim();
@@ -27077,7 +27175,18 @@ rleV10Init();
     const weight = style?.bold ? Math.min(900,Math.max(700,normal+200)) : normal;
     return italic + weight + " " + size + "px " + family;
   }
-  function richLines(ctx,runs,maxWidth,cfg,defaultItalic){
+  const QUOTE_PAIRS = {'"':'"',"\u201c":"\u201d","\u300c":"\u300d","\u300e":"\u300f"};
+  function mixHex(a,b,amount){
+    const pa=normalizedHex(a,"#000000"),pb=normalizedHex(b,"#FFFFFF");
+    const ch=(hex,i)=>parseInt(hex.slice(1+i*2,3+i*2),16);
+    return "#"+[0,1,2].map(i=>Math.round(ch(pa,i)*(1-amount)+ch(pb,i)*amount).toString(16).padStart(2,"0")).join("").toUpperCase();
+  }
+  function quoteColorFor(cfg){
+    if(cfg.quoteColorMode==="accent")return cfg.accentColor;
+    if(cfg.quoteColorMode==="custom")return normalizedHex(cfg.quoteColor,defaults.quoteColor);
+    return "";
+  }
+  function richLines(ctx,runs,maxWidth,cfg,defaultItalic,mutedColor=""){
     const lines = [];
     let line = {segments:[],width:0,hardBreak:false};
     function finish(hardBreak){
@@ -27092,13 +27201,26 @@ rleV10Init();
       }else line.segments.push({text:ch,width,bold:style.bold,italic:style.italic,color:style.color});
       line.width += width;
     }
+    // v10.2.0: 대사(따옴표 안)·서술 꾸밈. 따옴표 상태는 메시지 안에서 이어집니다.
+    const quoteColor=quoteColorFor(cfg),quoteOn=!!quoteColor||!!cfg.quoteBold;
+    let closing="";
+    const baseColor=mutedColor||cfg.textColor;
     runs.forEach(run => {
-      const style = cfg.preserveStyles
-        ? {bold:!!run.bold,italic:!!run.italic || defaultItalic,color:run.color || cfg.textColor}
-        : {bold:false,italic:!!defaultItalic,color:cfg.textColor};
-      ctx.font = canvasFont(style,cfg.fontSize,cfg.family,cfg.fontWeight);
+      const base = run.forced
+        ? {bold:!!run.bold,italic:!!run.italic,color:run.color || baseColor}
+        : cfg.preserveStyles
+        ? {bold:!!run.bold,italic:!!run.italic || defaultItalic,color:run.color || baseColor}
+        : {bold:false,italic:!!defaultItalic,color:baseColor};
       for(const ch of Array.from(run.text || "")){
         if(ch === "\n"){ finish(true); continue; }
+        let inQuote=false;
+        if(quoteOn&&!run.forced){
+          if(closing){inQuote=true;if(ch===closing)closing="";}
+          else if(QUOTE_PAIRS[ch]){closing=QUOTE_PAIRS[ch];inQuote=true;}
+        }
+        const style=inQuote?{bold:base.bold||!!cfg.quoteBold,italic:base.italic,color:(quoteColor&&(!cfg.preserveStyles||!run.color))?quoteColor:base.color}:base;
+        const font=canvasFont(style,cfg.fontSize,cfg.family,cfg.fontWeight);
+        if(ctx.font!==font)ctx.font=font;
         const width = ctx.measureText(ch).width + cfg.fontSize*cfg.letterSpacing;
         if(line.segments.length && line.width + width > maxWidth){ finish(false); }
         if(ch === " " && !line.segments.length) continue;
@@ -27111,17 +27233,20 @@ rleV10Init();
   }
   function dimensions(){
     const map = {square:[1080,1080],portrait23:[1080,1620],portrait:[1080,1350],landscape43:[1200,900],landscape:[1200,675]};
+    // v10.2.0: 내용 맞춤은 가로 1080에 세로를 내용 길이만큼(빌드 때 계산) 씁니다.
+    if(settings.ratio==="auto") return [1080,state.autoHeight||1080];
     return map[settings.ratio] || map.square;
   }
   function config(){
     const size = dimensions();
     return Object.assign({},settings,{width:size[0],height:size[1],family:selectedFontFamily()});
   }
+  function subtitleText(cfg){ return [cfg.session,cfg.date].map(v=>String(v||"").trim()).filter(Boolean).join(" · "); }
   function titleBlockHeight(cfg){
-    if(!cfg.showTitle || (!cfg.title && !cfg.session)) return 0;
+    if(!cfg.showTitle || (!cfg.title && !subtitleText(cfg))) return 0;
     let total=0;
     if(cfg.title) total+=Math.round(cfg.titleSize*1.22);
-    if(cfg.session) total+=Math.round(cfg.subtitleSize*1.35);
+    if(subtitleText(cfg)) total+=Math.round(cfg.subtitleSize*1.35);
     return total;
   }
   function footerImageMetrics(cfg){
@@ -27140,16 +27265,26 @@ rleV10Init();
     if(titleHeight&&image.height&&cfg.footerPosition==="center")return titleHeight+image.height+gap*2;
     return Math.max(titleHeight,image.height)+gap;
   }
+  // v10.2.0: 화자명을 '이름: 본문' 한 줄로 쓰면 머리 줄에는 아바타만 남습니다.
+  function speakerInHeader(cfg,entry){ return !!(cfg.showSpeaker && entry.speaker && cfg.speakerLayout!=="inline"); }
+  function avatarInHeader(cfg,entry){ return !!(cfg.showAvatar && (entry.avatar || entry.speaker)); }
   function entryLayout(ctx,entry,cfg,bodyWidth){
-    const hasHeader = (cfg.showSpeaker && entry.speaker) || (cfg.showAvatar && (entry.avatar || entry.speaker));
+    const hasAvatar=avatarInHeader(cfg,entry);
+    const hasSpeaker=speakerInHeader(cfg,entry);
+    const hasHeader = hasAvatar || hasSpeaker;
     const speakerSize = Math.max(19,Math.round(cfg.fontSize*.66));
     const avatarSize = Math.max(38,Math.round(cfg.fontSize*1.18));
-    const hasAvatar=cfg.showAvatar && (entry.avatar || entry.speaker);
-    const hasSpeaker=cfg.showSpeaker && entry.speaker;
     const headerHeight = hasHeader ? Math.max(hasAvatar?avatarSize:0,hasSpeaker?Math.round(speakerSize*1.2):0) : 0;
     const headerGap = hasHeader ? Math.max(0,cfg.speakerGap) : 0;
     const lineHeightPx = Math.round(cfg.fontSize*cfg.lineHeight);
-    const lines = richLines(ctx,entry.runs,bodyWidth,cfg,entry.type === "desc" || entry.type === "emote");
+    const isDesc = entry.type === "desc" || entry.type === "emote";
+    const italic = isDesc && (cfg.descStyle==="italic"||cfg.descStyle==="muted");
+    const muted = isDesc && (cfg.descStyle==="muted"||cfg.descStyle==="mutedPlain") ? mixHex(cfg.textColor,cfg.bgMode==="image"?"#808080":cfg.bgColor,.42) : "";
+    let runs = entry.runs;
+    if(cfg.showSpeaker && entry.speaker && cfg.speakerLayout==="inline"){
+      runs=[{text:entry.speaker+": ",bold:true,italic:false,color:speakerTextColor(entry,cfg),forced:true}].concat(runs);
+    }
+    const lines = richLines(ctx,runs,bodyWidth,cfg,italic,muted);
     return {entry,lines,headerHeight,headerGap,speakerSize,avatarSize,lineHeightPx};
   }
   function paginate(ctx,cfg){
@@ -27159,12 +27294,30 @@ rleV10Init();
     const capacity = Math.max(cfg.fontSize*3,endY-startY);
     const pages = [{rows:[],used:0}];
     const nextPage = () => { pages.push({rows:[],used:0}); return pages[pages.length-1]; };
+    const markerHeight = Math.round(cfg.fontSize*1.1)+cfg.paragraphGap;
     state.entries.forEach((entry,entryIndex) => {
       const layout = entryLayout(ctx,entry,cfg,bodyWidth);
+      const prevEntry = state.entries[entryIndex-1];
+      // v10.2.0: 목록에서 '여기서 새 장'을 누른 문장은 새 장에서 시작합니다.
+      if(state.breaks.has(entry.index) && pages[pages.length-1].rows.length) nextPage();
+      // v10.2.0: 띄엄띄엄 고른 문장 사이에 ⋯ 줄을 넣습니다(장 맨 위에는 넣지 않음).
+      if(cfg.gapMarker && prevEntry && entry.index !== prevEntry.lastIndex+1){
+        const page = pages[pages.length-1];
+        if(page.rows.length && capacity-page.used >= markerHeight+layout.lineHeightPx){
+          page.rows.push({marker:true,height:markerHeight,entryIndex:-1,lines:[],after:0});
+          page.used += markerHeight;
+        }
+      }
+      const fixed = layout.headerHeight + layout.headerGap;
+      // v10.2.0: 한 장에 통째로 들어가는 메시지는 중간에서 자르지 않고 다음 장으로 넘깁니다.
+      if(cfg.keepTogether){
+        const page = pages[pages.length-1];
+        const whole = fixed + layout.lines.length*layout.lineHeightPx + cfg.paragraphGap;
+        if(page.rows.length && whole <= capacity && page.used + whole > capacity) nextPage();
+      }
       let offset = 0;
       while(offset < layout.lines.length){
         let page = pages[pages.length-1];
-        const fixed = layout.headerHeight + layout.headerGap;
         let room = capacity-page.used-fixed-cfg.paragraphGap;
         let maxLines = Math.floor(room/layout.lineHeightPx);
         if(maxLines < 1 && page.rows.length){ page = nextPage(); room = capacity-fixed-cfg.paragraphGap; maxLines = Math.floor(room/layout.lineHeightPx); }
@@ -27182,12 +27335,14 @@ rleV10Init();
       }
     });
     pages.forEach(page => {
+      // 장 끝에 남은 ⋯ 줄은 지웁니다.
+      while(page.rows.length && page.rows[page.rows.length-1].marker){ page.used -= page.rows.pop().height; }
       page.rows.forEach((row,index) => {
         const next = page.rows[index+1];
-        row.divider = !!(cfg.showDivider && row.finalPart && next && next.entryIndex !== row.entryIndex);
+        row.divider = !!(cfg.showDivider && !row.marker && row.finalPart && next && !next.marker && next.entryIndex !== row.entryIndex);
       });
     });
-    return {pages,startY,endY,bodyWidth};
+    return {pages:pages.filter((page,index)=>page.rows.length||index===0),startY,endY,bodyWidth};
   }
 
   function loadImage(src,timeout=3500){
@@ -27239,6 +27394,72 @@ rleV10Init();
       ctx.fillStyle = gradient;
     }else ctx.fillStyle = cfg.bgColor;
     ctx.fillRect(0,0,cfg.width,cfg.height);
+  }
+  // v10.2.0: 질감·카드·장식
+  function hexLuma(hex){
+    const h=normalizedHex(hex,"#FFFFFF");const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+    return .2126*v[0]+.7152*v[1]+.0722*v[2];
+  }
+  function isDarkBackground(cfg){
+    if(cfg.bgMode==="image") return cfg.bgBrightness<0 || hexLuma(cfg.textColor)>.6;
+    const l=cfg.bgMode==="gradient"?(hexLuma(cfg.bgColor)+hexLuma(cfg.bgColor2))/2:hexLuma(cfg.bgColor);
+    return l<.45;
+  }
+  const texturePatterns = new Map();
+  function seededRandom(seed){ let x=seed>>>0||1; return ()=>{ x^=x<<13; x>>>=0; x^=x>>>17; x^=x<<5; x>>>=0; return x/4294967296; }; }
+  function texturePattern(ctx,type,dark,cfg){
+    const key=type+"|"+(dark?1:0)+"|"+(type==="lines"||type==="grid"?Math.round(cfg.fontSize*cfg.lineHeight):"");
+    if(!texturePatterns.has(key)){
+      const size=type==="lines"||type==="grid"?Math.max(16,Math.round(cfg.fontSize*cfg.lineHeight)):type==="dots"?28:160;
+      const tile=document.createElement("canvas");tile.width=size;tile.height=size;
+      const t=tile.getContext("2d"),rand=seededRandom(size*7919+type.length),ink=dark?"255,255,255":"0,0,0";
+      if(type==="noise"||type==="paper"){
+        const img=t.createImageData(size,size);
+        for(let i=0;i<img.data.length;i+=4){const v=rand();const on=type==="noise"?v:v*.6;img.data[i]=img.data[i+1]=img.data[i+2]=dark?255:0;img.data[i+3]=Math.round(on*on*(type==="noise"?70:45));}
+        t.putImageData(img,0,0);
+        if(type==="paper"){t.strokeStyle=`rgba(${ink},.07)`;t.lineWidth=1;for(let i=0;i<26;i++){const x=rand()*size,y=rand()*size,a=rand()*Math.PI,l=6+rand()*22;t.beginPath();t.moveTo(x,y);t.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);t.stroke();}}
+      }else if(type==="dots"){t.fillStyle=`rgba(${ink},.35)`;t.beginPath();t.arc(size/2,size/2,1.6,0,Math.PI*2);t.fill();}
+      else if(type==="lines"){t.fillStyle=`rgba(${ink},.28)`;t.fillRect(0,size-2,size,1.5);}
+      else if(type==="grid"){t.fillStyle=`rgba(${ink},.2)`;t.fillRect(0,size-1,size,1);t.fillRect(size-1,0,1,size);}
+      texturePatterns.set(key,tile);
+    }
+    return ctx.createPattern(texturePatterns.get(key),"repeat");
+  }
+  function drawTexture(ctx,cfg,firstBaseline=0){
+    if(!cfg.texture||cfg.texture==="none")return;
+    const pattern=texturePattern(ctx,cfg.texture,isDarkBackground(cfg),cfg);if(!pattern)return;
+    ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,cfg.textureStrength/100*1.6));ctx.fillStyle=pattern;
+    if(cfg.texture==="lines"||cfg.texture==="grid"){
+      // 줄 노트는 장의 첫 본문 줄 밑에 선이 오도록 맞춥니다.
+      const lh=Math.max(16,Math.round(cfg.fontSize*cfg.lineHeight));ctx.translate(0,((firstBaseline+Math.round(cfg.fontSize*.28))%lh)-lh+2);
+      ctx.fillRect(0,-lh,cfg.width,cfg.height+lh*2);
+    }else ctx.fillRect(0,0,cfg.width,cfg.height);
+    ctx.restore();
+  }
+  function roundRectPath(ctx,x,y,w,h,r){
+    ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+  }
+  function drawCard(ctx,cfg){
+    if(!cfg.cardMode||cfg.cardMode==="none")return;
+    const inset=Math.max(14,Math.round(cfg.padding*.45)),x=inset,y=inset+(cfg.topBar?8:0),w=cfg.width-inset*2,h=cfg.height-y-inset,r=Math.round(Math.min(34,inset*.9));
+    ctx.save();
+    if(cfg.cardMode==="card"){
+      const dark=isDarkBackground(cfg);
+      ctx.fillStyle=dark?`rgba(0,0,0,${cfg.cardOpacity/100})`:`rgba(255,255,255,${cfg.cardOpacity/100})`;
+      ctx.shadowColor="rgba(0,0,0,.16)";ctx.shadowBlur=24;ctx.shadowOffsetY=6;
+      roundRectPath(ctx,x,y,w,h,r);ctx.fill();ctx.shadowColor="transparent";
+      ctx.strokeStyle=dark?"rgba(255,255,255,.12)":"rgba(0,0,0,.06)";ctx.lineWidth=1.5;ctx.stroke();
+    }else{
+      ctx.strokeStyle=cfg.accentColor;ctx.globalAlpha=.75;ctx.lineWidth=3;
+      roundRectPath(ctx,x,y,w,h,Math.round(r*.5));ctx.stroke();
+      if(cfg.cardMode==="double"){ctx.lineWidth=1.5;const g=9;roundRectPath(ctx,x+g,y+g,w-g*2,h-g*2,Math.max(2,Math.round(r*.5)-4));ctx.stroke();}
+    }
+    ctx.restore();
+  }
+  function drawQuoteMark(ctx,cfg){
+    const size=Math.round(cfg.fontSize*3.4);
+    ctx.save();ctx.globalAlpha=.2;ctx.fillStyle=cfg.accentColor;ctx.font="700 "+size+"px Georgia,'Noto Serif KR',serif";
+    ctx.textAlign="left";ctx.textBaseline="top";ctx.fillText("\u201C",Math.max(10,Math.round(cfg.padding*.38)),Math.max(10,Math.round(cfg.padding*.18)));ctx.restore();
   }
   function drawAvatar(ctx,image,entry,x,y,size,cfg){
     ctx.save();
@@ -27312,8 +27533,8 @@ rleV10Init();
       const width=ctx.measureText(fitted.text).width;
       ctx.textAlign="left";ctx.fillText(fitted.text,alignedX(cfg.textAlign,left,right,width),y);ctx.shadowColor="transparent";y+=Math.round(cfg.titleSize*1.22);
     }
-    if(cfg.session){
-      const fitted=fitFooterText(ctx,cfg.session,Math.max(20,right-left),cfg.subtitleSize,600,cfg.family);ctx.fillStyle=cfg.accentColor;applyTextShadow(ctx,cfg);
+    if(subtitleText(cfg)){
+      const fitted=fitFooterText(ctx,subtitleText(cfg),Math.max(20,right-left),cfg.subtitleSize,600,cfg.family);ctx.fillStyle=cfg.accentColor;applyTextShadow(ctx,cfg);
       const width=ctx.measureText(fitted.text).width;
       ctx.textAlign="left";ctx.fillText(fitted.text,alignedX(cfg.textAlign,left,right,width),y);ctx.shadowColor="transparent";
     }
@@ -27339,8 +27560,17 @@ rleV10Init();
     const images = options.noExternalImages ? state.entries.map(()=>null) : await Promise.all(state.entries.map(entry => settings.showAvatar ? loadImage(entry.avatar) : Promise.resolve(null)));
     if(token!==state.renderToken) return false;
     state.avatarImages=images;
+    let ctx=canvas.getContext("2d");
+    if(settings.ratio==="auto"){
+      // v10.2.0: 먼저 아주 긴 캔버스로 배치해 보고, 가장 긴 장에 맞춰 세로 길이를 정합니다.
+      const probe=Object.assign({},cfg,{height:30000});
+      const trial=paginate(ctx,probe);
+      const used=Math.max(0,...trial.pages.map(page=>page.used));
+      state.autoHeight=Math.max(480,Math.min(16000,Math.ceil(cfg.padding*2+used+footerSpace(probe)+cfg.paragraphGap+(cfg.topBar?8:0)+4)));
+      cfg.height=state.autoHeight;
+    }
     canvas.width=cfg.width;canvas.height=cfg.height;
-    const ctx=canvas.getContext("2d");
+    ctx=canvas.getContext("2d");
     const built=paginate(ctx,cfg);
     state.pages=built.pages.length?built.pages:[{rows:[],used:0}];
     state.currentPage=Math.min(state.currentPage,state.pages.length-1);
@@ -27358,24 +27588,37 @@ rleV10Init();
     const pages=state.pages.length?state.pages:built.pages;
     const page=pages[Math.max(0,Math.min(index,pages.length-1))] || {rows:[]};
     drawBackground(ctx,cfg);
-    ctx.fillStyle=cfg.accentColor;ctx.fillRect(0,0,cfg.width,8);
+    {
+      const y0=built.startY+Math.max(0,(built.endY-built.startY-page.used)/2),first=page.rows.find(r=>!r.marker);
+      drawTexture(ctx,cfg,Math.round(y0+(first?first.headerHeight+first.headerGap+first.lineHeightPx:0)));
+    }
+    drawCard(ctx,cfg);
+    if(cfg.topBar!==false){ctx.fillStyle=cfg.accentColor;ctx.fillRect(0,0,cfg.width,8);}
+    if(cfg.quoteMark&&index===0)drawQuoteMark(ctx,cfg);
     let y=built.startY+Math.max(0,(built.endY-built.startY-page.used)/2);
     ctx.textAlign="left";ctx.textBaseline="alphabetic";
     page.rows.forEach(row => {
+      if(row.marker){
+        ctx.save();ctx.fillStyle=cfg.accentColor;ctx.globalAlpha=.8;ctx.font="700 "+Math.round(cfg.fontSize*.9)+"px "+cfg.family;
+        ctx.textBaseline="middle";const mark="\u22EF",mw=ctx.measureText(mark).width;
+        ctx.fillText(mark,alignedX(cfg.textAlign==="left"?"left":cfg.textAlign,cfg.padding,cfg.width-cfg.padding,mw),y+Math.round((row.height-cfg.paragraphGap)/2));ctx.restore();
+        y+=row.height;return;
+      }
       const entry=row.entry;
       const accent=entry.color || cfg.accentColor;
-      const headerVisible=(cfg.showSpeaker&&entry.speaker)||(cfg.showAvatar&&(entry.avatar||entry.speaker));
+      const showSpeakerHead=speakerInHeader(cfg,entry);
+      const headerVisible=showSpeakerHead||avatarInHeader(cfg,entry);
       if(headerVisible){
         let headerWidth=0;
         if(cfg.showAvatar&&(entry.avatar||entry.speaker))headerWidth+=row.avatarSize+Math.round(cfg.fontSize*.34);
-        if(cfg.showSpeaker&&entry.speaker){ctx.font=Math.max(600,Number(cfg.fontWeight)||400)+" "+row.speakerSize+"px "+cfg.family;headerWidth+=ctx.measureText(entry.speaker+(row.continued?" · 계속":"")).width;}
+        if(showSpeakerHead){ctx.font=Math.max(600,Number(cfg.fontWeight)||400)+" "+row.speakerSize+"px "+cfg.family;headerWidth+=ctx.measureText(entry.speaker+(row.continued?" · 계속":"")).width;}
         let textX=alignedX(cfg.textAlign,cfg.padding,cfg.width-cfg.padding,headerWidth);
         if(cfg.showAvatar&&(entry.avatar||entry.speaker)){
           const image=prepared?.noExternalImages?null:state.avatarImages[row.entryIndex];
           drawAvatar(ctx,image,entry,textX,y,row.avatarSize,cfg);
           textX+=row.avatarSize+Math.round(cfg.fontSize*.34);
         }
-        if(cfg.showSpeaker&&entry.speaker){
+        if(showSpeakerHead){
           ctx.save();ctx.fillStyle=speakerTextColor(entry,cfg);ctx.font=Math.max(600,Number(cfg.fontWeight)||400)+" "+row.speakerSize+"px "+cfg.family;applyTextShadow(ctx,cfg);
           ctx.fillText(entry.speaker+(row.continued?" · 계속":""),textX,y+Math.round(row.headerHeight*.67));ctx.restore();
         }
@@ -27389,9 +27632,13 @@ rleV10Init();
       }
     });
     drawFooter(ctx,cfg);
-    if(pages.length>1){
+    if(pages.length>1&&cfg.pageNumber!=="off"){
       ctx.save();ctx.globalAlpha=.55;ctx.fillStyle=cfg.textColor;ctx.font="600 "+Math.max(14,Math.round(cfg.fontSize*.4))+"px "+cfg.family;
-      ctx.textAlign="right";ctx.textBaseline="top";ctx.fillText((index+1)+" / "+pages.length,cfg.width-cfg.padding,Math.round(cfg.padding*.45));ctx.restore();
+      const label=(index+1)+" / "+pages.length;
+      if(cfg.pageNumber==="bottomRight"){ctx.textAlign="right";ctx.textBaseline="bottom";ctx.fillText(label,cfg.width-cfg.padding,cfg.height-Math.round(cfg.padding*.3));}
+      else if(cfg.pageNumber==="bottomCenter"){ctx.textAlign="center";ctx.textBaseline="bottom";ctx.fillText(label,cfg.width/2,cfg.height-Math.round(cfg.padding*.3));}
+      else{ctx.textAlign="right";ctx.textBaseline="top";ctx.fillText(label,cfg.width-cfg.padding,Math.round(cfg.padding*.45));}
+      ctx.restore();
     }
     updatePageUI(cfg);
     return true;
@@ -27403,7 +27650,8 @@ rleV10Init();
     if(prev) prev.disabled=state.currentPage<=0;
     if(next) next.disabled=state.currentPage>=total-1;
     const meta=$("excerptPreviewMeta");
-    if(meta) meta.textContent=`${cfg.width}×${cfg.height} PNG · ${state.entries.length}개 문장 · ${total}장`;
+    if(meta) meta.textContent=`${cfg.width}×${cfg.height} PNG · ${state.entries.length}개 문단 · ${total}장`;
+    updateZipToggle();
   }
   function scheduleRender(){
     clearTimeout(scheduleRender.timer);
@@ -27429,9 +27677,17 @@ rleV10Init();
       footerSize:Number($("excerptFooterSizeNumber").value)||18,footerOpacity:Number($("excerptFooterOpacityNumber").value),
       showSpeaker:$("excerptShowSpeaker").checked,showAvatar:$("excerptShowAvatar").checked,
       showDivider:$("excerptShowDivider").checked,groupSame:$("excerptGroupSame").checked,
-      speakerColorMode:$("excerptSpeakerColorMode").value,speakerGap:Number($("excerptSpeakerGapNumber").value)||0
+      speakerColorMode:$("excerptSpeakerColorMode").value,speakerGap:Number($("excerptSpeakerGapNumber").value)||0,
+      gapMarker:$("excerptGapMarker").checked,speakerLayout:$("excerptSpeakerLayout").value,
+      quoteColorMode:$("excerptQuoteColorMode").value,quoteColor:normalizedHex($("excerptQuoteColor").value,defaults.quoteColor),quoteBold:$("excerptQuoteBold").checked,
+      descStyle:$("excerptDescStyle").value,cardMode:$("excerptCardMode").value,cardOpacity:Number($("excerptCardOpacityNumber").value),
+      texture:$("excerptTexture").value,textureStrength:Number($("excerptTextureStrengthNumber").value),
+      topBar:$("excerptTopBar").checked,quoteMark:$("excerptQuoteMark").checked,
+      pageNumber:$("excerptPageNumber").value,keepTogether:$("excerptKeepTogether").checked,date:$("excerptDate").value.trim()
     };
     if(!Number.isFinite(settings.footerOpacity))settings.footerOpacity=100;
+    if(!Number.isFinite(settings.cardOpacity))settings.cardOpacity=defaults.cardOpacity;
+    if(!Number.isFinite(settings.textureStrength))settings.textureStrength=defaults.textureStrength;
     saveSettings();
     updateDependentUI();
     state.entries=collectEntries();
@@ -27443,7 +27699,8 @@ rleV10Init();
     ["excerptLetterSpacing","excerptLetterSpacingNumber","letterSpacing"],["excerptBgScale","excerptBgScaleNumber","bgScale"],
     ["excerptBgX","excerptBgXNumber","bgX"],["excerptBgY","excerptBgYNumber","bgY"],
     ["excerptBgBrightness","excerptBgBrightnessNumber","bgBrightness"],["excerptFooterSize","excerptFooterSizeNumber","footerSize"],
-    ["excerptFooterOpacity","excerptFooterOpacityNumber","footerOpacity"],["excerptSpeakerGap","excerptSpeakerGapNumber","speakerGap"]
+    ["excerptFooterOpacity","excerptFooterOpacityNumber","footerOpacity"],["excerptSpeakerGap","excerptSpeakerGapNumber","speakerGap"],
+    ["excerptCardOpacity","excerptCardOpacityNumber","cardOpacity"],["excerptTextureStrength","excerptTextureStrengthNumber","textureStrength"]
   ];
   function clampFor(el,value){
     const min=Number(el.min),max=Number(el.max);let next=Number(value);
@@ -27457,17 +27714,20 @@ rleV10Init();
     number.value=String(clampFor(number,value));range.value=String(clampFor(range,number.value));
   }
   function applyUI(){
-    const map={excerptRatio:"ratio",excerptTextAlign:"textAlign",excerptTitle:"title",excerptSession:"session",excerptFont:"font",excerptCustomFont:"customFont",excerptFontWeight:"fontWeight",excerptBgMode:"bgMode",excerptGradientAngle:"gradientAngle",excerptBgFit:"bgFit",excerptFooterPosition:"footerPosition",excerptSpeakerColorMode:"speakerColorMode"};
+    const map={excerptRatio:"ratio",excerptTextAlign:"textAlign",excerptTitle:"title",excerptSession:"session",excerptFont:"font",excerptCustomFont:"customFont",excerptFontWeight:"fontWeight",excerptBgMode:"bgMode",excerptGradientAngle:"gradientAngle",excerptBgFit:"bgFit",excerptFooterPosition:"footerPosition",excerptSpeakerColorMode:"speakerColorMode",
+      excerptSpeakerLayout:"speakerLayout",excerptQuoteColorMode:"quoteColorMode",excerptDescStyle:"descStyle",excerptCardMode:"cardMode",excerptTexture:"texture",excerptPageNumber:"pageNumber",excerptDate:"date"};
     Object.entries(map).forEach(([id,key])=>{ const el=$(id); if(el) el.value=settings[key]; });
     RANGE_NUMBER_PAIRS.forEach(([rangeId,numberId,key])=>setPair(rangeId,numberId,settings[key]));
-    [["excerptShowTitle","showTitle"],["excerptPreserveStyles","preserveStyles"],["excerptTextShadow","textShadow"],["excerptShowFooterImage","showFooterImage"],["excerptShowSpeaker","showSpeaker"],["excerptShowAvatar","showAvatar"],["excerptShowDivider","showDivider"],["excerptGroupSame","groupSame"]].forEach(([id,key])=>{const el=$(id);if(el)el.checked=!!settings[key];});
-    [["excerptBgColor","excerptBgHex","bgColor"],["excerptBgColor2","excerptBgHex2","bgColor2"],["excerptTextColor","excerptTextHex","textColor"],["excerptAccentColor","excerptAccentHex","accentColor"]].forEach(([picker,hex,key])=>{
+    [["excerptShowTitle","showTitle"],["excerptPreserveStyles","preserveStyles"],["excerptTextShadow","textShadow"],["excerptShowFooterImage","showFooterImage"],["excerptShowSpeaker","showSpeaker"],["excerptShowAvatar","showAvatar"],["excerptShowDivider","showDivider"],["excerptGroupSame","groupSame"],
+     ["excerptGapMarker","gapMarker"],["excerptQuoteBold","quoteBold"],["excerptTopBar","topBar"],["excerptQuoteMark","quoteMark"],["excerptKeepTogether","keepTogether"]].forEach(([id,key])=>{const el=$(id);if(el)el.checked=!!settings[key];});
+    COLOR_PAIRS.forEach(([picker,hex,key])=>{
       const value=normalizedHex(settings[key],defaults[key]);$(picker).value=value;$(hex).value=value.slice(1);
     });
     $("excerptBgFileName").textContent=state.bgImageName;
     $("excerptFooterFileName").textContent=state.footerImageName;
     updateDependentUI();
   }
+  const COLOR_PAIRS=[["excerptBgColor","excerptBgHex","bgColor"],["excerptBgColor2","excerptBgHex2","bgColor2"],["excerptTextColor","excerptTextHex","textColor"],["excerptAccentColor","excerptAccentHex","accentColor"],["excerptQuoteColor","excerptQuoteHex","quoteColor"]];
   function updateDependentUI(){
     $("excerptCustomFontWrap").classList.toggle("excerptHidden",$("excerptFont").value!=="custom");
     $("excerptTitleSizeWrap").hidden=!$("excerptShowTitle").checked;
@@ -27484,7 +27744,10 @@ rleV10Init();
     });
     $("excerptSpeakerOptions").hidden=!($("excerptShowSpeaker").checked||$("excerptShowAvatar").checked);
     $("excerptSpeakerColorWrap").hidden=!$("excerptShowSpeaker").checked;
-    $("excerptSpeakerGapWrap").classList.toggle("excerptFieldWide",!$("excerptShowSpeaker").checked);
+    $("excerptSpeakerLayoutWrap").hidden=!$("excerptShowSpeaker").checked;
+    $("excerptQuoteColorWrap").hidden=$("excerptQuoteColorMode").value!=="custom";
+    $("excerptCardOpacityWrap").hidden=$("excerptCardMode").value!=="card";
+    $("excerptTextureStrengthWrap").hidden=$("excerptTexture").value==="none";
     const hasFooter=!!state.footerSourceImage;
     $("btnExcerptFooterCrop").disabled=!hasFooter;$("btnExcerptFooterClear").disabled=!hasFooter;
     $("excerptFooterAdjust").hidden=!hasFooter;
@@ -27546,7 +27809,8 @@ rleV10Init();
     const maxSide=2000,scale=Math.min(1,maxSide/Math.max(crop.width,crop.height));
     const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(crop.width*scale));canvas.height=Math.max(1,Math.round(crop.height*scale));
     canvas.getContext("2d").drawImage(image,crop.x,crop.y,crop.width,crop.height,0,0,canvas.width,canvas.height);
-    state.footerImage=await loadImage(canvas.toDataURL("image/png"),5000);state.cropRect=crop;
+    state.footerImageSrc=canvas.toDataURL("image/png");
+    state.footerImage=await loadImage(state.footerImageSrc,5000);state.cropRect=crop;
     $("excerptShowFooterImage").checked=true;readUI();closeCropModal();updateDependentUI();scheduleRender();
   }
 
@@ -27554,7 +27818,9 @@ rleV10Init();
     readUI();
     state.entries=collectEntries();
     if(!state.entries.length){ alert("프리뷰에서 이미지로 만들 문장을 먼저 선택해주세요."); return; }
-    $("excerptSelectedSummary").textContent=`선택 문장 ${selected.size}개${state.entries.length!==selected.size?` · 표시 가능 ${state.entries.length}개`:""}`;
+    state.listIndices=Array.from(selected).sort((a,b)=>a-b);
+    for(const index of Array.from(state.breaks)) if(!selected.has(index)) state.breaks.delete(index);
+    renderEntryList();updateSelectedSummary();
     modal.style.display="flex";
     state.currentPage=0;
     buildPages().catch(error=>{console.error(error);setStatus("발췌 이미지 미리보기를 만들지 못했습니다.","bad");});
@@ -27578,6 +27844,19 @@ rleV10Init();
     const targets=all?Array.from({length:total},(_,i)=>i):[original];
     const base=`${rleExportBase()}_발췌`;
     let fallback=false;
+    // v10.2.0: 여러 장은 ZIP 하나로 묶어 받을 수 있습니다.
+    if(targets.length>1&&$("excerptZip")?.checked){
+      const files=[];
+      for(const index of targets){
+        const result=await blobForPage(index);fallback=fallback||result.fallback;
+        if(!result.blob){alert("PNG 저장에 실패했습니다. 배경 이미지 또는 아바타 표시를 해제하고 다시 시도해주세요.");files.length=0;break;}
+        files.push({name:`${base}_${String(index+1).padStart(2,"0")}.png`,content:new Uint8Array(await result.blob.arrayBuffer())});
+      }
+      if(files.length)downloadBlob(makeStoredZip(files),base+".zip");
+      state.currentPage=Math.min(original,state.pages.length-1);await drawPage(state.currentPage);
+      if(files.length)setStatus(fallback?"외부 아바타를 글자 아이콘으로 대체해 ZIP을 저장했습니다.":`발췌 이미지 ${files.length}장을 ZIP으로 저장했습니다.`,"ok");
+      return;
+    }
     for(const index of targets){
       const result=await blobForPage(index);fallback=fallback||result.fallback;
       if(!result.blob){alert("PNG 저장에 실패했습니다. 배경 이미지 또는 아바타 표시를 해제하고 다시 시도해주세요.");break;}
@@ -27589,6 +27868,254 @@ rleV10Init();
     setStatus(fallback?"외부 아바타를 글자 아이콘으로 대체해 PNG를 저장했습니다.":"발췌 이미지 PNG 저장 완료","ok");
   }
 
+
+  // ===== v10.2.0: 문장 목록·프리셋·색 조합·접는 섹션·복사·ZIP =====
+  function updateSelectedSummary(){
+    const total=state.listIndices.length,on=state.listIndices.filter(i=>selected.has(i)).length;
+    $("excerptSelectedSummary").textContent=`선택 문장 ${on}개${on!==total?` / ${total}개 중`:""}${state.entries.length&&state.entries.length!==on?` · 문단 ${state.entries.length}개`:""}`;
+  }
+  function renderEntryList(){
+    const box=$("excerptEntryList");if(!box)return;
+    const doc=iframe.contentDocument,messages=previewMessages(doc);
+    box.textContent="";
+    let prevSpeaker="";
+    state.listIndices.forEach((index,order)=>{
+      const el=messages[index];if(!el)return;
+      const entry=messageEntry(el,index,messages);
+      const row=document.createElement("div");row.className="excerptEntryRow";row.dataset.index=String(index);
+      if(!selected.has(index))row.classList.add("is-off");
+      if(state.breaks.has(index))row.classList.add("has-break");
+      const check=document.createElement("input");check.type="checkbox";check.checked=selected.has(index);check.dataset.role="toggle";check.title="체크를 끄면 이미지에서 빠집니다.";
+      const text=document.createElement("span");text.className="excerptEntryText";
+      const who=entry.speaker&&entry.speaker!==prevSpeaker?entry.speaker:(entry.type==="desc"?"서술":entry.speaker?"〃":"");
+      if(who){const b=document.createElement("b");b.textContent=who;text.appendChild(b);}
+      text.appendChild(document.createTextNode(entry.text.replace(/\s+/g," ").slice(0,80)||"(빈 문장)"));
+      text.title=entry.text.slice(0,400);
+      const brk=document.createElement("button");brk.type="button";brk.className="excerptEntryBreak";brk.dataset.role="break";brk.textContent="↵";
+      brk.title=state.breaks.has(index)?"새 장 나누기 해제":"이 문장부터 새 장";brk.disabled=order===0;
+      row.append(check,text,brk);box.appendChild(row);
+      prevSpeaker=entry.speaker||prevSpeaker;
+    });
+    if(!box.children.length){const empty=document.createElement("div");empty.className="excerptInlineNote";empty.textContent="선택한 문장이 없습니다.";box.appendChild(empty);}
+  }
+  $("excerptEntryList")?.addEventListener("click",event=>{
+    const row=event.target.closest(".excerptEntryRow");if(!row)return;
+    const index=Number(row.dataset.index),role=event.target.dataset?.role;
+    if(role==="break"){
+      state.breaks.has(index)?state.breaks.delete(index):state.breaks.add(index);
+    }else if(role==="toggle"){
+      event.target.checked?selected.add(index):selected.delete(index);
+    }else{
+      // 글자 부분을 눌러도 체크를 바꿉니다.
+      selected.has(index)?selected.delete(index):selected.add(index);
+    }
+    renderEntryList();updateSelectionUI();
+    state.entries=collectEntries();updateSelectedSummary();
+    if(state.entries.length)scheduleRender();
+    else{const canvas=$("excerptCanvas"),ctx=canvas?.getContext("2d");if(ctx){ctx.clearRect(0,0,canvas.width,canvas.height);}state.pages=[];updatePageUI(config());}
+  });
+
+  // --- 색 조합(기본 + 내가 저장한 것)
+  const BUILTIN_PALETTES=[
+    ["크림·라벤더","#F7F4F0","#E9E3F5","#25272D","#6E78A8"],["파스텔 핑크·스카이블루","#F9DFEA","#DCEEFF","#2D3342","#C85C8E"],
+    ["피치·로즈","#FFF0E7","#F4D6E3","#3B2930","#C7657F"],["스카이·민트","#E7F5FF","#DCF4E8","#24363D","#3B827A"],
+    ["민트·레몬","#E3F7EF","#FFF6D6","#2A3A33","#3E9A7E"],["라일락·피치","#EDE4FA","#FFE5D9","#33293F","#9A6FC4"],
+    ["벚꽃","#FFE9EF","#FFF7F9","#4A2E37","#D96C8B"],["하늘·구름","#DDEBFF","#FFFFFF","#22324A","#4C7FD0"],
+    ["세피아","#F3E9DA","#E6D3B8","#3A2E22","#9B6B3E"],["올리브·크림","#EEF0DC","#F9F6EA","#2F3322","#7D8A3E"],
+    ["노을","#FFD8C2","#C9B6E8","#2E2433","#C4567A"],["흑백","#FFFFFF","#EDEDED","#111111","#555555"],
+    ["네이비·바이올렛","#151A28","#392D50","#F3F2F8","#D5A1D0"],["딥그린·블루그레이","#102724","#263A4A","#F1F8F5","#80CDBC"],
+    ["보라·녹색","#2D183F","#173C31","#F6F2F8","#B9D977"],["차콜·그레이","#1B1D21","#34373D","#F3F4F6","#B9BEC8"],
+    ["버건디","#2A1016","#4A1E2A","#F7EDEF","#E59AAE"],["미드나잇·골드","#0F1626","#1F2B45","#F2EEDF","#D9B866"],
+    ["숲·안개","#1E2A24","#3C4A43","#EEF3EF","#A8C9A0"],["심해","#0B1D2E","#123B4A","#E6F4F7","#6FD3D8"]
+  ];
+  function loadJSON(key,fallback){try{const v=JSON.parse(localStorage.getItem(key)||"null");return v??fallback;}catch(_){return fallback;}}
+  function saveJSON(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(_){return false;}}
+  function paletteButton(p,mine,index){
+    const b=document.createElement("button");b.type="button";b.className="excerptPalette"+(mine?" is-mine":"");
+    Object.assign(b.dataset,{short:"Aa",name:p[0],bg1:p[1],bg2:p[2],text:p[3],accent:p[4]});
+    b.style.background=`linear-gradient(45deg,${p[1]},${p[2]})`;b.style.setProperty("--palette-text",p[3]);b.title=p[0]+(mine?" · ×로 지우기":"");
+    if(mine){const x=document.createElement("span");x.className="excerptPaletteDel";x.dataset.del=String(index);x.textContent="×";x.title="이 색 조합 지우기";b.appendChild(x);}
+    return b;
+  }
+  function renderPalettes(){
+    const grid=$("excerptPaletteGrid");if(!grid)return;grid.textContent="";
+    BUILTIN_PALETTES.forEach(p=>grid.appendChild(paletteButton(p,false)));
+    const mine=loadJSON(PALETTE_KEY,[]);if(Array.isArray(mine))mine.forEach((p,i)=>Array.isArray(p)&&grid.appendChild(paletteButton(p,true,i)));
+    updateDependentUI();
+  }
+  $("btnExcerptPaletteSave")?.addEventListener("click",()=>{
+    readUI();
+    const mine=loadJSON(PALETTE_KEY,[]);const list=Array.isArray(mine)?mine:[];
+    list.push(["내 색 "+(list.length+1),settings.bgColor,settings.bgMode==="gradient"?settings.bgColor2:settings.bgColor,settings.textColor,settings.accentColor]);
+    saveJSON(PALETTE_KEY,list.slice(-24));renderPalettes();setStatus("지금 색 조합을 저장했습니다.","ok");
+  });
+
+  // --- 완성형 프리셋(글꼴·정렬·여백·색·꾸밈을 한 번에)
+  const BUILTIN_PRESETS=[
+    {name:"명조 소설풍",bg:"#F6F1E7",fg:"#2B2622",s:{font:"kopubBatang",fontWeight:400,fontSize:38,lineHeight:1.75,paragraphGap:46,padding:110,letterSpacing:-0.02,textAlign:"left",bgMode:"solid",bgColor:"#F6F1E7",bgColor2:"#EDE3D0",textColor:"#2B2622",accentColor:"#8A6D4B",texture:"paper",textureStrength:40,quoteMark:true,topBar:false,showSpeaker:false,showAvatar:false,descStyle:"italic",quoteColorMode:"none",cardMode:"none"}},
+    {name:"고딕 대화풍",bg:"linear-gradient(45deg,#EEF3FB,#F8F0F6)",fg:"#22252B",s:{font:"pretendard",fontWeight:500,fontSize:36,lineHeight:1.55,paragraphGap:40,padding:90,letterSpacing:-0.02,textAlign:"left",bgMode:"gradient",gradientAngle:45,bgColor:"#EEF3FB",bgColor2:"#F8F0F6",textColor:"#22252B",accentColor:"#5B6FB5",showSpeaker:true,speakerLayout:"above",speakerColorMode:"character",showAvatar:false,descStyle:"muted",quoteColorMode:"none",cardMode:"none",texture:"none",topBar:true,quoteMark:false}},
+    {name:"어두운 배경 큰 글씨",bg:"linear-gradient(45deg,#13151C,#2A2338)",fg:"#F2EEF7",s:{font:"notoSerif",fontWeight:500,fontSize:52,lineHeight:1.5,paragraphGap:60,padding:110,letterSpacing:-0.01,textAlign:"center",bgMode:"gradient",gradientAngle:135,bgColor:"#13151C",bgColor2:"#2A2338",textColor:"#F2EEF7",accentColor:"#C9A6E8",quoteColorMode:"accent",quoteBold:false,descStyle:"muted",texture:"noise",textureStrength:25,showSpeaker:false,showAvatar:false,cardMode:"none",topBar:false,quoteMark:false}},
+    {name:"채팅풍",bg:"#E9ECF2",fg:"#23262D",s:{font:"pretendard",fontWeight:400,fontSize:32,lineHeight:1.5,paragraphGap:34,padding:80,letterSpacing:-0.02,textAlign:"left",bgMode:"solid",bgColor:"#E9ECF2",bgColor2:"#E9ECF2",textColor:"#23262D",accentColor:"#5865F2",showSpeaker:true,showAvatar:true,speakerLayout:"above",speakerColorMode:"character",speakerGap:6,cardMode:"card",cardOpacity:70,descStyle:"muted",quoteColorMode:"none",texture:"none",topBar:false,quoteMark:false,showDivider:false}},
+    {name:"인용 카드",bg:"linear-gradient(45deg,#FBF7F0,#EFE7F4)",fg:"#2A2730",s:{font:"notoSerif",fontWeight:400,fontSize:44,lineHeight:1.6,paragraphGap:50,padding:140,letterSpacing:-0.02,textAlign:"center",bgMode:"gradient",gradientAngle:45,bgColor:"#FBF7F0",bgColor2:"#EFE7F4",textColor:"#2A2730",accentColor:"#9A7BB8",cardMode:"double",quoteMark:true,topBar:false,showSpeaker:false,showAvatar:false,quoteColorMode:"none",descStyle:"italic",texture:"none"}},
+    {name:"줄 노트",bg:"#FFFDF4",fg:"#333333",s:{font:"maruBuri",fontWeight:400,fontSize:34,lineHeight:1.7,paragraphGap:58,padding:96,letterSpacing:-0.02,textAlign:"left",bgMode:"solid",bgColor:"#FFFDF4",bgColor2:"#FFFDF4",textColor:"#333333",accentColor:"#E07A5F",texture:"lines",textureStrength:45,topBar:true,quoteMark:false,showSpeaker:true,speakerLayout:"inline",speakerColorMode:"accent",showAvatar:false,cardMode:"none",quoteColorMode:"none",descStyle:"mutedPlain"}},
+    {name:"밤하늘 카드",bg:"linear-gradient(45deg,#0F1626,#1F2B45)",fg:"#F2EEDF",s:{font:"nanumMyeongjo",fontWeight:400,fontSize:40,lineHeight:1.65,paragraphGap:50,padding:120,letterSpacing:-0.02,textAlign:"left",bgMode:"gradient",gradientAngle:45,bgColor:"#0F1626",bgColor2:"#1F2B45",textColor:"#F2EEDF",accentColor:"#D9B866",cardMode:"card",cardOpacity:35,texture:"dots",textureStrength:30,quoteColorMode:"accent",descStyle:"muted",showSpeaker:true,speakerLayout:"above",speakerColorMode:"accent",showAvatar:false,topBar:false,quoteMark:false}},
+    {name:"미니멀 흑백",bg:"#FFFFFF",fg:"#111111",s:{font:"pretendard",fontWeight:400,fontSize:38,lineHeight:1.6,paragraphGap:48,padding:100,letterSpacing:-0.03,textAlign:"left",bgMode:"solid",bgColor:"#FFFFFF",bgColor2:"#FFFFFF",textColor:"#111111",accentColor:"#111111",cardMode:"border",texture:"none",topBar:false,quoteMark:false,showSpeaker:false,showAvatar:false,quoteColorMode:"none",quoteBold:true,descStyle:"mutedPlain"}}
+  ];
+  function contentValues(){const out={};CONTENT_KEYS.forEach(k=>out[k]=settings[k]);return out;}
+  async function applySettingsSnapshot(next,images){
+    readUI();
+    state.presetUndo={settings:Object.assign({},settings),bgImage:state.bgImage,bgImageSrc:state.bgImageSrc,bgImageName:state.bgImageName,footerImage:state.footerImage,footerSourceImage:state.footerSourceImage,footerImageSrc:state.footerImageSrc,footerImageName:state.footerImageName};
+    settings=Object.assign({},defaults,next,contentValues());
+    if(images?.bg){state.bgImage=await loadImage(images.bg,5000);state.bgImageSrc=state.bgImage?images.bg:"";state.bgImageName=state.bgImage?"프리셋 배경":"";}
+    if(images?.footer){const img=await loadImage(images.footer,5000);if(img){state.footerSourceImage=img;state.footerImage=img;state.footerImageSrc=images.footer;state.footerImageName="프리셋 이미지";state.cropRect=fullCropRect();}}
+    saveSettings();applyUI();$("btnExcerptPresetUndo").disabled=false;
+    state.entries=collectEntries();state.currentPage=0;scheduleRender();
+  }
+  function renderBuiltinPresets(){
+    const grid=$("excerptPresetGrid");if(!grid)return;grid.textContent="";
+    BUILTIN_PRESETS.forEach((p,i)=>{
+      const b=document.createElement("button");b.type="button";b.className="excerptPresetChip";b.dataset.preset=String(i);
+      b.style.background=p.bg;b.style.color=p.fg;b.title=p.name+" 적용";
+      const name=document.createElement("span");name.textContent=p.name;b.appendChild(name);grid.appendChild(b);
+    });
+  }
+  $("excerptPresetGrid")?.addEventListener("click",async event=>{
+    const b=event.target.closest(".excerptPresetChip");if(!b)return;
+    const p=BUILTIN_PRESETS[Number(b.dataset.preset)];if(!p)return;
+    await applySettingsSnapshot(p.s,null);$("excerptMyPreset").value="";setStatus(`'${p.name}' 프리셋을 적용했습니다. '적용 전으로'로 되돌릴 수 있어요.`,"ok");
+  });
+  function myPresets(){const v=loadJSON(PRESET_KEY,[]);return Array.isArray(v)?v.filter(p=>p&&typeof p.name==="string"&&p.settings):[];}
+  function saveMyPresets(list){
+    if(saveJSON(PRESET_KEY,list))return true;
+    alert("브라우저 저장 공간이 부족해 프리셋을 저장하지 못했습니다. '이미지도 함께 저장'을 끄고 다시 시도해주세요.");return false;
+  }
+  function renderMyPresets(selectName){
+    const select=$("excerptMyPreset");if(!select)return;
+    const current=selectName??select.value;select.textContent="";
+    const first=document.createElement("option");first.value="";first.textContent="— 저장한 프리셋 —";select.appendChild(first);
+    myPresets().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).forEach(p=>{const o=document.createElement("option");o.value=p.name;o.textContent=p.name+(p.images?" 🖼":"");select.appendChild(o);});
+    select.value=myPresets().some(p=>p.name===current)?current:"";
+    updatePresetButtons();
+  }
+  function updatePresetButtons(){
+    const has=!!$("excerptMyPreset").value;
+    ["btnExcerptPresetOverwrite","btnExcerptPresetRename","btnExcerptPresetDelete"].forEach(id=>{$(id).disabled=!has;});
+    $("btnExcerptPresetExport").disabled=!myPresets().length;
+  }
+  function presetPayload(){
+    readUI();
+    const data={name:"",settings:{},updatedAt:Date.now()};
+    Object.keys(defaults).forEach(k=>{if(!CONTENT_KEYS.includes(k))data.settings[k]=settings[k];});
+    if($("excerptPresetWithImages").checked&&(state.bgImageSrc||state.footerImageSrc))data.images={bg:state.bgImageSrc||"",footer:state.footerImageSrc||""};
+    return data;
+  }
+  $("excerptMyPreset")?.addEventListener("change",async()=>{
+    updatePresetButtons();
+    const p=myPresets().find(item=>item.name===$("excerptMyPreset").value);if(!p)return;
+    await applySettingsSnapshot(p.settings,p.images);setStatus(`'${p.name}' 프리셋을 적용했습니다.`,"ok");
+  });
+  $("btnExcerptPresetSave")?.addEventListener("click",()=>{
+    const list=myPresets();let name=prompt("프리셋 이름",`내 프리셋 ${list.length+1}`);if(name==null)return;name=name.trim().slice(0,40);if(!name)return;
+    if(list.some(p=>p.name===name)&&!confirm(`'${name}' 프리셋이 이미 있습니다. 덮어쓸까요?`))return;
+    const data=Object.assign(presetPayload(),{name});
+    if(saveMyPresets(list.filter(p=>p.name!==name).concat([data]))){renderMyPresets(name);setStatus(`'${name}' 프리셋을 저장했습니다.`,"ok");}
+  });
+  $("btnExcerptPresetOverwrite")?.addEventListener("click",()=>{
+    const name=$("excerptMyPreset").value;if(!name||!confirm(`'${name}' 프리셋을 지금 설정으로 덮어쓸까요?`))return;
+    const data=Object.assign(presetPayload(),{name});
+    if(saveMyPresets(myPresets().map(p=>p.name===name?data:p))){renderMyPresets(name);setStatus(`'${name}' 프리셋을 덮어썼습니다.`,"ok");}
+  });
+  $("btnExcerptPresetRename")?.addEventListener("click",()=>{
+    const name=$("excerptMyPreset").value;if(!name)return;
+    let next=prompt("새 이름",name);if(next==null)return;next=next.trim().slice(0,40);if(!next||next===name)return;
+    if(myPresets().some(p=>p.name===next)){alert("같은 이름의 프리셋이 이미 있습니다.");return;}
+    if(saveMyPresets(myPresets().map(p=>p.name===name?Object.assign({},p,{name:next,updatedAt:Date.now()}):p)))renderMyPresets(next);
+  });
+  $("btnExcerptPresetDelete")?.addEventListener("click",()=>{
+    const name=$("excerptMyPreset").value;if(!name||!confirm(`'${name}' 프리셋을 삭제할까요?`))return;
+    if(saveMyPresets(myPresets().filter(p=>p.name!==name))){renderMyPresets("");setStatus(`'${name}' 프리셋을 삭제했습니다.`,"ok");}
+  });
+  $("btnExcerptPresetUndo")?.addEventListener("click",()=>{
+    const u=state.presetUndo;if(!u)return;
+    settings=Object.assign({},defaults,u.settings);
+    Object.assign(state,{bgImage:u.bgImage,bgImageSrc:u.bgImageSrc,bgImageName:u.bgImageName,footerImage:u.footerImage,footerSourceImage:u.footerSourceImage,footerImageSrc:u.footerImageSrc,footerImageName:u.footerImageName});
+    state.presetUndo=null;$("btnExcerptPresetUndo").disabled=true;$("excerptMyPreset").value="";updatePresetButtons();
+    saveSettings();applyUI();state.entries=collectEntries();scheduleRender();setStatus("프리셋 적용 전 설정으로 되돌렸습니다.","ok");
+  });
+  $("btnExcerptPresetExport")?.addEventListener("click",()=>{
+    const list=myPresets();if(!list.length)return;
+    const blob=new Blob([JSON.stringify({type:"rle-excerpt-presets",version:1,presets:list},null,1)],{type:"application/json"});
+    downloadBlob(blob,"발췌_프리셋.json");setStatus(`프리셋 ${list.length}개를 파일로 내보냈습니다.`,"ok");
+  });
+  $("btnExcerptPresetImport")?.addEventListener("click",()=>$("excerptPresetFile").click());
+  $("excerptPresetFile")?.addEventListener("change",event=>{
+    const file=event.target.files?.[0];event.target.value="";if(!file)return;
+    const reader=new FileReader();reader.onload=()=>{
+      let data=null;try{data=JSON.parse(String(reader.result||""));}catch(_){}
+      const incoming=Array.isArray(data?.presets)?data.presets:Array.isArray(data)?data:[];
+      const valid=incoming.filter(p=>p&&typeof p.name==="string"&&p.settings&&typeof p.settings==="object").map(p=>{
+        const clean={};Object.keys(defaults).forEach(k=>{if(!CONTENT_KEYS.includes(k)&&k in p.settings&&typeof p.settings[k]===typeof defaults[k])clean[k]=p.settings[k];});
+        const images=p.images&&typeof p.images==="object"?{bg:/^data:image\//.test(p.images.bg||"")?p.images.bg:"",footer:/^data:image\//.test(p.images.footer||"")?p.images.footer:""}:null;
+        return Object.assign({name:p.name.trim().slice(0,40)||"가져온 프리셋",settings:clean,updatedAt:Date.now()},images&&(images.bg||images.footer)?{images}:{});
+      });
+      if(!valid.length){alert("발췌 프리셋 파일이 아닙니다.");return;}
+      const list=myPresets(),names=new Set(list.map(p=>p.name));
+      valid.forEach(p=>{let name=p.name,n=2;while(names.has(name))name=`${p.name} (${n++})`;names.add(name);list.push(Object.assign(p,{name}));});
+      if(saveMyPresets(list)){renderMyPresets();setStatus(`프리셋 ${valid.length}개를 가져왔습니다.`,"ok");}
+    };reader.readAsText(file);
+  });
+
+  // --- 접는 섹션(열림 상태 기억)
+  function initSections(){
+    const saved=loadJSON(SECTION_KEY,{});
+    modal.querySelectorAll("details.excerptSection[data-section]").forEach(d=>{
+      const key=d.dataset.section;if(saved&&typeof saved[key]==="boolean")d.open=saved[key];
+      d.addEventListener("toggle",()=>{const now=loadJSON(SECTION_KEY,{})||{};now[key]=d.open;saveJSON(SECTION_KEY,now);});
+    });
+  }
+
+  // --- 날짜·클립보드·ZIP
+  $("btnExcerptDateToday")?.addEventListener("click",()=>{
+    const d=new Date();$("excerptDate").value=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}`;readUI();scheduleRender();
+  });
+  $("btnExcerptCopy")?.addEventListener("click",async()=>{
+    if(!state.pages.length)await buildPages();
+    const index=state.currentPage;
+    try{
+      if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined")throw new Error("unsupported");
+      const result=await blobForPage(index);if(!result.blob)throw new Error("blob");
+      await navigator.clipboard.write([new ClipboardItem({"image/png":result.blob})]);
+      setStatus(result.fallback?"외부 아바타를 글자 아이콘으로 바꿔 현재 장을 복사했습니다.":"현재 장을 이미지로 복사했습니다. 바로 붙여넣을 수 있어요.","ok");
+    }catch(error){
+      console.warn(error);setStatus("이 브라우저에서는 이미지 복사가 막혀 있습니다. 'PNG 저장'을 써주세요.","bad");
+    }
+    state.currentPage=index;
+  });
+  let excerptCrcTable=null;
+  function excerptCrc32(bytes){
+    if(!excerptCrcTable){excerptCrcTable=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);excerptCrcTable[n]=c>>>0;}}
+    let crc=0xffffffff;for(let i=0;i<bytes.length;i++)crc=excerptCrcTable[(crc^bytes[i])&0xff]^(crc>>>8);return (crc^0xffffffff)>>>0;
+  }
+  function makeStoredZip(files){
+    const enc=new TextEncoder(),parts=[],centrals=[];let offset=0,centralSize=0;
+    const now=new Date(),dosTime=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1),dosDate=((Math.max(1980,now.getFullYear())-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();
+    files.forEach(file=>{
+      const name=enc.encode(file.name),data=file.content,crc=excerptCrc32(data);
+      const local=new Uint8Array(30+name.length),lv=new DataView(local.buffer);
+      lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x0800,true);lv.setUint16(8,0,true);lv.setUint16(10,dosTime,true);lv.setUint16(12,dosDate,true);
+      lv.setUint32(14,crc,true);lv.setUint32(18,data.length,true);lv.setUint32(22,data.length,true);lv.setUint16(26,name.length,true);lv.setUint16(28,0,true);local.set(name,30);
+      const central=new Uint8Array(46+name.length),cv=new DataView(central.buffer);
+      cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x0800,true);cv.setUint16(10,0,true);cv.setUint16(12,dosTime,true);cv.setUint16(14,dosDate,true);
+      cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);cv.setUint16(28,name.length,true);cv.setUint32(42,offset,true);central.set(name,46);
+      parts.push(local,data);centrals.push(central);offset+=local.length+data.length;centralSize+=central.length;
+    });
+    const end=new Uint8Array(22),ev=new DataView(end.buffer);
+    ev.setUint32(0,0x06054b50,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);ev.setUint32(12,centralSize,true);ev.setUint32(16,offset,true);
+    return new Blob([...parts,...centrals,end],{type:"application/zip"});
+  }
+  function updateZipToggle(){const z=modal.querySelector(".excerptZipToggle");if(z)z.hidden=state.pages.length<2;}
+
+  renderBuiltinPresets();renderPalettes();renderMyPresets();initSections();
   applyUI();fontBridge();
   $("btnExcerptMode")?.addEventListener("click",event=>{
     event.currentTarget.closest("details")?.removeAttribute("open");
@@ -27630,13 +28157,19 @@ rleV10Init();
   $("btnExcerptDownloadAll")?.addEventListener("click",()=>savePages(true));
   $("btnExcerptReset")?.addEventListener("click",()=>{
     if(!confirm("발췌 이미지 설정을 기본값으로 되돌릴까요? 업로드한 배경·하단 이미지도 해제됩니다."))return;
-    settings=Object.assign({},defaults);state.bgImage=null;state.bgImageName="";state.bgEditing=false;
-    state.footerSourceImage=null;state.footerImage=null;state.footerImageName="";state.cropRect=null;state.currentPage=0;
+    settings=Object.assign({},defaults);state.bgImage=null;state.bgImageSrc="";state.bgImageName="";state.bgEditing=false;
+    state.footerSourceImage=null;state.footerImage=null;state.footerImageSrc="";state.footerImageName="";state.cropRect=null;state.currentPage=0;state.breaks.clear();
     saveSettings();applyUI();state.entries=collectEntries();scheduleRender();setStatus("발췌 이미지 설정을 기본값으로 되돌렸습니다.","ok");
   });
   $("excerptPaletteGrid")?.addEventListener("click",event=>{
+    const del=event.target.closest(".excerptPaletteDel");
+    if(del){
+      event.stopPropagation();
+      const mine=loadJSON(PALETTE_KEY,[]);if(Array.isArray(mine)){mine.splice(Number(del.dataset.del),1);saveJSON(PALETTE_KEY,mine);}
+      renderPalettes();return;
+    }
     const button=event.target.closest(".excerptPalette");if(!button)return;
-    $("excerptBgMode").value="gradient";
+    $("excerptBgMode").value=button.dataset.bg1.toUpperCase()===button.dataset.bg2.toUpperCase()?"solid":"gradient";
     [["excerptBgColor","excerptBgHex",button.dataset.bg1],["excerptBgColor2","excerptBgHex2",button.dataset.bg2],["excerptTextColor","excerptTextHex",button.dataset.text],["excerptAccentColor","excerptAccentHex",button.dataset.accent]].forEach(([pickerId,hexId,value])=>{$(pickerId).value=value;$(hexId).value=value.slice(1);});
     readUI();scheduleRender();
   });
@@ -27645,11 +28178,11 @@ rleV10Init();
     $("excerptGradientAngle").value=button.dataset.angle;readUI();scheduleRender();
   });
   $("btnExcerptBgUpload")?.addEventListener("click",()=>$("excerptBgFile").click());
-  $("btnExcerptBgClear")?.addEventListener("click",()=>{state.bgImage=null;state.bgImageName="";state.bgEditing=false;$("excerptBgFileName").textContent="";updateDependentUI();scheduleRender();});
+  $("btnExcerptBgClear")?.addEventListener("click",()=>{state.bgImage=null;state.bgImageSrc="";state.bgImageName="";state.bgEditing=false;$("excerptBgFileName").textContent="";updateDependentUI();scheduleRender();});
   $("excerptBgFile")?.addEventListener("change",event=>{
     const file=event.target.files?.[0];if(!file)return;
     const reader=new FileReader();reader.onload=async()=>{
-      state.bgImage=await loadImage(String(reader.result||""),5000);state.bgImageName=state.bgImage?file.name:"";$("excerptBgFileName").textContent=state.bgImage?file.name:"이미지를 불러오지 못했습니다.";updateDependentUI();scheduleRender();
+      state.bgImage=await loadImage(String(reader.result||""),5000);state.bgImageSrc=state.bgImage?String(reader.result||""):"";state.bgImageName=state.bgImage?file.name:"";$("excerptBgFileName").textContent=state.bgImage?file.name:"이미지를 불러오지 못했습니다.";updateDependentUI();scheduleRender();
     };reader.readAsDataURL(file);event.target.value="";
   });
   $("btnExcerptBgPosition")?.addEventListener("click",()=>{state.bgEditing=!state.bgEditing;updateDependentUI();});
@@ -27676,13 +28209,13 @@ rleV10Init();
     const reader=new FileReader();reader.onload=async()=>{
       const image=await loadImage(String(reader.result||""),5000);
       if(!image){$("excerptFooterFileName").textContent="이미지를 불러오지 못했습니다.";return;}
-      state.footerSourceImage=image;state.footerImage=image;state.footerImageName=file.name;state.cropRect=fullCropRect();
+      state.footerSourceImage=image;state.footerImage=image;state.footerImageSrc=String(reader.result||"");state.footerImageName=file.name;state.cropRect=fullCropRect();
       $("excerptFooterFileName").textContent=file.name;$("excerptShowFooterImage").checked=true;readUI();updateDependentUI();openCropModal();scheduleRender();
     };reader.readAsDataURL(file);event.target.value="";
   });
   $("btnExcerptFooterCrop")?.addEventListener("click",openCropModal);
   $("btnExcerptFooterClear")?.addEventListener("click",()=>{
-    state.footerSourceImage=null;state.footerImage=null;state.footerImageName="";state.cropRect=null;
+    state.footerSourceImage=null;state.footerImage=null;state.footerImageSrc="";state.footerImageName="";state.cropRect=null;
     $("excerptFooterFileName").textContent="";$("excerptShowFooterImage").checked=false;readUI();updateDependentUI();scheduleRender();
   });
   $("btnExcerptCropClose")?.addEventListener("click",closeCropModal);
@@ -27709,7 +28242,7 @@ rleV10Init();
   });
   const endCropDrag=event=>{if(state.cropDrag?.pointerId===event.pointerId)state.cropDrag=null;};
   cropCanvas?.addEventListener("pointerup",endCropDrag);cropCanvas?.addEventListener("pointercancel",endCropDrag);
-  [["excerptBgColor","excerptBgHex","bgColor"],["excerptBgColor2","excerptBgHex2","bgColor2"],["excerptTextColor","excerptTextHex","textColor"],["excerptAccentColor","excerptAccentHex","accentColor"]].forEach(([picker,hex,key])=>{
+  COLOR_PAIRS.forEach(([picker,hex,key])=>{
     $(picker).addEventListener("input",()=>{syncColorPair(picker,hex,key,false);readUI();scheduleRender();});
     $(hex).addEventListener("change",()=>{syncColorPair(picker,hex,key,true);readUI();scheduleRender();});
   });
@@ -27719,7 +28252,8 @@ rleV10Init();
     number.addEventListener("input",()=>{if(number.value!=="")range.value=String(clampFor(range,number.value));readUI();scheduleRender();});
     number.addEventListener("change",()=>{number.value=String(clampFor(number,number.value));range.value=String(clampFor(range,number.value));readUI();scheduleRender();});
   });
-  const controls=["excerptRatio","excerptTextAlign","excerptTitle","excerptSession","excerptShowTitle","excerptFont","excerptCustomFont","excerptFontWeight","excerptPreserveStyles","excerptBgMode","excerptBgFit","excerptTextShadow","excerptShowFooterImage","excerptFooterPosition","excerptShowSpeaker","excerptShowAvatar","excerptShowDivider","excerptGroupSame","excerptSpeakerColorMode"];
+  const controls=["excerptRatio","excerptTextAlign","excerptTitle","excerptSession","excerptShowTitle","excerptFont","excerptCustomFont","excerptFontWeight","excerptPreserveStyles","excerptBgMode","excerptBgFit","excerptTextShadow","excerptShowFooterImage","excerptFooterPosition","excerptShowSpeaker","excerptShowAvatar","excerptShowDivider","excerptGroupSame","excerptSpeakerColorMode",
+    "excerptGapMarker","excerptSpeakerLayout","excerptQuoteColorMode","excerptQuoteBold","excerptDescStyle","excerptCardMode","excerptTexture","excerptTopBar","excerptQuoteMark","excerptPageNumber","excerptKeepTogether","excerptDate"];
   controls.forEach(id=>{
     const el=$(id);if(!el)return;
     el.addEventListener(el.matches('input[type="text"]')?"input":"change",()=>{readUI();scheduleRender();});
