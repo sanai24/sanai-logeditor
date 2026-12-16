@@ -2,7 +2,7 @@
 
 <html lang="ko">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrKIB5biefm3a+1uZ6raduQh8VQEkfnvcFidcQez52w=' 'sha256-HcYfeu8raUwZNgHzGPHerK8q9k/eevgb0xldtXK6Xco=' 'sha256-1Q/cIGPwNSIp91hQLf7yZsBQkPL+HT4hWmpG1j0mXW8=' 'sha256-WjM2ZgxNGbaRbhYGuSZq8f/tEO6EzzE77oYSm2lXO3U=' 'sha256-gPwH/PwzbsIU79qTL8RKKEUHs4faHUkrkw1DBmaLcPU=' 'sha256-DgUHYJTmIxk1TzY1E+LNO5le2NGjBfB3+2kK+IO4bts=' 'sha256-rhPcvV3pZKX+AArxigX5qQigfEX+L9HMvgUPHkdTwh8='; script-src-attr 'none'; style-src 'unsafe-inline' https:; img-src https: http: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrKIB5biefm3a+1uZ6raduQh8VQEkfnvcFidcQez52w=' 'sha256-HcYfeu8raUwZNgHzGPHerK8q9k/eevgb0xldtXK6Xco=' 'sha256-1Q/cIGPwNSIp91hQLf7yZsBQkPL+HT4hWmpG1j0mXW8=' 'sha256-PjWXMk+pxuWicLFsbVKiL4apmTaNvSQmnW00+aiaaNU=' 'sha256-gPwH/PwzbsIU79qTL8RKKEUHs4faHUkrkw1DBmaLcPU=' 'sha256-DgUHYJTmIxk1TzY1E+LNO5le2NGjBfB3+2kK+IO4bts=' 'sha256-rhPcvV3pZKX+AArxigX5qQigfEX+L9HMvgUPHkdTwh8='; script-src-attr 'none'; style-src 'unsafe-inline' https:; img-src https: http: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -5924,6 +5924,26 @@ body{font-family:var(--sans);letter-spacing:-0.01em;}
 html body .actionMenu > .menuPopover{left:0!important;right:auto!important;}
 html body .actionMenu > .menuPopover.rleFlipRight{left:auto!important;right:0!important;}
 
+/* ===== v11 글꼴 고르기 미리보기(12-16): 크롬·엣지는 사용자 지정 select로 항목마다 그 글꼴, 닫힌 칸은 UI 글꼴. 지원 안 하는 브라우저는 원래 목록 ===== */
+@supports (appearance: base-select){
+  #fontModal select[id$="_preset"], #fontModal select[id$="_preset"]::picker(select){appearance:base-select;}
+  #fontModal select[id$="_preset"]{display:inline-flex;align-items:center;justify-content:space-between;gap:6px;padding:0 8px 0 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel,#fff);color:var(--text);font:inherit;font-size:12px;cursor:pointer;}
+  body.light-mode #fontModal select[id$="_preset"]{background:#fff;}
+  body:not(.light-mode) #fontModal select[id$="_preset"]{background:rgba(255,255,255,.04)!important;color:var(--text)!important;}
+  #fontModal select[id$="_preset"]::picker-icon{content:"▾";font-size:11px;color:var(--muted);transition:transform .15s;}
+  #fontModal select[id$="_preset"]:open::picker-icon{transform:rotate(180deg);}
+  #fontModal select[id$="_preset"]::picker(select){border:1px solid var(--border);border-radius:10px;background:var(--panel,#fff);color:var(--text);padding:4px;box-shadow:0 12px 30px rgba(15,23,42,.18);max-height:min(440px,70vh);min-width:anchor-size(width);}
+  body.light-mode #fontModal select[id$="_preset"]::picker(select){background:#fff;}
+  #fontModal select[id$="_preset"] optgroup{font-family:var(--sans);font-size:10.5px;font-weight:700;color:var(--muted);padding:4px 0 2px;}
+  #fontModal select[id$="_preset"] optgroup legend{padding:2px 8px;}
+  #fontModal select[id$="_preset"] option{font-size:12.5px;font-weight:400;color:var(--text);padding:3px 8px 3px 12px;border-radius:5px;min-height:24px;line-height:1.35;}
+  #fontModal select[id$="_preset"] option{background:transparent!important;}
+  #fontModal select[id$="_preset"] option:hover{background:rgba(127,127,127,.12)!important;}
+  #fontModal select[id$="_preset"] option:checked{background:color-mix(in srgb,var(--modal-accent,var(--accent)) 14%,transparent)!important;color:color-mix(in srgb,var(--modal-accent,var(--accent)) 80%,var(--text));font-weight:600;}
+  #fontModal select[id$="_preset"] option::checkmark{content:"✓";font-family:var(--sans);font-size:11px;margin-right:2px;}
+  #fontModal select[id$="_preset"]:focus-visible{outline:2px solid var(--modal-accent,var(--accent));outline-offset:1px;}
+}
+
 </style>
 <style id="rle-v1101">
 /* ===== v11.0.1 (12-16 사용자 선택) ===== */
@@ -6679,7 +6699,7 @@ html body .modal.rle-minimized .modalHeader .rleWinCtl button{display:inline-fle
           <details class="excerptSection" data-section="text" open>
             <summary class="excerptSectionTitle">텍스트</summary>
             <div class="excerptGrid2">
-              <label class="excerptField"><span>글꼴</span><select id="excerptFont"><option value="preview">현재 프리뷰 본문 폰트</option><option value="system">기본 고딕</option><option value="pretendard">Pretendard</option><option value="notoSans">Noto Sans KR</option><option value="notoSerif">Noto Serif KR</option><option value="nanumMyeongjo">나눔명조</option><option value="kopubBatang" selected>KoPub 바탕</option><option value="maruBuri">마루 부리</option><option value="custom">직접 입력</option></select></label>
+              <label class="excerptField"><span>글꼴</span><select id="excerptFont"><option value="preview">현재 프리뷰 본문 폰트</option><option value="system">기본 고딕</option><option value="pretendard">프리텐다드</option><option value="notoSans">Noto Sans KR</option><option value="notoSerif">Noto Serif KR</option><option value="nanumMyeongjo">나눔명조</option><option value="kopubBatang" selected>KoPub 바탕</option><option value="maruBuri">마루 부리</option><option value="custom">직접 입력</option></select></label>
               <label class="excerptField"><span>본문 굵기</span><select id="excerptFontWeight"><option value="400">보통 · 400</option><option value="500">중간 · 500</option><option value="600">반굵게 · 600</option><option value="700">굵게 · 700</option></select></label>
               <label class="excerptField excerptFieldWide excerptHidden" id="excerptCustomFontWrap"><span>font-family 이름</span><input id="excerptCustomFont" type="text" placeholder="예: Eulyoo1945"/></label>
               <label class="excerptField"><span>본문·제목 정렬</span><select id="excerptTextAlign"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label>
@@ -10968,7 +10988,7 @@ html.rleSnapOn .rleMsgTop, body.rleSnapOn .rleMsgTop{ scroll-snap-align: start; 
   const FONT_PRESETS = {
     "": { label:"기본 폰트", family:"", weights:[], loader:"" },
     "pretendard": {
-      label:"Pretendard", family:"Pretendard",
+      label:"프리텐다드", family:"Pretendard",
       weights:[100,200,300,400,500,600,700,800,900],
       loader:`@import url('https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css');`
     },
@@ -11010,15 +11030,46 @@ html.rleSnapOn .rleMsgTop, body.rleSnapOn .rleMsgTop{ scroll-snap-align: start; 
       weights:[200,300,400,600,700],
       loader:`@import url('https://cdn.jsdelivr.net/gh/fonts-archive/MaruBuri@977eeff68d1d40bcef341f09c1f56cce1903bb8a/MaruBuri.css');`
     },
+    "suit": {
+      label:"SUIT", family:"SUIT",
+      weights:[100,200,300,400,500,600,700,800,900],
+      loader:`@import url('https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@v2.0.5/fonts/static/woff2/SUIT.css');`
+    },
+    "spoqahansansneo": {
+      label:"스포카 한 산스 Neo", family:"Spoqa Han Sans Neo",
+      weights:[100,300,400,500,700],
+      loader:`@import url('https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@v3.3.0/css/SpoqaHanSansNeo.css');`
+    },
+    "gyeonggibatang": {
+      label:"경기천년바탕", family:"Gyeonggi Batang",
+      weights:[400,700],
+      loader:`@font-face{font-family:'Gyeonggi Batang';font-weight:400;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/fonts-archive/GyeonggiBatang@173cb9a250a8741bb4b9f20b7d7bb9acfe20114f/GyeonggiBatang-Regular.woff2') format('woff2');}
+@font-face{font-family:'Gyeonggi Batang';font-weight:700;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/fonts-archive/GyeonggiBatang@173cb9a250a8741bb4b9f20b7d7bb9acfe20114f/GyeonggiBatang-Bold.woff2') format('woff2');}`
+    },
+    "gowunbatang": {
+      label:"고운바탕", family:"Gowun Batang",
+      weights:[400,700],
+      loader:`@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400%3B700&display=swap');`
+    },
     "iropkebatang": {
       label:"이롭게바탕", family:"Iropke Batang", fallback:"serif",
       weights:[400],
-      loader:`@import url('//cdn.jsdelivr.net/font-iropke-batang/1.2/font-iropke-batang.css');`
+      loader:`@font-face{font-family:'Iropke Batang';font-style:normal;font-weight:400;font-display:swap;src:url('https://cdn.jsdelivr.net/font-iropke-batang/1.2/IropkeBatangM.woff') format('woff'),url('https://cdn.jsdelivr.net/font-iropke-batang/1.2/IropkeBatangM.ttf') format('truetype');}`
     },
     "galmuri11": {
       label:"갈무리", family:"Galmuri11",
       weights:[400,700],
-      loader:`@import url('https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css');`
+      loader:`@import url('https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css');`
+    },
+    "galmuri14": {
+      label:"갈무리14 (큰 글씨)", family:"Galmuri14",
+      weights:[400],
+      loader:`@import url('https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css');`
+    },
+    "neodgmpro": {
+      label:"Neo둥근모 Pro", family:"NeoDunggeunmo Pro",
+      weights:[400],
+      loader:`@import url('https://cdn.jsdelivr.net/gh/neodgm/neodgm-pro-webfont@1.020/neodgm_pro/style.css');`
     },
     "gmarketsans": {
       label:"G마켓 산스", family:"GMarketSans",
@@ -12222,8 +12273,15 @@ html.rleSnapOn .rleMsgTop, body.rleSnapOn .rleMsgTop{ scroll-snap-align: start; 
       `${scope}.message .avatar img{ max-width:28px !important; height:auto !important; max-height:28px !important; vertical-align:middle !important; }`
     ].join("\n"));
 
-    const css = rules.join("\n\n").trim();
+    const css = rleHoistImports(rules.join("\n\n").trim());
     return rlePackSettings("style",settings,css);
+  }
+  function rleHoistImports(css){
+    const re = /@import\s+(?:url\(\s*(?:"[^"]*"|'[^']*'|[^)]*)\s*\)|"[^"]*"|'[^']*')[^;{}]*;/gi;
+    const found = [];
+    const rest = String(css || "").replace(re, m => { if(!found.includes(m)) found.push(m); return ""; });
+    if(!found.length) return css;
+    return (found.join("\n") + "\n\n" + rest.replace(/\n{3,}/g, "\n\n").trim()).trim();
   }
 
   function stripExistingRleCustomStyle(htmlText){
@@ -20541,9 +20599,9 @@ window.__rleCzPresetEnter = openPresetModal; window.__rleCzPresetLeave = closePr
 
   function buildPresetOptionsHTML(){
     const groups = [
-      { label:"고딕·산세리프", ids:["pretendard","presentation","kopubdotum","gmarketsans"] },
-      { label:"바탕·세리프", ids:["eulyoo1945","kopubbatang","ridibatang","maruburi","iropkebatang"] },
-      { label:"픽셀·장식", ids:["galmuri11"] }
+      { label:"고딕·산세리프", ids:["suit","spoqahansansneo","gmarketsans","kopubdotum","presentation","pretendard"] },
+      { label:"바탕·세리프", ids:["gyeonggibatang","gowunbatang","ridibatang","maruburi","eulyoo1945","iropkebatang","kopubbatang"] },
+      { label:"픽셀·장식", ids:["galmuri11","galmuri14","neodgmpro"] }
     ];
     const used = new Set(["", "custom"]);
     const option = id => {
@@ -23289,6 +23347,40 @@ btnBox.appendChild(btnDl);
     applyParenMutedToRoot(el, Object.assign({}, customStyleState, {enabled:true, parenMuted:Object.assign({}, pm, {enabled:true, mode, muteUnquoted:true})}));
     return true;
   };
+
+  // ===== v11 글꼴 고르기 미리보기(12-16): 목록을 펼치면 항목을 그 글꼴로 보여 줌. 닫힌 칸은 UI 기본 글꼴 =====
+  (function(){
+    const SEL = '#fontModal select[id$="_preset"]';
+    let loaded = false;
+    function loadFonts(){
+      if(loaded) return; loaded = true;
+      const imports = [], faces = [];
+      for(const p of Object.values(FONT_PRESETS)){
+        const css = String(p && p.loader || "");
+        (css.match(/@import\s+url\([^)]*\)\s*;/gi) || []).forEach(s => imports.push(s));
+        const rest = css.replace(/@import\s+url\([^)]*\)\s*;/gi, "").trim();
+        if(rest) faces.push(rest);
+      }
+      const st = document.createElement("style");
+      st.id = "rleFontPickerFonts";
+      st.textContent = imports.join("\n") + "\n" + faces.join("\n");
+      document.head.appendChild(st);
+    }
+    function decorate(sel){
+      for(const opt of sel.options){
+        const p = FONT_PRESETS[opt.value];
+        if(p && p.family) opt.style.fontFamily = `'${p.family}', var(--sans)`;
+      }
+    }
+    const prep = e => {
+      const sel = e.target && e.target.closest && e.target.closest(SEL);
+      if(!sel) return;
+      loadFonts(); decorate(sel);
+    };
+    document.addEventListener("pointerdown", prep, true);
+    document.addEventListener("focusin", prep, true);
+    document.addEventListener("keydown", prep, true);
+  })();
 
 
 
