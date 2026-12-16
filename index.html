@@ -2,7 +2,7 @@
 
 <html lang="ko">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrKIB5biefm3a+1uZ6raduQh8VQEkfnvcFidcQez52w=' 'sha256-HcYfeu8raUwZNgHzGPHerK8q9k/eevgb0xldtXK6Xco=' 'sha256-1Q/cIGPwNSIp91hQLf7yZsBQkPL+HT4hWmpG1j0mXW8=' 'sha256-PQvG92pKFXu1vWIF/L9/A1YljskPeUzZ6QG3ZfOYGRw=' 'sha256-gPwH/PwzbsIU79qTL8RKKEUHs4faHUkrkw1DBmaLcPU=' 'sha256-DgUHYJTmIxk1TzY1E+LNO5le2NGjBfB3+2kK+IO4bts=' 'sha256-rhPcvV3pZKX+AArxigX5qQigfEX+L9HMvgUPHkdTwh8='; script-src-attr 'none'; style-src 'unsafe-inline' https:; img-src https: http: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrKIB5biefm3a+1uZ6raduQh8VQEkfnvcFidcQez52w=' 'sha256-HcYfeu8raUwZNgHzGPHerK8q9k/eevgb0xldtXK6Xco=' 'sha256-1Q/cIGPwNSIp91hQLf7yZsBQkPL+HT4hWmpG1j0mXW8=' 'sha256-Y8jedVVxGez0GQzIKjJ73ZMD/oTYMHn7iUjHlDW9KhI=' 'sha256-gPwH/PwzbsIU79qTL8RKKEUHs4faHUkrkw1DBmaLcPU=' 'sha256-DgUHYJTmIxk1TzY1E+LNO5le2NGjBfB3+2kK+IO4bts=' 'sha256-rhPcvV3pZKX+AArxigX5qQigfEX+L9HMvgUPHkdTwh8='; script-src-attr 'none'; style-src 'unsafe-inline' https:; img-src https: http: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -6051,6 +6051,29 @@ html body #fontModal .czParenWrap .csParenSetting > label.csInlineToggle input{m
 html body #fontModal .czParenWrap .csParenSetting > label.csInlineToggle span{display:inline-flex;align-items:center;line-height:1.2;font-size:11.5px;}
 html body #fontModal .czParenWrap .csParenSetting > input[type=text]{width:80px!important;}
 html body #fontModal .czParenWrap .csUnquotedSetting label{align-items:center!important;}
+/* 12-16: 왼쪽 패널 머리 버튼 hover 통일 — 바깥 고리(3px 그림자) 없음, 테두리는 바탕과 같은 색.
+   색 있는 버튼은 제 색으로 채움, 무채색 버튼은 옅은 회색. 키보드 초점 고리는 :focus-visible에서만 */
+html body #btnLoadFile, html body #btnApply, html body #btnClear, html body details.actionMenu--edit > summary, html body #btnFindReplace, html body #btnCustomize{transition:background-color .12s,color .12s,border-color .12s!important;}
+html body #btnLoadFile:hover, html body details.actionMenu--edit > summary:hover, html body details.actionMenu--edit[open] > summary{background:#e9ecf2!important;border-color:#e9ecf2!important;color:var(--text)!important;box-shadow:none!important;}
+body:not(.light-mode) #btnLoadFile:hover, body:not(.light-mode) details.actionMenu--edit > summary:hover, body:not(.light-mode) details.actionMenu--edit[open] > summary{background:#343a48!important;border-color:#343a48!important;box-shadow:none!important;outline:0;}
+html body #btnApply:hover{background:color-mix(in srgb,#466eba 82%,#000)!important;border-color:color-mix(in srgb,#466eba 82%,#000)!important;color:#fff!important;box-shadow:none!important;}
+html body #btnClear:hover{background:#b84050!important;border-color:#b84050!important;color:#fff!important;box-shadow:none!important;}
+html body #btnFindReplace:hover{background:#a84470!important;border-color:#a84470!important;color:#fff!important;box-shadow:none!important;}
+html body #btnCustomize:hover{background:#68449d!important;border-color:#68449d!important;color:#fff!important;box-shadow:none!important;}
+body:not(.light-mode) #btnFindReplace:hover{background:#b8507e!important;border-color:#b8507e!important;}
+body:not(.light-mode) #btnCustomize:hover{background:#7a52c7!important;border-color:#7a52c7!important;}
+html body #btnLoadFile:focus-visible, html body #btnApply:focus-visible, html body #btnClear:focus-visible, html body details.actionMenu--edit > summary:focus-visible, html body #btnFindReplace:focus-visible, html body #btnCustomize:focus-visible{outline:2px solid #5a8dee!important;outline-offset:2px!important;}
+/* 12-16 사용자 선택 A: 배경·패널 머리줄 그라데이션(파랑·분홍) → 모노톤 단색 */
+html body.light-mode{background:#f3f4f6!important;}
+html body:not(.light-mode){background:#14161b!important;}
+html body.light-mode .ph{background:#fafbfc!important;}
+html body:not(.light-mode) .ph{background:rgba(255,255,255,.035)!important;}
+
+/* ===== 입력 안내문(12-16): 4줄, UI 글꼴, 낮은 입력칸에서도 안 잘리게 ===== */
+html body .inputGuide{font-family:var(--sans,inherit);line-height:1.45;inset:9px 12px;letter-spacing:-.01em;}
+html body .inputGuideMain{font-size:12px;font-weight:600;}
+html body .inputGuideStep{font-size:11px;margin-left:13px;opacity:.9;}
+html body .inputGuideLoad{margin-top:5px;}
 
 </style>
 <style id="rle-v1101">
@@ -6190,13 +6213,10 @@ html body .modal.rle-minimized .modalHeader .rleWinCtl button{display:inline-fle
 <div class="inputWrap">
 <textarea id="input" placeholder=" " aria-label="Roll20 로그 원본 입력"></textarea>
 <div class="inputGuide" aria-hidden="true">
-  <div class="inputGuideLine inputGuideMain">★ 여기에 Roll20 로그를 붙여넣을 수 있습니다.</div>
-  <div class="inputGuideLine inputGuideStep">─ 채팅 기록(Chat Archive)에서 ‘Show on One Page’ 선택</div>
-  <div class="inputGuideLine inputGuideStep">▼ 전체 선택(Ctrl+A) 또는 필요한 부분 드래그</div>
-  <div class="inputGuideLine inputGuideStep">▼ 복사(Ctrl+C) → 붙여넣기(Ctrl+V)</div>
-  <div class="inputGuideLine inputGuideMain inputGuideLoad">─ 저장한 로그는 ‘불러오기’ 또는 파일 드래그로 열 수 있습니다.</div>
-  <div class="inputGuideLine inputGuideStep inputGuideFormat">(HTML·TXT)</div>
-  <div class="inputGuideLine inputGuideMain">★ 코코포리아 로그(전체 탭 HTML)도 불러오거나 붙여넣을 수 있습니다.</div>
+  <div class="inputGuideLine inputGuideMain">★ 여기에 Roll20 로그를 붙여넣으세요</div>
+  <div class="inputGuideLine inputGuideStep">채팅 기록 ‘Show on One Page’ → Ctrl+A → Ctrl+C</div>
+  <div class="inputGuideLine inputGuideMain inputGuideLoad">★ 저장한 로그·코코포리아 로그는 ‘불러오기’</div>
+  <div class="inputGuideLine inputGuideStep">HTML·TXT 파일을 여기로 끌어다 놓아도 돼요</div>
 </div>
 </div>
 <div class="ph">
@@ -10688,19 +10708,20 @@ function rleSettingsHash(css){let h=2166136261;for(const c of String(css).trim()
 function rlePackSettings(kind,settings,css){
   const clean=RLESecurity.css(kind==='style'?RLEColorTools.css(rleRenameMutedCss(css)):css).trim();
   const data={version:1,kind,hash:rleSettingsHash(clean),partial:!!rleLogSession?.partial,settings};
-  return clean+'\n/* rle-settings-v1:'+encodeURIComponent(JSON.stringify(data)).replace(/\*/g,'%2A')+' */';
+  // v11: URL 인코딩(약 1.7배) 대신 JSON 그대로. 주석·태그를 깨는 * < > & 는 \u 이스케이프(JSON 문자열 안에서만 나옴)
+  return clean+'\n/* rle-settings-v1j:'+JSON.stringify(data).replace(/[*<>&]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'))+' */';
 }
 function rleUnpackSettings(css,kind){
-  const matches=[...String(css).matchAll(/\/\* rle-settings-v1:([^]*?) \*\//g)];
-  if(matches.length!==1 || matches[0][1].length>4000000)return null;
+  const matches=[...String(css).matchAll(/\/\* rle-settings-v1(j?):([^]*?) \*\//g)];
+  if(matches.length!==1 || matches[0][2].length>4000000)return null;
   try{
-    const item=JSON.parse(decodeURIComponent(matches[0][1]));
+    const item=JSON.parse(matches[0][1]==='j'?matches[0][2]:decodeURIComponent(matches[0][2]));
     const raw=css.replace(matches[0][0],'').trim();
     if(item.version!==1 || item.kind!==kind || !item.settings || typeof item.settings!=='object' || Array.isArray(item.settings) || item.hash!==rleSettingsHash(raw))return null;
     return {settings:item.settings,partial:!!item.partial};
   }catch(_){return null;}
 }
-function rlePlainCss(css){return String(css).replace(/\/\* rle-settings-v1:[^]*? \*\//g,'').trim();}
+function rlePlainCss(css){return String(css).replace(/\/\* rle-settings-v1j?:[^]*? \*\//g,'').trim();}
 function rleCssRules(css){
   const sheet=new CSSStyleSheet();sheet.replaceSync(css);
   return [...sheet.cssRules];
@@ -14434,8 +14455,101 @@ if(k === "font-family" && isRoll20DefaultDescFontFamily(v)) return true;
     }
     applyRolltemplateMaxWidth(root, opts.sheetResultWidthMode, opts.sheetResultWidth);
     if(opts.rollResultTidy) tidyRoll20RollResults(root);
+    rleLiteOutput(root);
 
     return body.innerHTML.trim();
+  }
+
+  // v11 경량화(늘 켬): 보이는 모양은 그대로 두고 인라인 서식·속성의 군더더기만 뺌
+  function rleLiteOutput(root){
+    const splitDecl = text => {
+      const out = []; let cur = "", depth = 0, q = "";
+      for(const ch of String(text)){
+        if(q){ cur += ch; if(ch === q) q = ""; continue; }
+        if(ch === '"' || ch === "'"){ q = ch; cur += ch; continue; }
+        if(ch === "(") depth++; else if(ch === ")") depth = Math.max(0, depth - 1);
+        if(ch === ";" && !depth){ out.push(cur); cur = ""; continue; }
+        cur += ch;
+      }
+      out.push(cur);
+      const list = [];
+      for(const d of out){
+        const i = d.indexOf(":"); if(i < 0) continue;
+        const prop = d.slice(0, i).trim(); let val = d.slice(i + 1).trim(); if(!prop || !val) continue;
+        let imp = false; if(/!\s*important\s*$/i.test(val)){ imp = true; val = val.replace(/\s*!\s*important\s*$/i, ""); }
+        list.push({prop: prop.startsWith("--") ? prop : prop.toLowerCase(), val, imp});
+      }
+      return list;
+    };
+    const hex2 = n => Math.max(0, Math.min(255, Math.round(+n))).toString(16).padStart(2, "0");
+    const shortHex = h => /^#([0-9a-f])\1([0-9a-f])\2([0-9a-f])\3$/.test(h) ? "#" + h[1] + h[3] + h[5] : h;
+    const tidyVal = v => {
+      if(/url\(|["']/.test(v)) return v.replace(/\s+/g, " ").trim();   // 주소·글꼴 이름은 건드리지 않음
+      v = v.replace(/rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(?:,\s*(1|1\.0+|0?\.\d+|0)\s*)?\)/gi, (m, r, g, b, a) => {
+        if(a === undefined || +a === 1) return shortHex("#" + hex2(r) + hex2(g) + hex2(b));
+        if(+a === 0) return m;   // transparent 계열은 그대로(의미 차이 방지)
+        return m.replace(/\s+/g, "");
+      });
+      v = v.replace(/(^|[\s,(])0px\b/g, "$10").replace(/(^|[\s,(])0\.(\d)/g, "$1.$2").replace(/\s*,\s*/g, ",").replace(/\s+/g, " ").trim();
+      return v;
+    };
+    const join = list => list.map(d => d.prop + ":" + d.val + (d.imp ? "!important" : "")).join(";");
+    // 판정 카드 안에서 실제로 쓰이는 CSS 변수
+    const usedVars = new Set();
+    const scanVars = t => { for(const m of String(t || "").matchAll(/var\(\s*(--[\w-]+)/g)) usedVars.add(m[1]); };
+    root.querySelectorAll("[style]").forEach(el => scanVars(el.getAttribute("style")));
+    root.querySelectorAll("style").forEach(el => scanVars(el.textContent));
+    try{ scanVars(JSON.stringify(typeof customSheetState !== "undefined" ? customSheetState : null)); scanVars(JSON.stringify(typeof customStyleState !== "undefined" ? customStyleState : null)); }catch(_){}
+    const SIZE = /^(width|height|min-width|min-height|max-width|max-height|flex-basis|inline-size|block-size)$/;
+    const OFFS = /^(top|left|right|bottom|inset|z-index)$/;
+    const BG_INIT = {"background-image":/^none$/i, "background-position":/^(0%? 0%?|0% 0%|left top|0 0)$/i, "background-size":/^auto( auto)?$/i,
+      "background-repeat":/^repeat$/i, "background-attachment":/^scroll$/i, "background-origin":/^padding-box$/i, "background-clip":/^border-box$/i};
+    const BD = ["border-width", "border-style", "border-color", "border-image"];
+    const posOf = el => { const m = /(?:^|;)\s*position\s*:\s*(absolute|fixed|sticky)/i.exec(el.getAttribute("style") || ""); return !!m; };
+    for(const el of root.querySelectorAll("[style]")){
+      let list = splitDecl(el.getAttribute("style"));
+      const inRt = !!el.closest('[class*="sheet-rolltemplate"]');
+      if(inRt){
+        const has = p => list.some(d => d.prop === p);
+        // 쓰지 않는 CSS 변수
+        list = list.filter(d => !d.prop.startsWith("--") || usedVars.has(d.prop));
+        // box-sizing:content-box는 크기 지정이 없으면 효과 없음
+        if(!list.some(d => SIZE.test(d.prop))) list = list.filter(d => !(d.prop === "box-sizing" && /^content-box$/i.test(d.val)));
+        // position:relative는 위치·z-index가 없고 안쪽에 absolute 요소가 없으면 효과 없음
+        if(!list.some(d => OFFS.test(d.prop)) && ![...el.querySelectorAll("[style]")].some(posOf))
+          list = list.filter(d => !(d.prop === "position" && /^relative$/i.test(d.val)));
+        // border longhand 4개(none) → border:none
+        if(BD.every(has)){
+          const st = list.find(d => d.prop === "border-style");
+          if(/^none$/i.test(st.val)){
+            const imp = BD.some(p => list.find(d => d.prop === p).imp);
+            const at = list.findIndex(d => BD.includes(d.prop));
+            const rest = list.filter(d => !BD.includes(d.prop));
+            rest.splice(Math.min(at, rest.length), 0, {prop:"border", val:"none", imp});
+            list = rest;
+          }
+        }
+        // background longhand(전부 초기값) + 색 → background:색
+        const bgKeys = Object.keys(BG_INIT);
+        if(bgKeys.every(has) && list.every(d => !bgKeys.includes(d.prop) || BG_INIT[d.prop].test(d.val))){
+          const col = list.find(d => d.prop === "background-color");
+          const imp = list.some(d => (bgKeys.includes(d.prop) || d.prop === "background-color") && d.imp);
+          const at = list.findIndex(d => bgKeys.includes(d.prop) || d.prop === "background-color");
+          const rest = list.filter(d => !bgKeys.includes(d.prop) && d.prop !== "background-color");
+          rest.splice(Math.min(at, rest.length), 0, {prop:"background", val: col ? col.val : "none", imp});
+          list = rest;
+        }
+      }
+      list.forEach(d => { if(!d.prop.startsWith("--")) d.val = tidyVal(d.val); });
+      const next = join(list);
+      if(next) el.setAttribute("style", next); else el.removeAttribute("style");
+    }
+    // Roll20 툴팁 스크립트 전용 클래스(블로그에선 동작 안 함). 마우스 올림 설명(title)은 유지
+    for(const el of root.querySelectorAll(".showtip, [class*='tipsy']")){
+      for(const c of [...el.classList]) if(c === "showtip" || c === "tipsy" || /^tipsy-/.test(c)) el.classList.remove(c);
+      if(!el.classList.length) el.removeAttribute("class");
+    }
+    root.querySelectorAll('.avatar[aria-hidden="true"]').forEach(el => el.removeAttribute("aria-hidden"));
   }
 
   // v11: Roll20 /roll 결과를 인라인 서식만으로 정리(백업 블로그에 Roll20 CSS·주사위 글꼴이 없어도 깨지지 않게)
