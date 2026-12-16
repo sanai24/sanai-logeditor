@@ -2,7 +2,7 @@
 
 <html lang="ko">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrKIB5biefm3a+1uZ6raduQh8VQEkfnvcFidcQez52w=' 'sha256-HcYfeu8raUwZNgHzGPHerK8q9k/eevgb0xldtXK6Xco=' 'sha256-1Q/cIGPwNSIp91hQLf7yZsBQkPL+HT4hWmpG1j0mXW8=' 'sha256-Y8jedVVxGez0GQzIKjJ73ZMD/oTYMHn7iUjHlDW9KhI=' 'sha256-gPwH/PwzbsIU79qTL8RKKEUHs4faHUkrkw1DBmaLcPU=' 'sha256-DgUHYJTmIxk1TzY1E+LNO5le2NGjBfB3+2kK+IO4bts=' 'sha256-rhPcvV3pZKX+AArxigX5qQigfEX+L9HMvgUPHkdTwh8='; script-src-attr 'none'; style-src 'unsafe-inline' https:; img-src https: http: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrKIB5biefm3a+1uZ6raduQh8VQEkfnvcFidcQez52w=' 'sha256-HcYfeu8raUwZNgHzGPHerK8q9k/eevgb0xldtXK6Xco=' 'sha256-1Q/cIGPwNSIp91hQLf7yZsBQkPL+HT4hWmpG1j0mXW8=' 'sha256-/l5upOVhUjtjD25lf3IQ5lACxXZQ8m90+bSufZLNZF8=' 'sha256-gPwH/PwzbsIU79qTL8RKKEUHs4faHUkrkw1DBmaLcPU=' 'sha256-DgUHYJTmIxk1TzY1E+LNO5le2NGjBfB3+2kK+IO4bts=' 'sha256-rhPcvV3pZKX+AArxigX5qQigfEX+L9HMvgUPHkdTwh8=' 'sha256-jllDVQv1HoR+BuJKx9zRoMB8NJ1Zpw405fQIACUB+xY='; script-src-attr 'none'; style-src 'unsafe-inline' https:; img-src https: http: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -16,7 +16,7 @@
   --text:#e7eefc;
   --muted:#9fb0d0;
   --border:rgba(255,255,255,.08);
-  --accent:#5aa7ff;
+  --accent:var(--rose-t);
   --danger:#ff5a70;
   --ok:#45d38a;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
@@ -983,12 +983,12 @@ code.kbd{
   .styledStyleEditorBody{padding:6px 8px 7px;border-top:1px solid var(--border);}
   .styledStyleEditorHead{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-bottom:7px;}
   .styledStyleEditorTitle{font-size:12px;font-weight:850;color:var(--accent-strong);}
-  .styledStyleBeta{display:inline-flex;align-items:center;padding:1px 5px;border:1px solid rgba(230,108,157,.42);border-radius:999px;background:rgba(230,108,157,.1);color:#e66c9d;font-size:8px;font-weight:850;line-height:1.35;}
+  .styledStyleBeta{display:inline-flex;align-items:center;padding:1px 5px;border:1px solid rgba(194,65,122,.42);border-radius:999px;background:rgba(194,65,122,.1);color:var(--rose-t);font-size:8px;font-weight:850;line-height:1.35;}
   .styledStyleSelection{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:10px;text-align:right;}
-  .styledStyleEffectBadge{padding:2px 6px;border:1px solid rgba(230,108,157,.42);border-radius:999px;background:rgba(230,108,157,.1);color:#e66c9d;font-size:9px;font-weight:800;white-space:nowrap;}
+  .styledStyleEffectBadge{padding:2px 6px;border:1px solid rgba(194,65,122,.42);border-radius:999px;background:rgba(194,65,122,.1);color:var(--rose-t);font-size:9px;font-weight:800;white-space:nowrap;}
   .styledStyleEffectBadge[hidden]{display:none!important;}
   .styledStyleEffectBadge.is-actionable{cursor:pointer;}
-  .styledStyleEffectBadge.is-actionable:hover,.styledStyleEffectBadge.is-actionable:focus-visible{background:rgba(230,108,157,.22);outline:1px solid #e66c9d;}
+  .styledStyleEffectBadge.is-actionable:hover,.styledStyleEffectBadge.is-actionable:focus-visible{background:rgba(194,65,122,.22);outline:1px solid var(--rose-t);}
   .styledStyleEffectBadge:disabled{cursor:default;opacity:1;}
   .styledStyleToggle{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:72px;height:28px;padding:0 8px;border:1px solid rgba(114,167,255,.4);border-radius:8px;background:rgba(114,167,255,.08);color:var(--accent-strong);font-size:10px;font-weight:800;white-space:nowrap;}
   .styledStyleToggleIcon{font-size:11px;line-height:1;}
@@ -1009,7 +1009,7 @@ code.kbd{
   .styledTextShadowDetails input[type="number"],.styledTextShadowDetails input[type="text"]{width:100%;min-width:0;height:28px;font-size:10px;}
   .styledTextShadowColor{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px;}
   .styledTextShadowColor input[type="color"]{width:28px;height:28px;padding:1px;border:1px solid var(--border);border-radius:6px;background:transparent;}
-  .styledTextShadowWarning{grid-column:1/-1;color:#e66c9d;font-size:9px;line-height:1.4;}
+  .styledTextShadowWarning{grid-column:1/-1;color:var(--rose-t);font-size:9px;line-height:1.4;}
   .styledStyleHint{margin-top:6px;color:var(--muted);font-size:10px;line-height:1.4;}
   .styledStyleTabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:5px;padding:2px;border:1px solid var(--border);border-radius:9px;background:rgba(127,127,127,.045);}
   .styledStyleTabs .btn{width:100%;height:27px;padding:3px 8px;}
@@ -1061,7 +1061,7 @@ code.kbd{
   .styledBoxShadowControls.wide{grid-template-columns:27px minmax(85px,1fr) repeat(4,46px) auto;}
   .styledBoxShadowControls>input[type="color"]{width:27px;height:27px;padding:2px;border:1px solid var(--border);border-radius:7px;background:transparent;}
   .styledBoxInset{display:inline-flex;align-items:center;gap:3px;color:var(--muted);font-size:9px;white-space:nowrap;}
-  .styledBoxShadowWarning{margin:0 7px 6px;padding:5px 7px;border:1px solid rgba(230,108,157,.35);border-radius:7px;background:rgba(230,108,157,.07);color:#e66c9d;font-size:9px;line-height:1.4;}
+  .styledBoxShadowWarning{margin:0 7px 6px;padding:5px 7px;border:1px solid rgba(194,65,122,.35);border-radius:7px;background:rgba(194,65,122,.07);color:var(--rose-t);font-size:9px;line-height:1.4;}
   .styledBoxMarginGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;}
   .styledBoxMarginGrid label{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px;color:var(--muted);font-size:9px;}
   .styledBoxMarginGrid .input{width:100%;min-width:0;height:28px;font-size:9px;}
@@ -1444,10 +1444,10 @@ code.kbd{
 #fontModal .csRollBool input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2;}
 #fontModal .csRollBoolTrack{position:relative;width:34px;height:19px;border:1px solid var(--border);border-radius:999px;background:rgba(127,127,127,.2);transition:.16s ease;}
 #fontModal .csRollBoolThumb{position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform .16s ease;}
-#fontModal .csRollBool input:checked + .csRollBoolTrack{background:#e66c9d;border-color:#e66c9d;}
+#fontModal .csRollBool input:checked + .csRollBoolTrack{background:var(--rose-t);border-color:var(--rose-t);}
 #fontModal .csRollBool input:checked + .csRollBoolTrack .csRollBoolThumb{transform:translateX(15px);}
 #fontModal .csRollBoolText{min-width:28px;font-size:9px;font-weight:850;color:var(--muted);}
-#fontModal .csRollBoolText .true{display:none;color:#e66c9d;}
+#fontModal .csRollBoolText .true{display:none;color:var(--rose-t);}
 #fontModal .csRollBool input:checked ~ .csRollBoolText .false{display:none;}
 #fontModal .csRollBool input:checked ~ .csRollBoolText .true{display:inline;}
 #fontModal .csRollSection{padding:8px 0 2px;border-top:1px solid var(--border);}
@@ -2561,8 +2561,8 @@ body.light-mode #czPanelPreset .presetPreviewBar{ background:#f3f7fd; }
 
 /* ===== v8.6.0: Editor UI refresh ===== */
 :root{
-  --accent:#72a7ff;
-  --accent-strong:#4f8ff7;
+  --accent:var(--rose-t);
+  --accent-strong:#c2417a;
   --focus:rgba(114,167,255,.38);
   --shadow:0 18px 50px rgba(0,0,0,.32);
   --success-text:#bdf7d5;
@@ -2648,7 +2648,7 @@ header .stats{ gap:7px; flex-wrap:nowrap; }
 }
 #statusBar.ok::before{ background:var(--ok); box-shadow:0 0 0 3px rgba(69,211,138,.12); }
 #statusBar.err::before{ background:var(--danger); box-shadow:0 0 0 3px rgba(255,90,112,.12); }
-#statusBar.work::before{ background:#72a7ff; box-shadow:0 0 0 3px rgba(114,167,255,.13); }
+#statusBar.work::before{ background:var(--rose-t); box-shadow:0 0 0 3px rgba(114,167,255,.13); }
 #statusBar.warn::before{ background:#f6c453; box-shadow:0 0 0 3px rgba(246,196,83,.14); }
 #statusBar.work{color:#9dc3ff;}
 #statusBar.warn{color:#f6c453;}
@@ -2789,8 +2789,8 @@ body.light-mode .opt{ background:transparent; border-bottom-color:rgba(15,23,42,
 .opt label{ font-weight:700; }
 .opt small{ line-height:1.45; }
 input[type="checkbox"],input[type="radio"]{ accent-color:var(--accent-strong); }
-body.light-mode #optDeleteConfirm{accent-color:#E66C9D;}
-body.light-mode #optDeleteConfirm:focus-visible{outline:2px solid rgba(230,108,157,.38);outline-offset:2px;}
+body.light-mode #optDeleteConfirm{accent-color:var(--rose-t);}
+body.light-mode #optDeleteConfirm:focus-visible{outline:2px solid rgba(194,65,122,.38);outline-offset:2px;}
 input[type="number"],input[type="text"],select{
   min-height:30px;
   border-radius:8px;
@@ -2798,7 +2798,7 @@ input[type="number"],input[type="text"],select{
 
 /* ===== v9.0.1: Roll20 CSS mode selector ===== */
 .cssModeControl{width:100%;min-width:0;}
-.cssModeTitleStar{color:#e66c9d;font-weight:900;}
+.cssModeTitleStar{color:var(--rose-t);font-weight:900;}
 .cssModeControl .select-long{width:100%;margin-top:7px;}
 .cssModeNote{
   margin-top:7px;
@@ -3140,7 +3140,7 @@ body.light-mode .statsSection{ background:rgba(0,0,0,.025); }
 }
 .statsDeltaGood{ color:var(--ok) !important; }
 .statsDeltaBad{ color:var(--danger) !important; }
-.statsDeltaAdded{ color:var(--ui-purple,#815dc2) !important; }
+.statsDeltaAdded{ color:var(--ui-purple,var(--rose-t)) !important; }
 @media (max-width:640px){
   #statsModal .modal{
     min-width:calc(100vw - 16px);
@@ -3590,8 +3590,8 @@ body.light-mode .frField input,body.light-mode .frField select{background:#fff;}
 }
 body.light-mode .frRuleRow{background:#f8fafc;}
 .frRuleBadge{padding:2px 5px;border-radius:999px;background:rgba(90,167,255,.12);color:var(--accent);font-size:9px;font-weight:800;white-space:nowrap;}
-.frRuleBadge.is-punctuation{background:rgba(230,108,157,.13);color:#e66c9d;}
-body.light-mode .frRuleBadge.is-punctuation{color:#b83265;background:rgba(230,108,157,.1);}
+.frRuleBadge.is-punctuation{background:rgba(194,65,122,.13);color:var(--rose-t);}
+body.light-mode .frRuleBadge.is-punctuation{color:#a8346a;background:rgba(194,65,122,.1);}
 .frRuleText{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;line-height:1.4;font-size:10px;color:var(--text);}
 .frRuleText code{font-family:var(--mono);font-size:9px;color:inherit;}
 .frRuleRow.is-disabled{opacity:.52;}
@@ -3602,33 +3602,33 @@ body.light-mode .frRuleBadge.is-punctuation{color:#b83265;background:rgba(230,10
 .frRuleOrderNote{font-size:9px;color:var(--muted);margin:-1px 0 6px 26px;}
 .frScopeHelp{font-size:9px;line-height:1.4;color:var(--muted);margin-top:-3px;}
 .frQuickTools{border-top:1px solid var(--border);padding-top:9px;}
-.frQuickTitle{color:#e66c9d;margin-bottom:8px;}
-body.light-mode .frQuickTitle{color:#b83265;}
-.frQuickBody{display:flex;flex-direction:column;gap:8px;padding-left:10px;border-left:2px solid rgba(230,108,157,.28);}
-.frPunctSetting{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px;border:1px solid rgba(230,108,157,.22);border-radius:9px;background:rgba(230,108,157,.055);}
+.frQuickTitle{color:var(--rose-t);margin-bottom:8px;}
+body.light-mode .frQuickTitle{color:#a8346a;}
+.frQuickBody{display:flex;flex-direction:column;gap:8px;padding-left:10px;border-left:2px solid rgba(194,65,122,.28);}
+.frPunctSetting{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px;border:1px solid rgba(194,65,122,.22);border-radius:9px;background:rgba(194,65,122,.055);}
 .frPunctCopy{min-width:0;}
 .frPunctName{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--text);}
-.frBetaBadge{display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;background:rgba(230,108,157,.15);color:#f08ab3;font-size:8px;font-weight:900;line-height:1.6;}
-body.light-mode .frBetaBadge{color:#b83265;background:rgba(230,108,157,.12);}
+.frBetaBadge{display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;background:rgba(194,65,122,.15);color:var(--rose-t);font-size:8px;font-weight:900;line-height:1.6;}
+body.light-mode .frBetaBadge{color:#a8346a;background:rgba(194,65,122,.12);}
 .frQuickDesc{font-size:10px;line-height:1.45;color:var(--muted);}
-.frQuickDivider{height:0;margin:2px 0;border-top:1px solid rgba(230,108,157,.24);}
+.frQuickDivider{height:0;margin:2px 0;border-top:1px solid rgba(194,65,122,.24);}
 .frQuickActions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
 .frPunctSwitch{position:relative;display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;cursor:pointer;user-select:none;}
 .frPunctSwitch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2;}
 .frPunctSwitchTrack{position:relative;width:34px;height:19px;border:1px solid var(--border);border-radius:999px;background:rgba(127,127,127,.2);transition:.16s ease;}
 .frPunctSwitchThumb{position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform .16s ease;}
-.frPunctSwitch input:checked + .frPunctSwitchTrack{background:#e66c9d;border-color:#e66c9d;}
+.frPunctSwitch input:checked + .frPunctSwitchTrack{background:var(--rose-t);border-color:var(--rose-t);}
 .frPunctSwitch input:checked + .frPunctSwitchTrack .frPunctSwitchThumb{transform:translateX(15px);}
-.frPunctSwitch input:focus-visible + .frPunctSwitchTrack{outline:2px solid rgba(230,108,157,.4);outline-offset:2px;}
+.frPunctSwitch input:focus-visible + .frPunctSwitchTrack{outline:2px solid rgba(194,65,122,.4);outline-offset:2px;}
 .frPunctSwitchText{min-width:28px;font-size:9px;font-weight:850;color:var(--muted);}
-.frPunctSwitchText .on{display:none;color:#e66c9d;}
+.frPunctSwitchText .on{display:none;color:var(--rose-t);}
 .frPunctSwitch input:checked ~ .frPunctSwitchText .off{display:none;}
 .frPunctSwitch input:checked ~ .frPunctSwitchText .on{display:inline;}
 .frReviewPanel{display:none;flex-direction:column;gap:7px;padding-top:7px;border-top:1px dashed var(--border);}
 .frReviewPanel.show{display:flex;}
 .frReviewMeta{display:flex;gap:8px;align-items:center;font-size:10px;color:var(--muted);}
-.frReviewMeta strong{color:#e66c9d;}
-.frReviewSnippet{min-height:42px;padding:8px;border-radius:8px;background:rgba(230,108,157,.07);font-size:11px;line-height:1.45;color:var(--text);word-break:break-word;}
+.frReviewMeta strong{color:var(--rose-t);}
+.frReviewSnippet{min-height:42px;padding:8px;border-radius:8px;background:rgba(194,65,122,.07);font-size:11px;line-height:1.45;color:var(--text);word-break:break-word;}
 .frReviewNav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
 .frReviewStepGroup{display:flex;gap:6px;align-items:center;}
 .frReviewJumpGroup{display:flex;gap:5px;align-items:center;}
@@ -3723,7 +3723,7 @@ body.light-mode .excerptField input[type="text"],body.light-mode .excerptField i
 .excerptDirectionGrid{display:grid;grid-template-columns:repeat(3,28px);grid-template-rows:repeat(3,28px);gap:3px;justify-content:start;}
 .excerptDirectionGrid button{width:28px;height:28px;padding:0;border:1px solid var(--border);border-radius:7px;background:rgba(127,127,127,.08);color:var(--muted);font:700 15px/1 var(--sans);cursor:pointer;}
 .excerptDirectionGrid button:hover{border-color:var(--accent);color:var(--text);}
-.excerptDirectionGrid button.active{border-color:#e66c9d;background:rgba(230,108,157,.14);color:#e66c9d;box-shadow:0 0 0 1px rgba(230,108,157,.18) inset;}
+.excerptDirectionGrid button.active{border-color:var(--rose-t);background:rgba(194,65,122,.14);color:var(--rose-t);box-shadow:0 0 0 1px rgba(194,65,122,.18) inset;}
 .excerptDirectionGrid .excerptDirectionBlank{visibility:hidden;pointer-events:none;}
 .excerptPaletteGrid{display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:6px;margin-top:8px;}
 .excerptPalette{
@@ -3731,16 +3731,16 @@ body.light-mode .excerptField input[type="text"],body.light-mode .excerptField i
   color:var(--palette-text,#25272D);font:800 11px/1 var(--sans);cursor:pointer;overflow:hidden;
 }
 .excerptPalette:hover{transform:translateY(-1px);border-color:rgba(90,167,255,.75);}
-.excerptPalette.active{border-color:#e66c9d;box-shadow:0 0 0 2px rgba(230,108,157,.2);}
+.excerptPalette.active{border-color:var(--rose-t);box-shadow:0 0 0 2px rgba(194,65,122,.2);}
 .excerptPalette::after{content:attr(data-short);text-shadow:0 1px 3px rgba(0,0,0,.22);}
 .excerptConditional[hidden]{display:none!important;}
 .excerptImageAdjust{display:flex;flex-direction:column;gap:7px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);}
 .excerptImageAdjust[hidden]{display:none!important;}
 .excerptImageAdjust .excerptGrid2{align-items:end;}
-.excerptPositionBtn.active{border-color:#e66c9d!important;color:#e66c9d!important;background:rgba(230,108,157,.1)!important;}
+.excerptPositionBtn.active{border-color:var(--rose-t)!important;color:var(--rose-t)!important;background:rgba(194,65,122,.1)!important;}
 .excerptPreviewPane{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;overflow:auto;background:repeating-conic-gradient(rgba(127,127,127,.08) 0 25%,transparent 0 50%) 50%/18px 18px;}
 #excerptCanvas{display:block;max-width:100%;max-height:calc(100% - 102px);width:auto;height:auto;box-shadow:0 12px 30px rgba(0,0,0,.22);background:#fff;}
-.excerptPreviewPane.is-positioning #excerptCanvas{cursor:grab;outline:3px solid rgba(230,108,157,.72);outline-offset:3px;touch-action:none;}
+.excerptPreviewPane.is-positioning #excerptCanvas{cursor:grab;outline:3px solid rgba(194,65,122,.72);outline-offset:3px;touch-action:none;}
 .excerptPreviewPane.is-positioning #excerptCanvas:active{cursor:grabbing;}
 .excerptPreviewMeta{font-size:10px;color:var(--muted);text-align:center;min-height:15px;}
 .excerptPageBar{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;}
@@ -3762,12 +3762,12 @@ details.excerptSection[open]>summary.excerptSectionTitle{margin-bottom:8px;}
 .excerptEntryRow{display:grid;grid-template-columns:16px minmax(0,1fr) 24px;gap:6px;align-items:center;padding:3px 5px;border:1px solid var(--border);border-radius:7px;font-size:10px;line-height:1.35;cursor:pointer;background:rgba(127,127,127,.04);}
 .excerptEntryRow input{margin:0;}
 .excerptEntryRow.is-off .excerptEntryText{opacity:.42;text-decoration:line-through;}
-.excerptEntryRow.has-break{border-top:2px solid #e66c9d;}
+.excerptEntryRow.has-break{border-top:2px solid var(--rose-t);}
 .excerptEntryText{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--text);}
 .excerptEntryText b{margin-right:5px;}
 .excerptEntryBreak{width:24px;height:22px;padding:0;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--muted);font:700 12px/1 var(--sans);cursor:pointer;}
 .excerptEntryBreak:disabled{visibility:hidden;}
-.excerptEntryRow.has-break .excerptEntryBreak{border-color:#e66c9d;color:#e66c9d;background:rgba(230,108,157,.12);}
+.excerptEntryRow.has-break .excerptEntryBreak{border-color:var(--rose-t);color:var(--rose-t);background:rgba(194,65,122,.12);}
 .excerptPalette.is-mine{border-style:dashed;}
 .excerptPaletteDel{position:absolute;top:1px;right:3px;font:800 11px/1 var(--sans);color:var(--palette-text,#222);opacity:0;z-index:1;padding:1px 2px;}
 .excerptPalette.is-mine:hover .excerptPaletteDel{opacity:.85;}
@@ -3881,7 +3881,7 @@ body.light-mode .reviewSaveAllBtn{background:#dff2df!important;border-color:#8fc
 }
 .blockEditRemote[hidden]{display:none!important}
 .blockEditRemoteHead{display:flex;align-items:center;gap:7px;padding:7px 9px;background:rgba(157,113,237,.12);cursor:move;user-select:none}
-.blockEditRemoteGrip{color:#815dc2;font-weight:900;letter-spacing:-3px;margin-right:2px}
+.blockEditRemoteGrip{color:var(--rose-t);font-weight:900;letter-spacing:-3px;margin-right:2px}
 .blockEditRemoteTitle{font-size:12px;font-weight:900}.blockEditRemoteCount{font-size:10px;color:var(--muted);margin-right:auto}
 .blockEditRemoteHead .btn{padding:3px 7px;min-height:24px}
 .blockEditRemoteBody{display:grid;gap:7px;padding:9px}
@@ -3913,15 +3913,15 @@ body.light-mode .reviewSaveAllBtn{background:#dff2df!important;border-color:#8fc
 
 /* ===== v9.5.0.0: soft utility design system ===== */
 :root{
-  --ui-blue:#5a8dee;
-  --ui-blue-soft:rgba(90,141,238,.12);
-  --ui-blue-border:rgba(90,141,238,.34);
-  --ui-pink:#e66c9d;
-  --ui-pink-soft:rgba(230,108,157,.12);
-  --ui-pink-border:rgba(230,108,157,.34);
-  --ui-purple:#9567d8;
-  --ui-purple-soft:rgba(149,103,216,.13);
-  --ui-purple-border:rgba(149,103,216,.36);
+  --ui-blue:#c2417a;
+  --ui-blue-soft:rgba(194,65,122,.12);
+  --ui-blue-border:rgba(194,65,122,.34);
+  --ui-pink:var(--rose-t);
+  --ui-pink-soft:rgba(194,65,122,.12);
+  --ui-pink-border:rgba(194,65,122,.34);
+  --ui-purple:#c2417a;
+  --ui-purple-soft:rgba(194,65,122,.13);
+  --ui-purple-border:rgba(194,65,122,.36);
   --ui-green:#48b978;
   --ui-green-soft:rgba(72,185,120,.13);
   --ui-green-border:rgba(72,185,120,.37);
@@ -3936,7 +3936,7 @@ body.light-mode .reviewSaveAllBtn{background:#dff2df!important;border-color:#8fc
   --border:rgba(226,232,244,.105);
   --accent:var(--ui-blue);
   --accent-strong:var(--ui-blue);
-  --focus:rgba(90,141,238,.34);
+  --focus:rgba(194,65,122,.34);
   --shadow:0 18px 46px rgba(2,6,23,.36);
   --surface:rgba(255,255,255,.035);
 }
@@ -3953,18 +3953,18 @@ body.light-mode{
 body{
   color:var(--text);
   background:
-    radial-gradient(760px 420px at 3% -8%,rgba(90,141,238,.16),transparent 68%),
-    radial-gradient(680px 420px at 100% 5%,rgba(230,108,157,.11),transparent 66%),
+    radial-gradient(760px 420px at 3% -8%,rgba(194,65,122,.16),transparent 68%),
+    radial-gradient(680px 420px at 100% 5%,rgba(194,65,122,.11),transparent 66%),
     var(--bg);
   letter-spacing:-.08px;
 }
 body.light-mode{
   background:
-    radial-gradient(780px 430px at 3% -10%,rgba(90,141,238,.12),transparent 68%),
-    radial-gradient(680px 420px at 100% 3%,rgba(230,108,157,.09),transparent 67%),
+    radial-gradient(780px 430px at 3% -10%,rgba(194,65,122,.12),transparent 68%),
+    radial-gradient(680px 420px at 100% 3%,rgba(194,65,122,.09),transparent 67%),
     var(--bg);
 }
-::selection{background:rgba(230,108,157,.24);color:inherit;}
+::selection{background:rgba(194,65,122,.24);color:inherit;}
 
 /* Header: small brand accent, calmer utility buttons. */
 header{
@@ -4024,7 +4024,7 @@ body.light-mode .panel{box-shadow:0 1px 0 #fff inset,0 5px 18px rgba(54,65,91,.0
   padding:7px 9px;
   gap:8px;
   border-bottom-color:var(--border);
-  background:linear-gradient(90deg,rgba(90,141,238,.045),rgba(230,108,157,.025));
+  background:linear-gradient(90deg,rgba(194,65,122,.045),rgba(194,65,122,.025));
 }
 body.light-mode .panel .ph{background:linear-gradient(90deg,#f8faff,#fff9fc);}
 .ph .name,.ph .name.noBar,.panel .ph .name{
@@ -4080,7 +4080,7 @@ body.light-mode .btn,body.light-mode .badgeBtn{background:#fff;color:var(--text)
   color:#fff;
   border-color:color-mix(in srgb,var(--ui-blue) 88%,#fff 12%);
   background:var(--ui-blue);
-  box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 3px 9px rgba(90,141,238,.16);
+  box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 3px 9px rgba(194,65,122,.16);
 }
 .btn.primary:hover{color:#fff;background:#6a99ef;border-color:#6a99ef;}
 .btn.ok{
@@ -4112,7 +4112,7 @@ body.light-mode .btn.danger{color:#b84050;background:#fff;border-color:#ecc1c7;}
 /* Role colors: edit=pink, decorate=purple, save/export=green. */
 .actionMenu--manage > summary{color:var(--ui-blue);border-color:var(--ui-blue-border);background:var(--ui-blue-soft);}
 .actionMenu--edit > summary{color:#ef91b6;border-color:var(--ui-pink-border);background:var(--ui-pink-soft);}
-.actionMenu--style > summary{color:#b99be9;border-color:var(--ui-purple-border);background:var(--ui-purple-soft);}
+.actionMenu--style > summary{color:var(--rose-t);border-color:var(--ui-purple-border);background:var(--ui-purple-soft);}
 body.light-mode .actionMenu--edit > summary{color:#a84470;}
 body.light-mode .actionMenu--style > summary{color:#68449d;}
 #btnFindReplace,#btnBlockEditMode,#btnBookmarks{color:#ef91b6;}
@@ -4153,7 +4153,7 @@ body.light-mode #btnOpenRawWindow,body.light-mode #btnCopy{color:#3e6ebd;}
   background:var(--ui-blue-soft);
   box-shadow:none;
 }
-#btnLinkMode.active::before{background:var(--ui-blue);box-shadow:0 0 0 3px rgba(90,141,238,.14);}
+#btnLinkMode.active::before{background:var(--ui-blue);box-shadow:0 0 0 3px rgba(194,65,122,.14);}
 
 /* Options: lighter rows, clearer category dots. */
 .options{padding:8px 11px 15px;}
@@ -4199,7 +4199,7 @@ body.light-mode input[type="text"],body.light-mode input[type="number"],body.lig
 }
 input:focus,select:focus,textarea:focus{
   border-color:var(--ui-blue-border);
-  box-shadow:0 0 0 3px rgba(90,141,238,.1);
+  box-shadow:0 0 0 3px rgba(194,65,122,.1);
 }
 input[type="checkbox"],input[type="radio"]{accent-color:var(--ui-blue);}
 body.light-mode #optDeleteConfirm{accent-color:var(--ui-pink);}
@@ -4227,7 +4227,7 @@ body.light-mode .modal{background:rgba(255,255,255,.99);}
   min-height:45px;
   padding:8px 11px;
   border-bottom-color:var(--border);
-  background:linear-gradient(90deg,var(--ui-blue-soft),rgba(230,108,157,.04));
+  background:linear-gradient(90deg,var(--ui-blue-soft),rgba(194,65,122,.04));
 }
 body.light-mode .modalHeader{background:linear-gradient(90deg,#f3f7ff,#fff8fb);}
 .modalHeader .title{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;}
@@ -4256,7 +4256,7 @@ body.light-mode .csSpeakerColorItem{background:#fafbfe;}
 *::-webkit-scrollbar{width:9px;height:9px;}
 *::-webkit-scrollbar-track{background:transparent;}
 *::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:999px;background:rgba(115,125,145,.42);background-clip:padding-box;}
-*::-webkit-scrollbar-thumb:hover{background:rgba(90,141,238,.55);background-clip:padding-box;}
+*::-webkit-scrollbar-thumb:hover{background:rgba(194,65,122,.55);background-clip:padding-box;}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;}
 }
@@ -4600,7 +4600,7 @@ body.light-mode #previewPanel.size-custom .pvCustomWrap{background:#fff;}
 /* Final HTML title and unused header space toggle the panel with one click. */
 #outputPanel > .ph{cursor:pointer;}
 #outputPanel > .ph:hover{
-  background:linear-gradient(90deg,rgba(72,185,120,.07),rgba(90,141,238,.035));
+  background:linear-gradient(90deg,rgba(72,185,120,.07),rgba(194,65,122,.035));
 }
 .outputCollapseTrigger{
   cursor:pointer;
@@ -4909,7 +4909,7 @@ body.light-mode #fontModal .csSpeakerColorItem:hover{
   padding:7px 8px;
   border:1px solid color-mix(in srgb,var(--border) 78%,transparent);
   border-radius:9px;
-  background:color-mix(in srgb,#e66c9d 5%,transparent);
+  background:color-mix(in srgb,var(--rose-t) 5%,transparent);
 }
 #fontModal .csRollBoolTrack{width:32px;height:18px;}
 #fontModal .csRollBoolThumb{width:12px;height:12px;}
@@ -5067,8 +5067,8 @@ body.light-mode #fontModal .csRollField > input{
   border-radius:50%;
   background:#8b5cf6;
 }
-#fontModal .csRollSubColor::before{background:#5aa7ff;}
-#fontModal .csRollSubBorder::before{background:#e66c9d;}
+#fontModal .csRollSubColor::before{background:var(--rose-t);}
+#fontModal .csRollSubBorder::before{background:var(--rose-t);}
 #fontModal .csRollDividerRow{
   display:flex;
   align-items:center;
@@ -5266,7 +5266,7 @@ body.light-mode .chatterSaveBtn{color:#28603a!important;background:#e9f7e9!impor
 }
 .modalHeader .btn[id*="Close"]:not([id*="ApplyClose"]):focus-visible,
 .modalHeader .btn#btnSpeakerCancel:focus-visible{
-  outline:2px solid rgba(230,108,157,.28);
+  outline:2px solid rgba(194,65,122,.28);
   outline-offset:2px;
 }
 .modalHeader .btn[id*="Close"]:not([id*="ApplyClose"]):disabled,
@@ -5516,7 +5516,7 @@ body > header{position:relative;z-index:60;}
 
 /* [레이아웃 1] 왼쪽 패널 폭: 360px 고정 → 화면 폭의 30%(최소 320px, 최대 360px).
    1200px 이상은 지금과 같고, iPad 세로(820px)에서 미리보기가 약 40px 넓어짐. */
-:root{--options-panel-width:clamp(320px,30vw,360px);}
+:root{--options-panel-width:clamp(280px,24vw,320px);} /* 12-16: 기본 폭 줄임(1440→320, 1280→307, 1024 이하→280). 끌어서 바꾼 폭은 JS가 덮어씀 */
 
 /* [레이아웃 1-보완] 패널이 좁아져도 '원본 입력'·'옵션' 머리줄이 두 줄로 늘지 않게:
    이름은 한 줄, 버튼 사이 간격과 좌우 여백만 줄임(버튼 순서·자리는 그대로). */
@@ -5574,7 +5574,7 @@ body.light-mode #btnClear{color:#b84050;border-color:#ecc1c7;}
 body.light-mode #btnClear:hover{color:#fff;background:#b84050;border-color:#b84050;}
 
 /* [상태 4] 보기/바로 편집/블록 편집 중 선택된 모드: 4.17:1 → 5.5:1, 글자 굵게. */
-.rleModeSeg .btn.active{background:#4d5cd9 !important;font-weight:800;}
+.rleModeSeg .btn.active{background:#c2417a !important;font-weight:800;}
 
 /* [상태 5] 키보드 포커스: 34% 투명 파랑 → 불투명 2px 테두리 + 2px 띄움. */
 .btn:focus-visible,
@@ -5710,7 +5710,7 @@ body.light-mode #fontModal .czError{color:#a3202f;background:#fdeef0;}
 #fontModal .czPanel .csCommonField{grid-template-columns:110px auto auto!important;justify-content:start!important;}
 
 /* ===== 꾸미기 버튼 하나 + 프리셋 탭 + 구분선·배경색 한 줄 ===== */
-#btnCustomize{color:#b99be9;border-color:var(--ui-purple-border);background:var(--ui-purple-soft);}
+#btnCustomize{color:var(--rose-t);border-color:var(--ui-purple-border);background:var(--ui-purple-soft);}
 body.light-mode #btnCustomize{color:#68449d;}
 #fontModal .czColorPair{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;}
 #fontModal .czColorPair .csRow{margin:2px 0!important;}
@@ -6056,13 +6056,13 @@ html body #fontModal .czParenWrap .csUnquotedSetting label{align-items:center!im
 html body #btnLoadFile, html body #btnApply, html body #btnClear, html body details.actionMenu--edit > summary, html body #btnFindReplace, html body #btnCustomize{transition:background-color .12s,color .12s,border-color .12s!important;}
 html body #btnLoadFile:hover, html body details.actionMenu--edit > summary:hover, html body details.actionMenu--edit[open] > summary{background:#e9ecf2!important;border-color:#e9ecf2!important;color:var(--text)!important;box-shadow:none!important;}
 body:not(.light-mode) #btnLoadFile:hover, body:not(.light-mode) details.actionMenu--edit > summary:hover, body:not(.light-mode) details.actionMenu--edit[open] > summary{background:#343a48!important;border-color:#343a48!important;box-shadow:none!important;outline:0;}
-html body #btnApply:hover{background:color-mix(in srgb,#466eba 82%,#000)!important;border-color:color-mix(in srgb,#466eba 82%,#000)!important;color:#fff!important;box-shadow:none!important;}
+html body #btnApply:hover{background:color-mix(in srgb,#c2417a 82%,#000)!important;border-color:color-mix(in srgb,#c2417a 82%,#000)!important;color:#fff!important;box-shadow:none!important;}
 html body #btnClear:hover{background:#b84050!important;border-color:#b84050!important;color:#fff!important;box-shadow:none!important;}
 html body #btnFindReplace:hover{background:#a84470!important;border-color:#a84470!important;color:#fff!important;box-shadow:none!important;}
 html body #btnCustomize:hover{background:#68449d!important;border-color:#68449d!important;color:#fff!important;box-shadow:none!important;}
 body:not(.light-mode) #btnFindReplace:hover{background:#b8507e!important;border-color:#b8507e!important;}
 body:not(.light-mode) #btnCustomize:hover{background:#7a52c7!important;border-color:#7a52c7!important;}
-html body #btnLoadFile:focus-visible, html body #btnApply:focus-visible, html body #btnClear:focus-visible, html body details.actionMenu--edit > summary:focus-visible, html body #btnFindReplace:focus-visible, html body #btnCustomize:focus-visible{outline:2px solid #5a8dee!important;outline-offset:2px!important;}
+html body #btnLoadFile:focus-visible, html body #btnApply:focus-visible, html body #btnClear:focus-visible, html body details.actionMenu--edit > summary:focus-visible, html body #btnFindReplace:focus-visible, html body #btnCustomize:focus-visible{outline:2px solid #c2417a!important;outline-offset:2px!important;}
 /* 12-16 사용자 선택 A: 배경·패널 머리줄 그라데이션(파랑·분홍) → 모노톤 단색 */
 html body.light-mode{background:#f3f4f6!important;}
 html body:not(.light-mode){background:#14161b!important;}
@@ -6074,6 +6074,119 @@ html body .inputGuide{font-family:var(--sans,inherit);line-height:1.45;inset:9px
 html body .inputGuideMain{font-size:12px;font-weight:600;}
 html body .inputGuideStep{font-size:11px;margin-left:13px;opacity:.9;}
 html body .inputGuideLoad{margin-top:5px;}
+
+/* ===== 바로 편집 하나로 + 세로 리모컨(12-16) ===== */
+.rleRmHidden{display:none!important;}
+html body #rleModeSeg{--rm-acc:#c2417a;display:inline-flex;gap:2px;padding:2px;border-radius:8px;background:#e9ebef;box-shadow:none!important;overflow:visible;}
+html body:not(.light-mode) #rleModeSeg{--rm-acc:#f08fb8;background:#262a33;}
+html body #rleModeSeg .btn{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px!important;border:0!important;border-radius:6px!important;background:transparent!important;color:#5a616c!important;font-weight:600;box-shadow:none!important;}
+html body:not(.light-mode) #rleModeSeg .btn{color:#a3aab5!important;}
+html body #rleModeSeg .btn + .btn{border-left:0!important;}
+html body #rleModeSeg .btn:hover:not(.active){background:rgba(0,0,0,.05)!important;color:#2b3038!important;}
+html body:not(.light-mode) #rleModeSeg .btn:hover:not(.active){background:rgba(255,255,255,.06)!important;color:#e6e8ec!important;}
+html body #previewPanel #rleModeSeg .btn.active, html body #previewPanel[data-rle-mode] #rleModeSeg .btn.active{background:#fff!important;color:var(--rm-acc)!important;font-weight:800;box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.04)!important;}
+html body:not(.light-mode) #previewPanel #rleModeSeg .btn.active, html body:not(.light-mode) #previewPanel[data-rle-mode] #rleModeSeg .btn.active{background:#3a3f4a!important;box-shadow:0 1px 2px rgba(0,0,0,.4)!important;}
+html body #rleModeSeg .rleModeIco{display:inline-flex;width:14px;height:14px;flex:none;}
+html body #rleModeSeg .rleModeIco svg{width:14px;height:14px;}
+html body #previewPanel[data-rle-mode="direct"]{box-shadow:inset 0 3px 0 #c2417a!important;}
+
+#blockEditRemote{--acc:#c2417a;}
+html body:not(.light-mode) #blockEditRemote{--acc:#f08fb8;}
+#blockEditRemote .rleRmRail{display:none;}
+#blockEditRemote .rleRmEmpty{display:none;flex-direction:column;gap:4px;padding:9px;border-radius:8px;background:color-mix(in srgb,var(--acc) 8%,transparent);font-size:11px;line-height:1.45;color:#5a616c;}
+html body:not(.light-mode) #blockEditRemote .rleRmEmpty{color:#b4bac4;}
+#blockEditRemote .rleRmEmpty b{font-size:12px;color:var(--acc);}
+#blockEditRemote .rleRmEmpty i{font-style:normal;font-weight:800;color:var(--acc);}
+#blockEditRemote.rleNoSel .rleRmEmpty{display:flex;}
+#blockEditRemote.rleNoSel .rleRmSel, #blockEditRemote.rleNoSel .rleRmGroup{display:none!important;}
+#blockEditRemote .rleRmSel{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;border-radius:7px;background:color-mix(in srgb,var(--acc) 10%,transparent);}
+#blockEditRemote .rleRmSel .blockEditRemoteCount{color:var(--acc)!important;font-weight:800;font-size:12px;margin:0!important;}
+html body #blockEditRemote .rleRmSel .btn{padding:1px 6px!important;min-height:0;font-size:11px;border:0!important;background:transparent!important;color:#6b717c!important;text-decoration:underline;box-shadow:none!important;}
+#blockEditRemote .rleRmTitle{font-size:10.5px;font-weight:700;color:#8a909a;margin:0 0 4px 1px;}
+#blockEditRemote .rleRmGrid{display:grid;grid-template-columns:1fr 1fr;gap:4px;}
+#blockEditRemote .rleRmGrid .rleRmWide{grid-column:1 / -1;}
+html body #blockEditRemote .rleRmGroup .btn{margin:0!important;height:26px;min-height:0;padding:0 4px!important;font-size:11.5px!important;white-space:nowrap;border-radius:6px!important;justify-content:center;box-shadow:none!important;background:#f5f6f8!important;border:1px solid #e3e6eb!important;color:#2b3038!important;}
+html body:not(.light-mode) #blockEditRemote .rleRmGroup .btn{background:#252932!important;border-color:#333944!important;color:#dfe3ea!important;}
+html body #blockEditRemote .rleRmGroup .btn:hover:not(:disabled){background:#e9ecf2!important;}
+html body:not(.light-mode) #blockEditRemote .rleRmGroup .btn:hover:not(:disabled){background:#2f3440!important;}
+html body #blockEditRemote .rleRmGroup .btn:disabled{opacity:.4;}
+html body #blockEditRemote.blockEditRemote .rleRmDanger .btn{width:100%;background:transparent!important;border:1px solid rgba(211,51,51,.35)!important;color:#c62f2f!important;}
+html body:not(.light-mode) #blockEditRemote.blockEditRemote .rleRmDanger .btn{color:#ff7b7b!important;border-color:rgba(255,123,123,.4)!important;}
+html body #blockEditRemote.blockEditRemote .rleRmDanger .btn:hover:not(:disabled){background:#d33!important;border-color:#d33!important;color:#fff!important;}
+#blockEditRemote .blockNewEditor{position:relative;margin:0!important;border:0!important;padding:0!important;}
+#blockEditRemote .blockNewEditor > summary{list-style:none;display:flex;align-items:center;justify-content:center;height:26px;border:1px dashed #c9cdd4;border-radius:6px;font-size:11.5px;font-weight:600;color:#5a616c;cursor:pointer;}
+html body:not(.light-mode) #blockEditRemote .blockNewEditor > summary{border-color:#3a404b;color:#b4bac4;}
+#blockEditRemote .blockNewEditor > summary::-webkit-details-marker{display:none;}
+#blockEditRemote .blockClipboardState{font-size:10.5px!important;line-height:1.4;color:#8a909a!important;margin:0!important;padding:6px 2px 0!important;border-top:1px solid #eceef2;}
+html body:not(.light-mode) #blockEditRemote .blockClipboardState{border-color:#2c313a;}
+html body #blockEditRemote .rleRmX{width:22px;height:22px;min-height:0;padding:0!important;border:0!important;background:transparent!important;color:#7a808a!important;font-size:15px;font-weight:700;box-shadow:none!important;}
+html body #blockEditRemote .rleRmX:hover{background:rgba(0,0,0,.06)!important;color:#2b3038!important;}
+html body:not(.light-mode) #blockEditRemote .rleRmX:hover{background:rgba(255,255,255,.08)!important;color:#e6e8ec!important;}
+/* 접힌 줄 */
+html body #blockEditRemote.rle-collapsed .blockEditRemoteHead, html body #blockEditRemote.rle-collapsed .blockEditRemoteBody{display:none!important;}
+html body #blockEditRemote.rle-collapsed .rleRmRail{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;}
+html body #blockEditRemote .rleRmRail .btn{width:30px;height:28px;min-height:0;padding:0!important;margin:0!important;border-radius:6px!important;font-size:13px;border:1px solid transparent!important;background:transparent!important;color:#4f5661!important;box-shadow:none!important;}
+html body:not(.light-mode) #blockEditRemote .rleRmRail .btn{color:#c4cad3!important;}
+html body #blockEditRemote .rleRmRail .btn:hover:not(:disabled){background:rgba(0,0,0,.06)!important;}
+html body #blockEditRemote .rleRmRail .btn:disabled{opacity:.35;}
+html body #blockEditRemote .rleRmRail .rleRailOpen{color:var(--acc)!important;font-size:16px;font-weight:800;}
+html body #blockEditRemote .rleRmRail .rleRailDanger:hover:not(:disabled){background:#d33!important;color:#fff!important;}
+#blockEditRemote .rleRailCount{min-width:20px;padding:1px 5px;border-radius:9px;background:var(--acc);color:#fff;font-size:10.5px;font-weight:800;text-align:center;margin:0 0 4px;}
+#blockEditRemote .rleRailCount[hidden]{display:none;}
+@media (min-width:621px){
+  /* 12-16 사용자: 리모컨은 옮길 수 있으니 미리보기 오른쪽 여백을 따로 비워 두지 않음(미리보기 위에 떠 있음) */
+  html body #blockEditRemote.blockEditRemote{position:fixed!important;right:auto!important;bottom:auto!important;transform:none!important;width:156px!important;min-width:0!important;max-width:none!important;padding:0!important;border-radius:10px!important;background:#fff!important;border:1px solid #dfe2e7!important;box-shadow:0 4px 14px rgba(20,24,33,.10)!important;font-size:12px;overflow:visible!important;}
+  html body:not(.light-mode) #blockEditRemote.blockEditRemote{background:#1c1f26!important;border-color:#30353f!important;box-shadow:0 4px 14px rgba(0,0,0,.4)!important;}
+  html body #blockEditRemote.blockEditRemote.rle-collapsed{width:40px!important;min-width:0!important;}
+  #blockEditRemote .blockEditRemoteHead{display:flex!important;align-items:center;gap:4px;padding:7px 6px 7px 8px!important;background:transparent!important;border-bottom:1px solid #eceef2!important;cursor:default!important;}
+  html body:not(.light-mode) #blockEditRemote .blockEditRemoteHead{border-color:#2c313a!important;}
+  #blockEditRemote .blockEditRemoteGrip{display:none;}
+  #blockEditRemote .blockEditRemoteTitle{flex:1;font-weight:800;font-size:12.5px;white-space:nowrap;}
+  html body #blockEditRemote .blockEditRemoteBody{display:flex!important;flex-direction:column;gap:8px;padding:8px!important;max-height:calc(100% - 38px);overflow:visible;}
+  #blockEditRemote .blockNewEditor[open] > .blockNewGrid{position:absolute;right:calc(100% + 14px);bottom:0;width:300px;padding:10px;border-radius:10px;border:1px solid #dfe2e7;box-shadow:0 6px 18px rgba(0,0,0,.12);background:#fff;z-index:2;}
+  html body:not(.light-mode) #blockEditRemote .blockNewEditor[open] > .blockNewGrid{background:#1c1f26;border-color:#30353f;}
+}
+@media (max-width:620px){
+  html body #blockEditRemote .blockEditRemoteBody{display:flex!important;flex-wrap:wrap;gap:6px;align-items:flex-end;max-height:42vh;overflow:auto;}
+  #blockEditRemote .rleRmTitle{display:none;}
+  #blockEditRemote .rleRmGroup .rleRmGrid{display:flex;gap:4px;}
+  #blockEditRemote .rleRmEmpty, #blockEditRemote .rleRmSel, #blockEditRemote .blockClipboardState, #blockEditRemote .blockNewEditor{flex-basis:100%;}
+  html body #blockEditRemote.rle-collapsed .rleRmRail{flex-direction:row;justify-content:center;}
+}
+
+/* 12-16 접힌 리모컨 맨 위 끌기 손잡이 */
+html body #blockEditRemote .rleRmRail .rleRailGrip{width:30px;height:14px;display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1;color:#9aa0a9;cursor:move;user-select:none;touch-action:none;border-radius:4px;}
+html body #blockEditRemote .rleRmRail .rleRailGrip:hover{background:rgba(0,0,0,.06);color:#4f5661;}
+html body:not(.light-mode) #blockEditRemote .rleRmRail .rleRailGrip:hover{background:rgba(255,255,255,.08);color:#dfe3ea;}
+
+/* 12-16 왼쪽 단 폭 조절 손잡이(왼쪽 단과 미리보기 사이 틈) */
+#rleLeftResizer{position:absolute;top:9px;bottom:9px;left:calc(9px + var(--options-panel-width));width:9px;cursor:col-resize;z-index:5;touch-action:none;}
+#rleLeftResizer::after{content:"";position:absolute;left:3px;top:50%;width:3px;height:40px;margin-top:-20px;border-radius:2px;background:transparent;transition:background .12s;}
+#rleLeftResizer:hover::after, body.rleLeftResizing #rleLeftResizer::after{background:#c2417a;height:100%;top:0;margin-top:0;opacity:.55;}
+body.rleLeftResizing{cursor:col-resize!important;user-select:none!important;}
+body.rleLeftResizing main{transition:none!important;}
+body.rleLeftResizing iframe{pointer-events:none!important;}
+main.leftPanelCollapsed #rleLeftResizer{display:none;}
+@media (max-width:620px){#rleLeftResizer{display:none!important;}}
+
+/* 12-16 왼쪽 단을 280px까지 줄여도 옵션 칸이 넘쳐 좌우 스크롤이 생기지 않게 (.opt select.select-long 260px 고정 → 칸 폭에 맞춤) */
+html body #optionsPanel .opt select{max-width:100%;box-sizing:border-box;}
+html body #optionsPanel .opt select.select-long, html body #optionsPanel .cssModeControl .select-long{width:100%;}
+html body #optionsPanel .opt > *, html body #optionsPanel .opt .row > *{min-width:0;}
+html body #optionsPanel .opt input:not([type=checkbox]):not([type=radio]){max-width:100%;box-sizing:border-box;}
+html body #inputPanel .optionsScroll{overflow-x:hidden;}
+
+/* 12-16 '폭' 메뉴: 줄마다 이름 + 회색 기준 px, 사용자 입력은 줄 안에서 바로 숫자 입력 */
+html body .rleWidthPopover.menuPopover{min-width:0!important;width:max-content!important;max-width:none!important;padding:6px!important;}
+html body .rleWidthPopover .pvSizeBtn{display:flex!important;align-items:center;justify-content:space-between;gap:14px;min-width:150px;padding-left:10px!important;padding-right:10px!important;text-align:left;}
+html body .rleWidthPopover .rleWHint{font-size:10.5px;font-weight:500;color:#9aa0a9;font-variant-numeric:tabular-nums;}
+html body .rleWidthPopover .rleWRow{display:flex;align-items:center;border:1px solid var(--border);border-radius:6px;background:transparent;}
+html body .rleWidthPopover .rleWRow .pvSizeBtn{flex:0 1 auto;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:6px 0 0 6px!important;}
+html body #previewPanel.size-custom .rleWidthPopover .rleWRow{border-color:var(--acc,#c2417a);}
+html body .rleWidthPopover .rleWRow .pvCustomWrap{display:inline-flex!important;align-items:center;height:auto!important;margin:0 10px 0 auto!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;overflow:visible!important;}
+html body .rleWidthPopover .rleWRow .pvCustomInput{width:44px!important;height:20px!important;min-height:0!important;padding:0 3px!important;border:1px solid var(--border)!important;border-radius:4px!important;background:#fff!important;text-align:right;font-size:11px!important;color:#2b3038!important;}
+html body:not(.light-mode) .rleWidthPopover .rleWRow .pvCustomInput{background:#1c1f26!important;color:#dfe3ea!important;}
+html body .rleWidthPopover .rleWRow .pvCustomUnit{font-size:10.5px;color:#9aa0a9;padding:0 0 0 3px;line-height:1;}
 
 </style>
 <style id="rle-v1101">
@@ -6168,6 +6281,138 @@ html body .modal.rle-minimized .modalHeader .rleWinCtl button{display:inline-fle
   body.light-mode .modal.rle-float{background-color:#fff!important;}
   .modal .csResizeHandle, .modal .rle-resize-handle{display:none!important;}
 }
+</style>
+<style id="rle-v1102-hsp">
+/* ===== 12-16 시안 1~3 반영: 창 머리 · 통계 · 프리셋 ===== */
+:root{--hsp-acc:#c2417a;}
+/* 창 머리: 꾸미기·찾기 창과 같은 모양(제목 왼쪽, 버튼 묶음, — ✕ 맨 오른쪽) */
+html body .modalHeader.rleHeadV11{display:flex!important;align-items:center;gap:8px;}
+html body .modalHeader.rleHeadV11 > div:first-child, html body .modalHeader.rleHeadV11 > .title{flex:1 1 auto;min-width:0;}
+html body .modalHeader.rleHeadV11 .modalHeaderRight, html body .modalHeader.rleHeadV11 .modalHeaderActions, html body .modalHeader.rleHeadV11 .reviewHeaderActions{display:flex;align-items:center;gap:6px;margin:0 0 0 auto!important;}
+html body .modalHeader.rleHeadV11 .modalHeaderRight:empty, html body .modalHeader.rleHeadV11 .modalHeaderActions:empty, html body .modalHeader.rleHeadV11 .reviewHeaderActions:empty{display:none!important;}
+html body .modalHeader.rleHeadV11 .rleHspHide{display:none!important;}
+html body .modalHeader.rleHeadV11 :is(.modalHeaderRight,.modalHeaderActions,.reviewHeaderActions) .btn:is(.primary,.ok){background:var(--hsp-acc)!important;border:1px solid var(--hsp-acc)!important;color:#fff!important;box-shadow:none!important;}
+html body .modalHeader.rleHeadV11 :is(.modalHeaderRight,.modalHeaderActions,.reviewHeaderActions) .btn:not(.primary):not(.ok):not(.danger){background:transparent!important;border:1px solid var(--border)!important;color:var(--text)!important;box-shadow:none!important;}
+html body .modalHeader.rleHeadV11 > .rleWinCtl .rleCloseX, html body .modalHeader.rleHeadV11 > .rleWinCtl .rleMinimizeBtn{
+  position:static!important;width:28px!important;min-width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;margin:0!important;
+  border:0!important;background:transparent!important;box-shadow:none!important;color:var(--muted)!important;
+  font-size:15px!important;line-height:1!important;display:inline-flex!important;align-items:center;justify-content:center;border-radius:6px!important;}
+html body .modalHeader.rleHeadV11 > .rleWinCtl .rleMinimizeBtn:hover{background:rgba(127,127,127,.14)!important;color:var(--text)!important;}
+html body .modalHeader.rleHeadV11 > .rleWinCtl .rleCloseX:hover{background:#e5484d!important;color:#fff!important;}
+
+/* 통계 */
+#statsModal .statsSection{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:16px 0 0!important;}
+#statsModal .statsSectionTitle{display:flex!important;align-items:stretch;margin:0 0 10px!important;padding:0!important;border:0!important;background:none!important;color:#fff!important;font-size:13px!important;font-weight:800!important;line-height:1.35;}
+#statsModal .statsSectionTitle > .hdTxt{flex:none;padding:3px 18px 3px 9px;background:var(--hsp-acc);clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);}
+#statsModal .statsSectionTitle::after{content:"";flex:1;height:2px;align-self:flex-end;margin-left:-6px;background:var(--hsp-acc);}
+#statsModal .statsIntro{font-size:11px!important;color:var(--muted)!important;background:none!important;border:0!important;padding:0!important;}
+#statsModal .hspSum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0 2px;border:1px solid var(--border);border-radius:8px;}
+#statsModal .hspSum > div{padding:8px 10px;border-right:1px solid var(--border);min-width:0;}
+#statsModal .hspSum > div:last-child{border-right:0;}
+#statsModal .hspSum b{display:block;font-size:18px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#statsModal .hspSum span{font-size:11px;color:var(--muted);}
+#statsModal .hspSum .good b{color:#2f8a5f;}
+#statsModal .hspSum .good.bad b{color:#c0392b;}
+#statsModal .statsGrid{gap:0 18px!important;}
+#statsModal .statsMetric{background:none!important;border:0!important;border-bottom:1px dashed var(--border)!important;border-radius:0!important;padding:5px 2px!important;}
+#statsModal .statsMetric .value, #statsModal .statsTable .mono{font-family:inherit!important;font-variant-numeric:tabular-nums;}
+#statsModal .statsTableWrap{border:0!important;background:none!important;max-height:none!important;}
+#statsModal .statsTable th{font-size:11px!important;color:var(--muted)!important;font-weight:600!important;background:none!important;border-bottom:1px solid var(--border)!important;}
+#statsModal .statsTable td{padding:5px 8px!important;border-bottom:1px solid color-mix(in srgb,var(--border) 60%,transparent)!important;}
+#statsModal .statsTable td.hspBar{background:linear-gradient(var(--hsp-acc),var(--hsp-acc)) right 8px bottom 3px / calc((100% - 16px) * var(--p, 0) / 100) 3px no-repeat!important;}
+#statsModal .rleHspHide{display:none!important;}
+@media (max-width:600px){#statsModal .hspSum{grid-template-columns:repeat(2,minmax(0,1fr));}#statsModal .hspSum > div:nth-child(2){border-right:0;}#statsModal .hspSum > div:nth-child(-n+2){border-bottom:1px solid var(--border);}}
+
+/* 프리셋 */
+#czPanelPreset .hspNewBtn{width:100%;margin:0 0 8px;justify-content:center;border-style:dashed!important;background:transparent!important;color:var(--text)!important;}
+#czPanelPreset .hspNewBtn:hover{border-color:var(--modal-accent)!important;color:var(--modal-accent)!important;}
+#czPanelPreset .presetList{max-height:300px;overflow:auto;padding:0!important;border:1px solid var(--border)!important;border-radius:8px!important;background:none!important;gap:0!important;}
+#czPanelPreset .presetItem{padding:7px 10px 7px 12px!important;margin:0!important;border:0!important;border-bottom:1px solid var(--border)!important;border-radius:0!important;background:none!important;box-shadow:none!important;outline:0!important;position:relative;}
+#czPanelPreset .presetItem:last-child{border-bottom:0!important;}
+#czPanelPreset .presetItem:hover{background:rgba(127,127,127,.06)!important;}
+#czPanelPreset .presetItem.active{background:color-mix(in srgb,var(--modal-accent) 7%,transparent)!important;}
+#czPanelPreset .presetItem.active::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--modal-accent);}
+#czPanelPreset .presetName{font-size:12.5px!important;font-weight:700!important;}
+#czPanelPreset .presetItem .badgeMini{font-size:10.5px!important;color:var(--muted)!important;background:none!important;border:0!important;padding:0!important;}
+#czPanelPreset .presetItem .presetMetaLine{font-size:11px!important;color:var(--muted)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px!important;}
+#czPanelPreset .presetItem .presetMetaLine:empty{display:none!important;}
+#czPanelPreset .hspActs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:7px;}
+#czPanelPreset .hspActs > .btn{font-size:11.5px!important;padding:3px 9px!important;min-height:0!important;height:auto!important;}
+html body #czPanelPreset .hspActs .hspUse{background:var(--modal-accent)!important;border-color:var(--modal-accent)!important;color:#fff!important;}
+#czPanelPreset .hspActs .hspMore{margin-left:auto;width:28px;padding:3px 0!important;justify-content:center;}
+#czPanelPreset .hspMenu{flex-basis:100%;display:flex;gap:4px;justify-content:flex-end;}
+#czPanelPreset .hspMenu[hidden]{display:none!important;}
+#czPanelPreset .hspMenu button{font:inherit;font-size:11.5px;cursor:pointer;padding:3px 9px;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--text);}
+#czPanelPreset .hspMenu button:hover{background:rgba(127,127,127,.1);}
+#czPanelPreset .hspMenu .danger{color:#c33a4a;border-color:rgba(195,58,74,.4);}
+#czPanelPreset .hspMenu .danger:hover{background:#d33;color:#fff;border-color:#d33;}
+#czPanelPreset #presetDesc{min-height:0!important;height:auto!important;resize:none!important;line-height:1.45!important;}
+#czPanelPreset.hspMode .presetEditorPanel{display:none!important;}
+#czPanelPreset.hspMode.hspNew .presetEditorPanel, #czPanelPreset.hspMode.hspEdit .presetEditorPanel{display:block!important;}
+#czPanelPreset .presetActionBar .hspMetaSave, #czPanelPreset .presetActionBar .hspCancel{display:none;}
+#czPanelPreset.hspNew .presetActionBar > :not(#btnPresetSaveNew):not(.hspCancel){display:none!important;}
+#czPanelPreset.hspNew .presetActionBar .hspCancel{display:inline-flex;}
+#czPanelPreset.hspNew #btnPresetSaveNew{display:inline-flex!important;}
+#czPanelPreset.hspEdit .presetActionBar > :not(.hspMetaSave):not(.hspCancel){display:none!important;}
+#czPanelPreset.hspEdit .presetActionBar .hspMetaSave, #czPanelPreset.hspEdit .presetActionBar .hspCancel{display:inline-flex;}
+#czPanelPreset.hspMode #btnPresetCreateNew{display:none!important;}
+
+/* 12-16 발췌 모드 리모컨: 흰 세로형 */
+#excerptModeBar.xmV11{--acc:#c2417a;width:156px;max-width:none;display:block;padding:0;gap:0;border-radius:10px;
+  background:#fff;border:1px solid #dfe2e7;box-shadow:0 4px 14px rgba(20,24,33,.10);backdrop-filter:none;font-size:12px;color:#2b3038;}
+body:not(.light-mode) #excerptModeBar.xmV11{--acc:#f08fb8;background:#1c1f26;border-color:#30353f;box-shadow:0 4px 14px rgba(0,0,0,.4);color:#dfe3ea;}
+#excerptModeBar.xmV11[hidden]{display:none!important;}
+#excerptModeBar.xmV11 .excerptRemoteHead{display:flex;align-items:center;gap:6px;padding:7px 6px 7px 10px;border-bottom:1px solid #eceef2;}
+body:not(.light-mode) #excerptModeBar.xmV11 .excerptRemoteHead{border-color:#2c313a;}
+#excerptModeBar.xmV11 .excerptRemoteGrip{display:none;}
+#excerptModeBar.xmV11 .excerptModeLabel{font-size:12px;font-weight:800;color:inherit;margin-right:auto;}
+#excerptModeBar.xmV11 .xmX{width:22px;height:22px;padding:0;border:0;background:transparent;color:#7a808a;font-size:13px;font-weight:700;border-radius:6px;cursor:pointer;line-height:22px;}
+#excerptModeBar.xmV11 .xmX:hover{background:#e5484d;color:#fff;}
+#excerptModeBar.xmV11 .xmBody{min-width:0;display:grid;gap:8px;padding:9px;}
+#excerptModeBar.xmV11 .excerptModeHint{display:flex;flex-direction:column;gap:4px;padding:9px;border-radius:8px;background:color-mix(in srgb,var(--acc) 8%,transparent);font-size:11px;line-height:1.45;color:#5a616c;margin:0;white-space:normal;}
+body:not(.light-mode) #excerptModeBar.xmV11 .excerptModeHint{color:#b4bac4;}
+#excerptModeBar.xmV11 .excerptModeHint b{font-size:12px;color:var(--acc);}
+#excerptModeBar.xmV11 .xmSel{display:flex;align-items:center;padding:5px 8px;border-radius:7px;background:color-mix(in srgb,var(--acc) 10%,transparent);}
+#excerptModeBar.xmV11 .excerptModeCount{color:var(--acc);font-weight:800;font-size:12px;margin:0;}
+#excerptModeBar.xmV11 .xmTitle{font-size:11px;font-weight:700;color:#8a909a;margin:0 0 4px 1px;}
+#excerptModeBar.xmV11 .xmGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;}
+#excerptModeBar.xmV11.xmNoSel .xmGrid{grid-template-columns:1fr;}
+#excerptModeBar.xmV11 .xmGrid .btn{margin:0;height:26px;min-height:0;padding:0 4px;font-size:11.5px;border-radius:6px;justify-content:center;box-shadow:none;background:#f5f6f8;border:1px solid #e3e6eb;color:#2b3038;}
+#excerptModeBar.xmV11 .xmGrid .btn:hover:not(:disabled){background:#eceef2;border-color:#d3d7de;}
+body:not(.light-mode) #excerptModeBar.xmV11 .xmGrid .btn{background:#252932;border-color:#333944;color:#dfe3ea;}
+body:not(.light-mode) #excerptModeBar.xmV11 .xmGrid .btn:hover:not(:disabled){background:#2e333d;}
+#excerptModeBar.xmV11 .xmGrid .btn:disabled{opacity:.45;}
+#excerptModeBar.xmV11 #btnExcerptCreate{width:100%;height:32px;margin:0;border-radius:7px;background:#c2417a;border:1px solid #c2417a;color:#fff;font-size:12.5px;font-weight:800;box-shadow:none;justify-content:center;}
+#excerptModeBar.xmV11 #btnExcerptCreate:hover:not(:disabled){background:#a8346a;border-color:#a8346a;}
+#excerptModeBar.xmV11 .xmFoot{font-size:11px;line-height:1.4;color:#8a909a;padding:6px 2px 0;border-top:1px solid #eceef2;}
+body:not(.light-mode) #excerptModeBar.xmV11 .xmFoot{border-color:#2c313a;}
+#excerptModeBar.xmV11.xmNoSel .xmSel,#excerptModeBar.xmV11.xmNoSel .xmCreateWrap{display:none;}
+#excerptModeBar.xmV11:not(.xmNoSel) .excerptModeHint{display:none;}
+#excerptModeBar.xmV11 .excerptModeActions{display:none!important;}
+@container preview-panel (max-width:620px){
+  #excerptModeBar.xmV11{width:auto;}
+  #excerptModeBar.xmV11 .xmBody{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;}
+  #excerptModeBar.xmV11 .excerptModeHint{grid-column:1/-1;padding:6px 8px;}
+  #excerptModeBar.xmV11 .xmTitle,#excerptModeBar.xmV11 .xmFoot{display:none;}
+  #excerptModeBar.xmV11.xmNoSel .xmGrp{grid-column:1/-1;}
+}
+
+/* ===== 12-16 장밋빛 강조색 '전부'(사용자 선택) ===== */
+:root{--rose-t:#c2417a;}
+html body:not(.light-mode){--rose-t:#f08fb8;}
+:root, html body, html body.light-mode{--ui-purple:#c2417a;--ui-pink:#c2417a;--ui-purple-soft:rgba(194,65,122,.12);--ui-pink-soft:rgba(194,65,122,.12);
+  --ui-purple-border:rgba(194,65,122,.36);--ui-pink-border:rgba(194,65,122,.36);
+  --ui-blue:#c2417a!important;--accent-strong:#c2417a!important;--ui-blue-soft:rgba(194,65,122,.12)!important;--ui-blue-border:rgba(194,65,122,.34)!important;}
+html body.light-mode{--accent:#c2417a!important;}
+html body:not(.light-mode){--accent:#f08fb8!important;}
+html body #fontModal, html body #frModal{--modal-accent:#c2417a;}
+html body:not(.light-mode) #fontModal .czTab.active, html body:not(.light-mode) #frModal .czTab.active{color:#f08fb8!important;}
+html body:not(.light-mode) #fontModal .hdTxt, html body:not(.light-mode) #frModal .hdTxt{background:#c2417a!important;}
+html body #btnCustomize{color:var(--rose-t);}
+/* 비우기: 평소엔 회색, 마우스를 올리면 빨강(새로고침 장밋빛과 헷갈리지 않게) */
+html body #btnClear:not(:hover):not(:focus-visible){color:var(--muted)!important;border-color:var(--border)!important;background:transparent!important;}
+/* 꾸미기 '캐릭터명' 블록 색: 강조색과 겹치지 않게 청록 */
+#fontModal .csBlock:has([data-area="name"]){--blk:#1f8a8a!important;}
 </style>
 </head>
 <body class="light-mode">
@@ -6641,31 +6886,44 @@ html body .modal.rle-minimized .modalHeader .rleWinCtl button{display:inline-fle
 <div class="blockEditRemote" id="blockEditRemote" hidden>
   <div class="blockEditRemoteHead" id="blockEditRemoteHandle" title="드래그하여 이동 · 더블클릭하여 접기/펼치기">
     <span class="blockEditRemoteGrip" aria-hidden="true">⋮⋮</span>
-    <span class="blockEditRemoteTitle">블록 편집</span>
+    <span class="blockEditRemoteTitle">바로 편집</span>
     <span class="blockEditRemoteCount" id="blockEditSelectionStatus">0개 선택</span>
-    <button class="btn tiny" id="btnBlockEditUndo" aria-label="실행 취소" title="실행 취소" type="button">↶</button>
-    <button class="btn tiny" id="btnBlockEditRedo" aria-label="다시 실행" title="다시 실행" type="button">↷</button>
-    <button class="btn tiny" id="btnBlockEditCollapse" title="리모콘 접기" type="button">—</button>
-    <button class="btn tiny danger" id="btnBlockEditExit" type="button">종료</button>
+    <button class="btn tiny rleRmHidden" id="btnBlockEditUndo" aria-label="실행 취소" title="실행 취소" type="button">↶</button>
+    <button class="btn tiny rleRmHidden" id="btnBlockEditRedo" aria-label="다시 실행" title="다시 실행" type="button">↷</button>
+    <button class="btn tiny rleRmHidden" id="btnBlockEditExit" type="button">종료</button>
+    <button class="btn tiny rleRmX" id="btnBlockEditCollapse" title="리모컨 접기" type="button">›</button>
+  </div>
+  <div class="rleRmRail" aria-label="리모컨(접힘)">
+    <button class="btn tiny rleRailOpen" type="button" title="리모컨 펼치기" data-rail="open">‹</button>
+    <span class="rleRailCount" id="rleRailCount" hidden>0</span>
+    <button class="btn tiny" type="button" title="위로" data-rail="btnBlockMoveUp">↑</button>
+    <button class="btn tiny" type="button" title="아래로" data-rail="btnBlockMoveDown">↓</button>
+    <button class="btn tiny" type="button" title="복사" data-rail="btnBlockCopy">⧉</button>
+    <button class="btn tiny" type="button" title="잘라내기" data-rail="btnBlockCut">✂</button>
+    <button class="btn tiny rleRailDanger" type="button" title="삭제" data-rail="btnBlockDelete">🗑</button>
   </div>
   <div class="blockEditRemoteBody">
-    <div class="blockEditRemoteActions">
-      <button class="btn tiny" id="btnBlockCopy" type="button">복사</button>
-      <button class="btn tiny" id="btnBlockCut" type="button">잘라내기</button>
-      <button class="btn tiny" id="btnBlockDuplicate" type="button">복제</button>
-      <button class="btn tiny" id="btnBlockEditText" title="선택한 블록 1개의 문장을 편집합니다 (Enter·F2)" type="button">문장 편집</button>
-      <button class="btn tiny" id="btnBlockMuteExclude" type="button" title="선택 블록의 지문 흐리기를 제외합니다. 저장 후에도 유지됩니다" disabled>흐리기 제외</button>
-      <button class="btn tiny" id="btnBlockMuteRestore" type="button" title="선택 블록이 전체 흐리기 설정을 다시 따릅니다" disabled>예외 해제</button>
-      <button class="btn tiny" id="btnBlockPasteBefore" type="button">위에 붙이기</button>
-      <button class="btn tiny" id="btnBlockPasteAfter" type="button">아래에 붙이기</button>
+    <div class="rleRmEmpty"><b>글자를 눌러 바로 수정</b><span>블록을 옮기거나 지우려면 왼쪽 <i>⋮</i> 손잡이(또는 이름)를 누르세요. Shift·Ctrl+클릭으로 여러 개</span></div>
+    <div class="rleRmSel"><span class="rleRmCountSlot"></span><button class="btn tiny" id="btnBlockClearSelection" type="button" title="선택 풀기 (Esc)">해제</button></div>
+    <button class="btn tiny rleRmHidden" id="btnBlockEditText" title="선택한 블록 1개의 문장을 편집 창에서 고칩니다 (Enter·F2)" type="button">문장 편집</button>
+    <div class="rleRmGroup"><div class="rleRmTitle">순서</div><div class="rleRmGrid">
       <button class="btn tiny" id="btnBlockMoveUp" title="선택 블록을 한 칸 위로" type="button">↑ 위로</button>
       <button class="btn tiny" id="btnBlockMoveDown" title="선택 블록을 한 칸 아래로" type="button">↓ 아래로</button>
-      <button class="btn tiny danger" id="btnBlockDelete" type="button">삭제</button>
-      <button class="btn tiny" id="btnBlockClearSelection" type="button">선택 해제</button>
-    </div>
-    <div class="blockClipboardState" id="blockClipboardStatus">드래그 손잡이로 순서 변경 · 연속된 동일 화자는 자동 정리</div>
+    </div></div>
+    <div class="rleRmGroup"><div class="rleRmTitle">복사·붙이기</div><div class="rleRmGrid">
+      <button class="btn tiny" id="btnBlockCopy" type="button">복사</button>
+      <button class="btn tiny" id="btnBlockCut" type="button">잘라내기</button>
+      <button class="btn tiny rleRmWide" id="btnBlockDuplicate" type="button">복제</button>
+      <button class="btn tiny" id="btnBlockPasteBefore" title="복사한 블록을 선택 블록 위에 붙이기" type="button">↥ 위에</button>
+      <button class="btn tiny" id="btnBlockPasteAfter" title="복사한 블록을 선택 블록 아래에 붙이기" type="button">↧ 아래에</button>
+    </div></div>
+    <div class="rleRmGroup"><div class="rleRmTitle">선택 블록 지문 흐리기</div><div class="rleRmGrid">
+      <button class="btn tiny" id="btnBlockMuteExclude" type="button" title="선택 블록은 행동지문을 흐리지 않습니다. 저장 후에도 유지됩니다" disabled>흐리지 않음</button>
+      <button class="btn tiny" id="btnBlockMuteRestore" type="button" title="꾸미기의 행동지문 흐리기 설정을 따릅니다" disabled>기본대로</button>
+    </div></div>
+    <div class="rleRmGroup rleRmDanger"><button class="btn tiny danger" id="btnBlockDelete" type="button">삭제</button></div>
     <details class="blockNewEditor" id="blockNewEditor">
-      <summary>＋ 새 블록 입력</summary>
+      <summary>＋ 새 블록</summary>
       <div class="blockNewGrid">
         <select id="blockNewType" aria-label="새 블록 형식">
           <option value="general">일반 대사</option><option value="desc">묘사 /desc</option>
@@ -6692,6 +6950,7 @@ html body .modal.rle-minimized .modalHeader .rleWinCtl button{display:inline-fle
         <div class="blockNewButtons"><button class="btn tiny" id="btnBlockAddBefore" type="button">선택 위에 추가</button><button class="btn tiny primary" id="btnBlockAddAfter" type="button">선택 아래에 추가</button></div>
       </div>
     </details>
+    <div class="blockClipboardState" id="blockClipboardStatus">고친 내용은 자동 반영 · Esc로 선택 풀기</div>
   </div>
 </div>
 
@@ -16552,12 +16811,13 @@ textarea.rle-direct-preserved{display:inline-block;vertical-align:middle;max-wid
   function setDirectEditMode(on){
     if(!saveDirectEdit(true))return false;
     directEditMode=!!on;
-    if(directEditMode){window.__rleBlockEditSetMode?.(false);if($('excerptModeBar')&&!$('excerptModeBar').hidden)$('btnExcerptExit')?.click();}
+    if(directEditMode&&!window.__rleHybridEdit){window.__rleBlockEditSetMode?.(false);if($('excerptModeBar')&&!$('excerptModeBar').hidden)$('btnExcerptExit')?.click();}
     const button=$('btnDirectEditMode');button?.classList.toggle('primary',directEditMode);button?.setAttribute('aria-pressed',String(directEditMode));
     if(button)button.textContent=directEditMode?'편집 종료':'바로 편집';
     $('directEditBar').hidden=!directEditMode;
     bindDirectPreviewEditing();
     directEditNote('본문 클릭 · 자동 반영');
+    if(!directEditMode&&window.__rleHybridEdit&&window.__rleBlockEditIsOn?.()&&!window.__rleHybridSwitching){window.__rleHybridSwitching=true;try{window.__rleBlockEditSetMode?.(false);}finally{window.__rleHybridSwitching=false;}}
     window.dispatchEvent(new CustomEvent('rle:mode-change'));
     return true;
   }
@@ -19874,6 +20134,7 @@ function renderPresetList(){
   syncPresetActionButtons();
 }
 
+window.__rlePresetApi = {get selected(){return presetSelectedId;}, loadPresets, savePresets:(l,o)=>savePresets(l,o), render:()=>renderPresetList(), byId:id=>getPresetById(id), normalize:p=>normalizePreset(p), select:id=>{presetSelectedId=id;presetLastBoundId=null;renderPresetList();}};
 // Draft input: only updates draft when "새 프리셋 저장" mode (no selection)
 function bindDraftInputs(){
   const onInput = ()=>{
@@ -23001,6 +23262,7 @@ btnBox.appendChild(btnDl);
 
   $("btnSheetCloseTop").addEventListener("click", warnAndCloseSheet);
 
+  window.__rleHybridEdit = true; // v11: 바로 편집 = 바로 편집 + 블록 편집(hybrid_patch.py)
   // ===== v10.3.1: 꾸미기 창(폰트·시트 통합) =====
   // 폰트 창(#fontModal)을 하나의 '꾸미기' 창으로 쓰고, 시트 창 내용은 '시트 CSS' 탭(#czPanelSheet)에 들어 있음.
   // 바뀐 게 없는데도 '적용하지 않은 변경' 경고가 뜨던 문제: #FEF68E와 #fef68e, ""와 null을 같은 값으로 봄
@@ -23951,6 +24213,183 @@ btnBox.appendChild(btnDl);
     }
     setTimeout(migrate, 0); setTimeout(migrate, 1500); window.addEventListener("load", () => setTimeout(migrate, 300));
     document.addEventListener("change", e => { if(e.target && e.target.id !== "optTableWidthIncludeRolltemplate") setTimeout(migrate, 0); }, true);
+  })();
+
+  // ===== 12-16 미리보기 '폭' 메뉴도 편집 도구처럼 마우스를 올리면 열림 =====
+  (function(){
+    if(!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+    let tries = 0;
+    const bind = () => {
+      const menu = document.querySelector(".rleWidthMenu");
+      if(!menu){ if(tries++ < 40) setTimeout(bind, 250); return; }
+      if(menu.dataset.rleHover) return; menu.dataset.rleHover = "1";
+      const summary = menu.querySelector(":scope > summary"), input = document.getElementById("pvCustomWidth");
+      let hoverOpen = false, tOpen = 0, tClose = 0;
+      menu.addEventListener("mouseenter", () => {
+        clearTimeout(tClose); if(menu.open) return;
+        tOpen = setTimeout(() => { menu.open = true; hoverOpen = true; }, 150);
+      });
+      menu.addEventListener("mouseleave", () => {
+        clearTimeout(tOpen); if(!hoverOpen) return;
+        tClose = setTimeout(() => { if(document.activeElement === input) return; menu.open = false; hoverOpen = false; }, 200);
+      });
+      // 마우스로 열린 상태에서 누르면 닫지 않고 고정
+      summary?.addEventListener("click", e => { if(hoverOpen){ e.preventDefault(); hoverOpen = false; } }, true);
+      input?.addEventListener("blur", () => { if(hoverOpen && !menu.matches(":hover")){ menu.open = false; hoverOpen = false; } });
+      menu.addEventListener("toggle", () => { if(!menu.open) hoverOpen = false; });
+      // 줄마다 기준 px(회색), 사용자 입력은 같은 줄에서 바로 입력
+      const HINT = {base:"창에 맞춤", mobile:"390px", tablet:"820px"};
+      menu.querySelectorAll(".pvSizeBtn").forEach(b => {
+        const k = b.dataset.size; if(!HINT[k] || b.querySelector(".rleWHint")) return;
+        const label = b.textContent.trim(); b.textContent = "";
+        const l = document.createElement("span"); l.textContent = label;
+        const h = document.createElement("span"); h.className = "rleWHint"; h.textContent = HINT[k];
+        b.append(l, h);
+      });
+      const cBtn = menu.querySelector('.pvSizeBtn[data-size="custom"]'), wrap = menu.querySelector(".pvCustomWrap");
+      if(cBtn && wrap && !cBtn.closest(".rleWRow")){
+        const row = document.createElement("div"); row.className = "rleWRow";
+        cBtn.before(row); row.append(cBtn, wrap);
+        input?.addEventListener("focus", () => { if(!cBtn.classList.contains("active")) cBtn.click(); input.select?.(); });
+        input?.addEventListener("input", () => { const v = parseInt(input.value, 10); if(v >= 240 && v <= 2000) input.dispatchEvent(new Event("change")); });
+        input?.addEventListener("keydown", e => { if(e.key === "Enter") setTimeout(() => { menu.open = false; hoverOpen = false; input.blur(); }, 0); });
+      }
+    };
+    bind();
+  })();
+
+  // ===== 12-16 왼쪽 단 폭 끌어서 조절(기억, 더블클릭=기본) =====
+  (function(){
+    const main = document.querySelector("main"), ip = document.getElementById("inputPanel");
+    if(!main || !ip || document.getElementById("rleLeftResizer")) return;
+    const KEY = "rle_left_width_v11", root = document.documentElement;
+    const maxW = () => Math.max(280, Math.min(560, window.innerWidth - 520));
+    const apply = w => { if(w == null){ root.style.removeProperty("--options-panel-width"); return; } root.style.setProperty("--options-panel-width", Math.round(Math.max(280, Math.min(maxW(), w))) + "px"); };
+    let saved = null; try{ const v = parseInt(localStorage.getItem(KEY), 10); if(v > 0) saved = v; }catch(_){}
+    apply(saved);
+    const h = document.createElement("div"); h.id = "rleLeftResizer"; h.title = "끌어서 왼쪽 폭 조절 · 더블클릭하면 기본 폭";
+    h.setAttribute("role", "separator"); h.setAttribute("aria-orientation", "vertical");
+    main.appendChild(h);
+    let d = null;
+    h.addEventListener("pointerdown", e => {
+      if(e.button !== 0) return; e.preventDefault();
+      d = { id: e.pointerId, x: e.clientX, w: ip.getBoundingClientRect().width };
+      h.setPointerCapture?.(e.pointerId); document.body.classList.add("rleLeftResizing");
+    });
+    h.addEventListener("pointermove", e => { if(d && d.id === e.pointerId){ apply(d.w + e.clientX - d.x); window.dispatchEvent(new Event("resize")); } });
+    const end = e => {
+      if(!d || d.id !== e.pointerId) return; d = null; document.body.classList.remove("rleLeftResizing");
+      saved = Math.round(ip.getBoundingClientRect().width); try{ localStorage.setItem(KEY, String(saved)); }catch(_){}
+      window.dispatchEvent(new Event("resize"));
+    };
+    h.addEventListener("pointerup", end); h.addEventListener("pointercancel", end);
+    h.addEventListener("dblclick", () => { saved = null; try{ localStorage.removeItem(KEY); }catch(_){} apply(null); window.dispatchEvent(new Event("resize")); });
+    window.addEventListener("resize", () => { if(saved != null && !d) apply(saved); });
+  })();
+
+  // ===== v11 바로 편집 하나로(12-16): 세로 리모컨 자리·접힌 줄·모드 버튼 아이콘 =====
+  (function(){
+    const $ = id => document.getElementById(id);
+    const R = $("blockEditRemote"); if(!R) return;
+    const slot = R.querySelector(".rleRmCountSlot"), cnt = $("blockEditSelectionStatus");
+    if(slot && cnt) slot.append(cnt);
+    R.querySelectorAll(".rleRmRail [data-rail]").forEach(b => b.addEventListener("click", () => {
+      const t = b.dataset.rail;
+      if(t === "open"){ $("btnBlockEditCollapse")?.click(); return; }
+      const real = $(t); if(real && !real.disabled) real.click();
+    }));
+    const syncRail = () => R.querySelectorAll(".rleRmRail [data-rail]").forEach(b => {
+      const t = b.dataset.rail; if(t === "open") return; const r = $(t); const d = !r || r.disabled; if(b.disabled !== d) b.disabled = d;
+    });
+    new MutationObserver(ms => { if(ms.some(m => !m.target.closest(".rleRmRail"))) syncRail(); }).observe(R, {subtree:true, attributes:true, attributeFilter:["disabled"]}); syncRail();
+    try{
+      if(localStorage.getItem("rle_remote_collapsed_v11") === "1"){
+        R.classList.add("rle-collapsed"); document.body.classList.add("rleRemoteCollapsed");
+        const c = $("btnBlockEditCollapse"); if(c){ c.textContent = "‹"; c.title = "리모컨 펼치기"; }
+      }
+    }catch(_){}
+    // 미리보기 오른쪽(줄인 여백)에 붙임. 휴대폰 폭은 기존처럼 아래에 붙는 막대.
+    const PROPS = ["left","top","max-height"];
+    // 12-16: 끌어서 옮긴 자리는 모드를 바꾸기 전까지 기억(접기·펼치기·창 크기 바꿔도 유지). 모드를 바꾸면(리모컨이 닫히면) 처음 자리로.
+    let userPos = null;
+    const clampPos = () => {
+      const pw = R.offsetWidth || 40, ph = R.offsetHeight || 40;
+      return { x: Math.max(8, Math.min(window.innerWidth - pw - 8, userPos.x)), y: Math.max(8, Math.min(window.innerHeight - Math.min(ph, 160) - 8, userPos.y)) };
+    };
+    const place = () => {
+      if(R.hidden){ userPos = null; }
+      if(R.hidden || matchMedia("(max-width:620px)").matches){ PROPS.forEach(p => R.style.removeProperty(p)); return; }
+      if(userPos){
+        // 오른쪽 끝에 붙여 둔 경우 펼칠 때 오른쪽 끝을 기준으로 맞춤
+        if(userPos.right != null) userPos.x = window.innerWidth - userPos.right - R.offsetWidth;
+        const c = clampPos();
+        R.style.setProperty("left", Math.round(c.x) + "px", "important");
+        R.style.setProperty("top", Math.round(c.y) + "px", "important");
+        R.style.setProperty("max-height", Math.max(160, Math.round(window.innerHeight - c.y - 12)) + "px", "important");
+        return;
+      }
+      const w = $("previewSingleWrap"); if(!w) return;
+      const r = w.getBoundingClientRect();
+      R.style.setProperty("left", Math.round(r.right - (R.offsetWidth || 156) - 8) + "px", "important");
+      R.style.setProperty("top", Math.round(r.top + 8) + "px", "important");
+      R.style.setProperty("max-height", Math.max(160, Math.round(window.innerHeight - r.top - 16)) + "px", "important");
+    };
+    const remember = () => {
+      const r = R.getBoundingClientRect();
+      // 화면 오른쪽 절반에 두면 오른쪽 끝 기준으로 기억(접힌 40px → 펼친 156px로 넓어질 때 왼쪽으로 펼쳐짐)
+      userPos = { x: r.left, y: r.top, right: (r.left + r.width / 2 > window.innerWidth / 2) ? Math.max(8, window.innerWidth - r.right) : null };
+    };
+    const head = $("blockEditRemoteHandle");
+    if(head){
+      let moved = false;
+      const up = () => { if(moved) setTimeout(remember, 0); moved = false; };
+      head.addEventListener("pointerdown", () => { moved = false; }, true);
+      head.addEventListener("pointermove", e => { if(e.buttons & 1) moved = true; }, true);
+      head.addEventListener("pointerup", up); head.addEventListener("pointercancel", up);
+    }
+    // 접힌 줄도 맨 위 손잡이로 끌어 옮김
+    const rail = R.querySelector(".rleRmRail");
+    if(rail && !rail.querySelector(".rleRailGrip")){
+      const g = document.createElement("div"); g.className = "rleRailGrip"; g.title = "끌어서 옮기기"; g.textContent = "⠿";
+      rail.prepend(g);
+      let d = null;
+      g.addEventListener("pointerdown", e => {
+        if(e.button !== 0 || matchMedia("(max-width:620px)").matches) return;
+        const r = R.getBoundingClientRect(); d = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
+        g.setPointerCapture?.(e.pointerId); e.preventDefault();
+      });
+      g.addEventListener("pointermove", e => {
+        if(!d || d.id !== e.pointerId) return;
+        userPos = { x: e.clientX - d.dx, y: e.clientY - d.dy, right: null };
+        const c = clampPos();
+        R.style.setProperty("left", Math.round(c.x) + "px", "important");
+        R.style.setProperty("top", Math.round(c.y) + "px", "important");
+      });
+      const end = e => { if(d && d.id === e.pointerId){ d = null; remember(); } };
+      g.addEventListener("pointerup", end); g.addEventListener("pointercancel", end);
+    }
+    const later = () => requestAnimationFrame(() => requestAnimationFrame(place));
+    window.__rlePlaceRemote = later;
+    window.addEventListener("resize", later);
+    window.addEventListener("rle:mode-change", later);
+    new MutationObserver(later).observe(R, {attributes:true, attributeFilter:["hidden","class"]});
+    const w0 = $("previewSingleWrap"); if(w0 && window.ResizeObserver) new ResizeObserver(later).observe(w0);
+    const ip = $("inputPanel"); if(ip && window.ResizeObserver) new ResizeObserver(later).observe(ip);
+    // 모드 버튼 아이콘(보기·바로 편집)
+    const ICON = {
+      view: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>',
+      direct: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.8 2.2l3 3L6 13H3v-3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>'
+    };
+    let tries = 0;
+    const icons = () => {
+      const seg = $("rleModeSeg");
+      if(!seg){ if(tries++ < 40) setTimeout(icons, 250); return; }
+      seg.querySelectorAll("button[data-mode]").forEach(b => {
+        if(b.querySelector(".rleModeIco") || !ICON[b.dataset.mode]) return;
+        const i = document.createElement("span"); i.className = "rleModeIco"; i.innerHTML = ICON[b.dataset.mode]; b.prepend(i);
+      });
+    };
+    icons();
   })();
 
 
@@ -26719,8 +27158,9 @@ if(btnCompareRefresh){
 
 
 function clampCustomWidth(n){
+  if(n == null || String(n).trim() === "") return null;
   const v = Number(n);
-  if(!Number.isFinite(v)) return null;
+  if(!Number.isFinite(v) || v <= 0) return null;
   // sane bounds
   return Math.max(240, Math.min(2000, Math.round(v)));
   
@@ -26768,7 +27208,8 @@ function loadPreviewSize(){
 
 function loadPreviewCustomWidth(){
   try{
-    const v = localStorage.getItem(PREVIEW_CUSTOM_W_KEY);
+    let v = localStorage.getItem(PREVIEW_CUSTOM_W_KEY);
+    if(v === "240" && !localStorage.getItem("rle_pv_custom_fix_v11")){ v = null; localStorage.setItem("rle_pv_custom_fix_v11", "1"); }
     const n = clampCustomWidth(v);
     if(n != null) previewCustomWidth = n;
   }catch(_){}
@@ -28477,13 +28918,23 @@ function rleCapUndo(list,limit=80){
 
 // 3) 모드 전환 버튼 (보기 · 바로 편집 · 블록 편집)
 function rleCurrentMode(){
+  if(window.__rleHybridEdit&&(window.__rleBlockEditIsOn?.()||window.__rleIsDirectEditMode?.()))return "direct";
   if(window.__rleBlockEditIsOn?.())return "block";
   if(window.__rleIsDirectEditMode?.())return "direct";
   return "view";
 }
 function rleSetMode(next){
+  if(window.__rleHybridEdit&&next==="block")next="direct";
   const now=rleCurrentMode();
   if(next===now)return;
+  if(window.__rleHybridEdit){
+    window.__rleHybridSwitching=true;
+    try{
+      if(next==="view"){window.__rleBlockEditReturnDirect?.(false);window.__rleBlockEditSetMode?.(false);window.__rleSetDirectEditMode?.(false);}
+      else{if(window.__rleSetDirectEditMode?.(true)!==false)window.__rleBlockEditSetMode?.(true);}
+    }finally{window.__rleHybridSwitching=false;}
+    rleSyncModeUI();return;
+  }
   if(next==="view"){if(now==="block")window.__rleBlockEditReturnDirect?.(false);window.__rleBlockEditSetMode?.(false);window.__rleSetDirectEditMode?.(false);}
   else if(next==="direct")window.__rleSetDirectEditMode?.(true);
   else if(next==="block")window.__rleBlockEditSetMode?.(true);
@@ -28511,7 +28962,7 @@ function rleCompactToolbar(){
     const sync=()=>{
       const active=sizeGroup.querySelector(".pvSizeBtn.active");
       const custom=active?.dataset.size==="custom"&&$("pvCustomWidth")?.value?`${$("pvCustomWidth").value}px`:"";
-      summary.textContent=`폭: ${custom||active?.textContent?.trim()||"기본"} ▾`;
+      summary.textContent=`폭: ${custom||(active?.querySelector("span")||active)?.textContent?.trim()||"기본"} ▾`;
     };
     sizeGroup.addEventListener("click",e=>{setTimeout(sync,0);if(e.target.closest(".pvSizeBtn")&&e.target.closest(".pvSizeBtn").dataset.size!=="custom")menu.open=false;});
     $("pvCustomWidth")?.addEventListener("change",()=>setTimeout(sync,0));
@@ -28521,7 +28972,7 @@ function rleCompactToolbar(){
   const directBtn=$("btnDirectEditMode");
   if(directBtn){
     const seg=document.createElement("div");seg.className="rleModeSeg";seg.id="rleModeSeg";seg.setAttribute("role","group");seg.setAttribute("aria-label","편집 모드");
-    for(const [mode,full,short,title] of [["view","보기","보기","보기 모드 (Alt+1)"],["direct","바로 편집","편집","본문을 클릭해 바로 수정 (Alt+2) · Alt+클릭으로 블록 선택"],["block","블록 편집","블록","메시지 블록을 선택해 복사·이동·삭제 (Alt+3)"]]){
+    for(const [mode,full,short,title] of [["view","보기","보기","보기 모드 (Alt+1)"],["direct","바로 편집","편집","글자를 누르면 바로 수정 · 왼쪽 ⋮ 손잡이로 블록 선택·이동 (Alt+2)"]]){
       const b=document.createElement("button");b.type="button";b.className="btn small";b.dataset.mode=mode;b.title=title;
       b.innerHTML=`<span class="rleFull">${full}</span><span class="rleShort">${short}</span>`;
       b.addEventListener("click",()=>rleSetMode(mode));seg.append(b);
@@ -28576,7 +29027,7 @@ function rleBindPreviewShortcuts(){
 function rleGlobalKeys(e){
   if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&String(e.key).toLowerCase()==="k"){e.preventDefault();e.stopPropagation();rleOpenPalette();return;}
   if(e.altKey&&!e.ctrlKey&&!e.metaKey&&["1","2","3"].includes(e.key)){
-    e.preventDefault();e.stopPropagation();rleSetMode({"1":"view","2":"direct","3":"block"}[e.key]);
+    e.preventDefault();e.stopPropagation();rleSetMode({"1":"view","2":"direct","3":"direct"}[e.key]);
   }
 }
 
@@ -28586,7 +29037,6 @@ function rleCollectCommands(){
   const add=(label,run,where="",id="")=>{const key=label;if(!label||seen.has(key))return;seen.add(key);const el=id?document.getElementById(id):null;items.push({label,run,where,desc:(window.__rleCmdDesc||{})[id]||(el&&el.title)||""});};
   add("보기 모드",()=>rleSetMode("view"),"모드 · Alt+1","mode:view");
   add("바로 편집",()=>rleSetMode("direct"),"모드 · Alt+2","mode:direct");
-  add("블록 편집",()=>rleSetMode("block"),"모드 · Alt+3","mode:block");
   const groups=[[".actionMenu--edit","편집 도구"],[".actionMenu--style","꾸미기"],[".actionMenu--manage","관리"],["#inputPanel .ph","원본 입력"],[".previewToolbar","미리보기"],[".outputActions","최종 HTML"],[".rleSettingsMenu","설정"],["header .headerActions","상단"]];
   for(const [sel,where] of groups){
     document.querySelectorAll(`${sel} button[id]`).forEach(b=>{
@@ -31440,9 +31890,23 @@ function doResetAllDefaults(){
   }
   function clearBlockSelection(){selected.clear();lastIndex=null;updateUI();}
   function duplicateSelection(){const payload=makePayload();if(payload.length)paste("after",payload);}
+  const RLE_MINI_TIP={up:"위로 (Alt+↑)",down:"아래로 (Alt+↓)",duplicate:"복제 (Ctrl+D)",delete:"삭제 (Delete)"};
+  // 고른 블록 단축키: Delete·Backspace 삭제, Ctrl+D 복제, Alt+↑↓ 이동
+  function rleBlockShortcut(event){
+    if(!window.__rleHybridEdit||!selected.size||event.defaultPrevented)return false;
+    if(event.target?.closest?.("input,textarea,select,[contenteditable='true'],[contenteditable='']"))return false;
+    const k=event.key,mod=event.ctrlKey||event.metaKey;
+    let run=null;
+    if((k==="Delete"||k==="Backspace")&&!mod&&!event.altKey)run=()=>removeSelection(false);
+    else if(mod&&!event.altKey&&!event.shiftKey&&(k==="d"||k==="D"))run=duplicateSelection;
+    else if(event.altKey&&!mod&&(k==="ArrowUp"||k==="ArrowDown"))run=()=>move(k==="ArrowUp"?-1:1);
+    if(!run)return false;
+    event.preventDefault();event.stopImmediatePropagation();run();return true;
+  }
   function syncBlockActions(messages,count){
-    const targets=mode?messages.filter(message=>selected.has(message.dataset.rleBlockId)):[];
-    if(mode && hoveredBlock?.isConnected && hoveredBlock.ownerDocument===frame.contentDocument && !targets.includes(hoveredBlock))targets.push(hoveredBlock);
+    let targets=mode?messages.filter(message=>selected.has(message.dataset.rleBlockId)):[];
+    if(window.__rleHybridEdit&&targets.length){const all=getMessages(),a=all[lastIndex];targets=[a&&selected.has(a.dataset.rleBlockId)?a:targets.at(-1)];}
+    if(mode && !window.__rleHybridEdit && hoveredBlock?.isConnected && hoveredBlock.ownerDocument===frame.contentDocument && !targets.includes(hoveredBlock))targets.push(hoveredBlock);
     const active=new Set(targets);
     frame.contentDocument?.querySelectorAll(".rle-block-actions").forEach(actions=>{if(!active.has(actions.parentElement))actions.remove();});
     for(const message of targets){
@@ -31451,7 +31915,7 @@ function doResetAllDefaults(){
         const doc=message.ownerDocument;
         actions=doc.createElement("div");actions.className="rle-block-actions";actions.dataset.rleUi="block-actions";
         actions.setAttribute("role","group");actions.setAttribute("aria-label","선택 블록 작업");
-        for(const [action,label] of [["edit","편집"],["duplicate","복제"],["delete","삭제"]]){
+        for(const [action,label] of (window.__rleHybridEdit?[["up","↑"],["down","↓"],["duplicate","⧉"],["delete","✕"]]:[["edit","편집"],["duplicate","복제"],["delete","삭제"]])){
           const button=doc.createElement("button");button.type="button";button.dataset.blockAction=action;button.textContent=label;actions.appendChild(button);
         }
         message.insertBefore(actions,message.firstChild);
@@ -31461,6 +31925,7 @@ function doResetAllDefaults(){
       for(const button of actions.children){
         const action=button.dataset.blockAction;
         button.disabled=action==="edit" && actionCount!==1;
+        if(window.__rleHybridEdit&&RLE_MINI_TIP[action]){button.title=RLE_MINI_TIP[action];button.setAttribute("aria-label",RLE_MINI_TIP[action]);continue;}
         button.title=action==="edit"?(actionCount===1?"이 블록의 문장 편집":"문장 편집은 블록 1개만 선택해 주세요."):`${isSelected?`선택한 ${actionCount}개 블록`:"이 블록"} ${action==="duplicate"?"복제":"삭제"}`;
       }
     }
@@ -31473,7 +31938,8 @@ function doResetAllDefaults(){
     const count=selected.size;
     syncBlockActions(messages,count);
     $("blockEditSelectionStatus").textContent=`${count}개 선택`;
-    $("blockClipboardStatus").textContent=clipboard.length ? `내부 블록 클립보드 ${clipboard.length}개 · 붙여넣을 위치를 선택하세요.` : "더블클릭·Enter/F2 문장 편집 · 손잡이로 순서 변경";
+    $("blockClipboardStatus").textContent=clipboard.length ? `클립보드 ${clipboard.length}개 · 붙일 위치의 블록을 고르세요` : (window.__rleHybridEdit?"고친 내용은 자동 반영 · Esc로 선택 풀기":"더블클릭·Enter/F2 문장 편집 · 손잡이로 순서 변경");
+    remote.classList.toggle("rleNoSel",!count);const rc=$("rleRailCount");if(rc){rc.textContent=String(count);rc.hidden=!count;}
     ["btnBlockCopy","btnBlockCut","btnBlockDuplicate","btnBlockMoveUp","btnBlockMoveDown","btnBlockDelete","btnBlockMuteExclude","btnBlockMuteRestore"].forEach(id=>{const el=$(id);if(el)el.disabled=!count;});
     if($("btnBlockEditText")) $("btnBlockEditText").disabled=count!==1;
     ["btnBlockPasteBefore","btnBlockPasteAfter"].forEach(id=>{const el=$(id);if(el)el.disabled=!clipboard.length;});
@@ -31484,14 +31950,14 @@ function doResetAllDefaults(){
     if(!style){
       style=doc.createElement("style");style.id="rle-block-editor-style";
       style.textContent=`html.rleBlockEditMode .rle-toolbar,html.rleBlockEditMode .rle-imgsize-popover{display:none!important}
-html.rleBlockEditMode .rleMsgTop{cursor:pointer!important;position:relative!important;transition:outline-color .12s ease}
+html.rleBlockEditMode.rleHybrid .rleMsgTop{cursor:text!important}html.rleBlockEditMode.rleHybrid .rleMsgTop:hover{outline:1px dashed rgba(194,65,122,.35)!important;outline-offset:-1px!important}html.rleBlockEditMode.rleHybrid .rleMsgTop.rle-block-selected{outline:3px solid #c2417a!important;outline-offset:-3px!important;background-image:linear-gradient(rgba(194,65,122,.07),rgba(194,65,122,.07))!important}html.rleBlockEditMode.rleHybrid .rle-block-handle{color:#c2417a!important}html.rleBlockEditMode .rleMsgTop{cursor:pointer;position:relative!important;transition:outline-color .12s ease}
 html.rleBlockEditMode .rleMsgTop:hover{outline:2px solid rgba(157,113,237,.58)!important;outline-offset:-2px!important}
 html.rleBlockEditMode .rleMsgTop.rle-block-selected{outline:3px solid #9d71ed!important;outline-offset:-3px!important;background-image:linear-gradient(rgba(157,113,237,.08),rgba(157,113,237,.08))!important}
 .rle-block-handle{display:none;position:absolute;left:3px;right:auto;top:3px;z-index:10002;width:16px;height:22px;min-width:0;border:1px solid rgba(168,138,222,.78);border-radius:5px;background:rgba(244,239,255,.92);color:#5e3e98;font:900 14px/1 system-ui,sans-serif;padding:0;cursor:grab;opacity:.24;transition:opacity .12s ease;box-shadow:none}
 html.rleBlockEditMode .rle-block-handle{display:block;pointer-events:auto}
 html.rleBlockEditMode .rleMsgTop:hover>.rle-block-handle,html.rleBlockEditMode .rleMsgTop.rle-block-selected>.rle-block-handle,.rle-block-handle:hover{opacity:1}
 .rle-block-actions{position:absolute;right:3px;top:3px;z-index:10003;display:flex;gap:2px;margin:0;padding:0;border:0;background:transparent;line-height:normal;max-width:calc(100% - 24px);opacity:.65;transition:opacity .12s ease}
-.rle-block-actions:hover,.rle-block-actions:focus-within{opacity:1}
+.rle-block-actions:hover,.rle-block-actions:focus-within{opacity:1}html.rleHybrid .rle-block-actions{left:2px!important;right:auto!important;top:27px!important;display:grid!important;grid-template-columns:20px 20px!important;gap:2px!important;padding:2px!important;opacity:1!important;max-width:none!important;background:#fff!important;border:1px solid rgba(194,65,122,.35)!important;border-radius:6px!important;box-shadow:0 2px 8px rgba(0,0,0,.14)!important}html.rleHybrid .rle-block-actions button{width:20px!important;height:20px!important;min-height:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;font:700 11px/1 system-ui,sans-serif!important;border:0!important;border-radius:4px!important;background:transparent!important;color:#4f5661!important}html.rleHybrid .rle-block-actions button:hover{background:rgba(194,65,122,.12)!important;color:#c2417a!important}html.rleHybrid .rle-block-actions button[data-block-action=duplicate]{font-size:12px!important}html.rleHybrid .rle-block-actions button[data-block-action=delete]{color:#c62f2f!important}html.rleHybrid .rle-block-actions button[data-block-action=delete]:hover{background:#d33!important;color:#fff!important}
 .rle-block-actions button{font:500 10px/1.3 system-ui,sans-serif;white-space:nowrap;padding:2px 4px;min-width:0;min-height:18px;border:1px solid rgba(168,138,222,.5);border-radius:4px;background:rgba(244,239,255,.7);color:#44315e;cursor:pointer;box-shadow:none;letter-spacing:normal}
 .rle-block-actions button[data-block-action=delete]{background:rgba(255,231,237,.7);color:#9b2848;border-color:rgba(220,148,169,.5)}
 .rle-block-actions button:hover{background:rgba(244,239,255,.94)}
@@ -31505,7 +31971,7 @@ html.rleBlockEditMode .rleMsgTop:hover>.rle-block-handle,html.rleBlockEditMode .
 .rleMsgTop.rle-block-drop-before{border-top:4px solid #e66c9d!important}.rleMsgTop.rle-block-drop-after{border-bottom:4px solid #e66c9d!important}`;
       doc.head.appendChild(style);
     }
-    doc.documentElement.classList.toggle("rleBlockEditMode",mode);
+    doc.documentElement.classList.toggle("rleBlockEditMode",mode);doc.documentElement.classList.toggle("rleHybrid",!!(mode&&window.__rleHybridEdit));
     const messages=ensureIds();
     if(!mode){
       // 블록 편집 손잡이는 로그 본문이 아니라 프리뷰 전용 UI입니다.
@@ -31706,10 +32172,13 @@ html.rleBlockEditMode .rleMsgTop:hover>.rle-block-handle,html.rleBlockEditMode .
     if(doc.body.dataset.rleBlockEditorBound==="1")return;doc.body.dataset.rleBlockEditorBound="1";
     doc.addEventListener("keydown",event=>{
       if(!mode) return;
+      if(window.__rleHybridEdit&&event.target?.closest?.("textarea,input,select,[contenteditable]"))return;
+      if(rleBlockShortcut(event))return;
       if(event.key==="Escape" || event.key==="Esc"){
+        if(window.__rleHybridEdit){if(selected.size){event.preventDefault();event.stopImmediatePropagation();clearBlockSelection();}return;}
         event.preventDefault();event.stopImmediatePropagation();setMode(false);return;
       }
-      if((event.key==="Enter" || event.key==="F2") && !event.ctrlKey && !event.metaKey && !event.altKey && !event.target?.closest?.("button,a,input,select,textarea")){
+      if((event.key==="Enter" || event.key==="F2") && (!window.__rleHybridEdit||selected.size===1) && !event.ctrlKey && !event.metaKey && !event.altKey && !event.target?.closest?.("button,a,input,select,textarea")){
         event.preventDefault();event.stopImmediatePropagation();editSelectedBlock();
       }
     },true);
@@ -31738,16 +32207,23 @@ html.rleBlockEditMode .rleMsgTop:hover>.rle-block-handle,html.rleBlockEditMode .
         if(!selected.has(target.dataset.rleBlockId))selectAt(getMessages(doc).indexOf(target),{});
         if(button.dataset.blockAction==="edit")editSelectedBlock();
         else if(button.dataset.blockAction==="duplicate")duplicateSelection();
+        else if(button.dataset.blockAction==="up")move(-1);
+        else if(button.dataset.blockAction==="down")move(1);
         else if(button.dataset.blockAction==="delete")removeSelection(false);
         return;
       }
       const block=event.target?.closest?.(".rleMsgTop");if(!block)return;
-      event.preventDefault();event.stopImmediatePropagation();selectAt(getMessages(doc).indexOf(block),event);
+      if(window.__rleHybridEdit&&!event.target?.closest?.(".rle-block-handle,.by,.avatar,.spacer")&&!event.shiftKey&&!event.ctrlKey&&!event.metaKey){if(selected.size){selected.clear();lastIndex=null;updateUI();}return;}
+      event.preventDefault();event.stopImmediatePropagation();window.__rleFinishDirectEdit?.();selectAt(getMessages(doc).indexOf(block),event);
     },true);
-    doc.addEventListener("dblclick",event=>{if(!mode||event.target?.closest?.(".rle-block-handle,a,button,input,select,textarea"))return;const block=event.target?.closest?.(".rleMsgTop");if(!block)return;event.preventDefault();event.stopImmediatePropagation();editSelectedBlock(block);},true);
+    doc.addEventListener("dblclick",event=>{if(!mode||window.__rleHybridEdit||event.target?.closest?.(".rle-block-handle,a,button,input,select,textarea"))return;const block=event.target?.closest?.(".rleMsgTop");if(!block)return;event.preventDefault();event.stopImmediatePropagation();editSelectedBlock(block);},true);
+    const rleClrDrop=()=>doc.querySelectorAll(".rle-block-drop-before,.rle-block-drop-after").forEach(el=>el.classList.remove("rle-block-drop-before","rle-block-drop-after"));
+    doc.addEventListener("dragend",rleClrDrop,true);
+    doc.addEventListener("dragleave",event=>{if(!event.relatedTarget)rleClrDrop();},true);
+    doc.addEventListener("mousemove",()=>{if(doc.querySelector(".rle-block-drop-before,.rle-block-drop-after"))rleClrDrop();},true);
     doc.addEventListener("dragstart",event=>{if(!mode)return;const handle=event.target?.closest?.(".rle-block-handle");if(!handle)return;const block=handle.closest(".rleMsgTop"),index=getMessages(doc).indexOf(block);if(!selected.has(block.dataset.rleBlockId))selectAt(index,{});event.dataTransfer.effectAllowed="move";event.dataTransfer.setData("text/plain","rle-blocks");},true);
-    doc.addEventListener("dragover",event=>{if(!mode||!event.dataTransfer?.types?.includes("text/plain"))return;const block=event.target?.closest?.(".rleMsgTop");if(!block)return;event.preventDefault();doc.querySelectorAll(".rle-block-drop-before,.rle-block-drop-after").forEach(el=>el.classList.remove("rle-block-drop-before","rle-block-drop-after"));const after=event.clientY>block.getBoundingClientRect().top+block.getBoundingClientRect().height/2;block.classList.add(after?"rle-block-drop-after":"rle-block-drop-before");},true);
-    doc.addEventListener("drop",event=>{if(!mode)return;const target=event.target?.closest?.(".rleMsgTop");if(!target)return;event.preventDefault();const nodes=selectedMessages();if(!nodes.length||nodes.includes(target))return;const old=getMessages();hydrateGeneralSpeakers(old);const after=target.classList.contains("rle-block-drop-after");let ref=target;nodes.forEach(el=>{if(after){ref.parentNode.insertBefore(el,ref.nextSibling);ref=el;}else target.parentNode.insertBefore(el,target);});doc.querySelectorAll(".rle-block-drop-before,.rle-block-drop-after").forEach(el=>el.classList.remove("rle-block-drop-before","rle-block-drop-after"));commit(old,"블록 순서를 변경했습니다.",nodes);},true);
+    doc.addEventListener("dragover",event=>{if(!mode||!event.dataTransfer?.types?.includes("text/plain"))return;const block=event.target?.closest?.(".rleMsgTop");if(!block||block.classList.contains("rle-block-selected")){rleClrDrop();return;}event.preventDefault();doc.querySelectorAll(".rle-block-drop-before,.rle-block-drop-after").forEach(el=>el.classList.remove("rle-block-drop-before","rle-block-drop-after"));const after=event.clientY>block.getBoundingClientRect().top+block.getBoundingClientRect().height/2;block.classList.add(after?"rle-block-drop-after":"rle-block-drop-before");},true);
+    doc.addEventListener("drop",event=>{if(!mode)return;const target=event.target?.closest?.(".rleMsgTop");if(!target){rleClrDrop();return;}event.preventDefault();const nodes=selectedMessages();if(!nodes.length||nodes.includes(target)){rleClrDrop();return;}const old=getMessages();hydrateGeneralSpeakers(old);const after=target.classList.contains("rle-block-drop-after");let ref=target;nodes.forEach(el=>{if(after){ref.parentNode.insertBefore(el,ref.nextSibling);ref=el;}else target.parentNode.insertBefore(el,target);});doc.querySelectorAll(".rle-block-drop-before,.rle-block-drop-after").forEach(el=>el.classList.remove("rle-block-drop-before","rle-block-drop-after"));commit(old,"블록 순서를 변경했습니다.",nodes);},true);
   }
   function resetRemote(){
     const pr=panel.getBoundingClientRect();
@@ -31770,18 +32246,21 @@ html.rleBlockEditMode .rleMsgTop:hover>.rle-block-handle,html.rleBlockEditMode .
   function toggleRemoteCollapsed(){
     remote.classList.toggle("rle-collapsed");
     const collapsed=remote.classList.contains("rle-collapsed");
-    $("btnBlockEditCollapse").textContent=collapsed?"□":"—";
-    $("btnBlockEditCollapse").title=collapsed?"리모콘 펼치기":"리모콘 접기";
+    $("btnBlockEditCollapse").textContent=collapsed?"‹":"›";
+    $("btnBlockEditCollapse").title=collapsed?"리모컨 펼치기":"리모컨 접기";
+    try{localStorage.setItem("rle_remote_collapsed_v11",collapsed?"1":"0");}catch(_){}
+    document.body.classList.toggle("rleRemoteCollapsed",collapsed);window.__rlePlaceRemote?.();
   }
   // v10.0.0: 바로 편집에서 들어왔으면 블록 편집을 끝낼 때 바로 편집으로 돌아갑니다.
   let rleBlockReturnDirect=false;
   function setMode(on){
-    if(on&&!mode)rleBlockReturnDirect=!!window.__rleIsDirectEditMode?.();
-    if(on)window.__rleSetDirectEditMode?.(false);
+    if(on&&!mode)rleBlockReturnDirect=window.__rleHybridEdit?false:!!window.__rleIsDirectEditMode?.();
+    if(on&&!window.__rleHybridEdit)window.__rleSetDirectEditMode?.(false);
     mode=!!on;trigger.classList.toggle("primary",mode);trigger.textContent=mode?"블록 편집 종료":"블록 편집 모드";remote.hidden=!mode;panel.classList.toggle("rleBlockEditActive",mode);
     if(mode){if($("excerptModeBar")&&!$("excerptModeBar").hidden)$("btnExcerptExit")?.click();restoreRemote();refreshBlockSpeakerOptions();syncBlockSpeakerVisibility();}else{selected.clear();lastIndex=null;hoveredBlock=null;}
     applyPreviewMode();trigger.closest("details")?.removeAttribute("open");
     if(!mode&&rleBlockReturnDirect){rleBlockReturnDirect=false;setTimeout(()=>window.__rleSetDirectEditMode?.(true),0);}
+    if(!mode&&window.__rleHybridEdit&&window.__rleIsDirectEditMode?.()&&!window.__rleHybridSwitching)setTimeout(()=>{window.__rleSetDirectEditMode?.(false);window.__rleSyncModeUI?.();},0);
     window.dispatchEvent(new CustomEvent("rle:mode-change"));
   }
   window.__rleBlockEditSetMode=setMode;
@@ -31828,11 +32307,13 @@ html.rleBlockEditMode .rleMsgTop:hover>.rle-block-handle,html.rleBlockEditMode .
   document.addEventListener("keydown",event=>{
     if(!mode || event.__rleModalHandled) return;
     const formTarget=event.target?.closest?.("input,textarea,select,[contenteditable='true']");
+    if(!formTarget&&rleBlockShortcut(event))return;
     if(event.key==="Escape" || event.key==="Esc"){
       if(event.defaultPrevented) return;
+      if(window.__rleHybridEdit){if(selected.size&&!formTarget){event.preventDefault();event.stopPropagation();clearBlockSelection();}return;}
       event.preventDefault();event.stopPropagation();setMode(false);return;
     }
-    if((event.key==="F2" || event.key==="Enter") && !formTarget && !event.target?.closest?.("button,a")){
+    if((event.key==="F2" || event.key==="Enter") && !formTarget && (!window.__rleHybridEdit||selected.size===1) && !event.target?.closest?.("button,a,summary")){
       event.preventDefault();event.stopPropagation();editSelectedBlock();
     }
   },true);
@@ -34035,6 +34516,187 @@ ${toc.map((t, i) => `<navPoint id="np${i + 1}" playOrder="${i + 1}"><navLabel><t
   }
   mq.addEventListener ? mq.addEventListener("change", sync) : mq.addListener(sync);
   setTimeout(sync, 0);
+})();
+</script>
+<script>(function(){
+  // ===== 12-16 사용자 승인(시안 1~3): 창 머리 통일 · 통계 창 · 프리셋 목록 =====
+  const $ = id => document.getElementById(id);
+
+  // 1) 옛 '닫기' 버튼이 남은 창: 꾸미기·찾기 창처럼 ✕를 최소화(—)와 묶어 맨 오른쪽
+  const HEADS = [["excerptModal","btnExcerptModalClose"],["excerptCropModal","btnExcerptCropClose"],["statsModal","btnStatsClose"],
+    ["chatterModal","btnChatterClose"],["linkModal","btnLinkClose"],["bookmarkModal","btnBookmarkClose"],["epubModal","btnEpubClose"],
+    ["splitModal","btnSplitClose"],["imgModal","btnImgClose"],["bodyImgModal","btnBodyImgClose"],["speakerModal","btnSpeakerCancel"]];
+  function group(modalId, closeId){
+    const head = document.querySelector("#" + modalId + " .modalHeader");
+    const close = $(closeId);
+    if(!head || !close || head.querySelector(":scope > .rleWinCtl")) return;
+    const g = document.createElement("span"); g.className = "rleWinCtl";
+    close.classList.remove("danger"); close.classList.add("rleCloseX");
+    close.textContent = "✕"; close.title = "닫기 (ESC)"; close.setAttribute("aria-label", "닫기");
+    g.appendChild(close); head.appendChild(g);
+    head.classList.add("rleHeadV11");
+    head.querySelectorAll(".escKeyHint").forEach(e => e.classList.add("rleHspHide"));
+    const takeMin = () => { const min = head.querySelector(":scope .rleMinimizeBtn"); if(min && min.parentNode !== g){ g.insertBefore(min, close); } return !!min; };
+    if(!takeMin()){ const mo = new MutationObserver(() => { if(takeMin()) mo.disconnect(); }); mo.observe(head, {childList:true, subtree:true}); }
+  }
+
+  // 2) 통계: 요약 숫자 4개, 사선 태그 제목, 비율 막대, 같은 코드 줄 합치기
+  function statsInit(){
+    const m = $("statsModal"); if(!m || m.dataset.rleHsp) return; m.dataset.rleHsp = "1";
+    m.querySelectorAll(".statsSectionTitle").forEach(t => { if(!t.querySelector(".hdTxt")){ const s = document.createElement("span"); s.className = "hdTxt"; while(t.firstChild) s.appendChild(t.firstChild); t.appendChild(s); } });
+    const sec = m.querySelector(".statsSection");
+    const sum = document.createElement("div"); sum.className = "hspSum";
+    sum.innerHTML = '<div><b data-k="t">-</b><span>전체 본문</span></div><div><b data-k="m">-</b><span>표시 메시지</span></div><div><b data-k="o">-</b><span>최종 HTML</span></div><div class="good"><b data-k="p">-</b><span>원본 대비</span></div>';
+    sec.parentNode.insertBefore(sum, sec);
+    ["statsTextTotal","statsMessageCount"].forEach(id => $(id)?.closest(".statsMetric")?.classList.add("rleHspHide"));
+    let raf = 0;
+    const later = () => { if(!raf) raf = requestAnimationFrame(() => { raf = 0; statsSync(); }); };
+    const mo = new MutationObserver(later);
+    m.querySelectorAll(".statsMetric .value").forEach(v => mo.observe(v, {childList:true, characterData:true, subtree:true}));
+    const rows = $("statsSpeakerRows"); if(rows) mo.observe(rows, {childList:true});
+    statsSync();
+  }
+  function statsSync(){
+    const m = $("statsModal"); if(!m) return;
+    const v = id => ($(id)?.textContent || "").trim();
+    const set = (k, t) => { const b = m.querySelector('.hspSum b[data-k="' + k + '"]'); if(b && b.textContent !== t) b.textContent = t; };
+    set("t", v("statsTextTotal")); set("m", v("statsMessageCount"));
+    set("o", v("statsCodeOutput").split("·").pop().trim() || "-");
+    const d = v("statsInitialDelta"); const pm = d.match(/([\d.]+%)/); const lite = /경량화/.test(d);
+    set("p", pm ? (lite ? "−" : "+") + pm[1] : "-");
+    m.querySelector(".hspSum .good, .hspSum .bad")?.classList.toggle("bad", !!pm && !lite);
+    const same = v("statsCodeInitial") && v("statsCodeInitial") === v("statsCodeInput");
+    const tog = (id, hide) => { const el = $(id)?.closest(".statsMetric"); if(el && el.classList.contains("rleHspHide") !== hide) el.classList.toggle("rleHspHide", hide); };
+    tog("statsCodeInput", !!same); tog("statsCurrentDelta", !!same);
+    const l = $("statsCodeInitial")?.closest(".statsMetric")?.querySelector(".label");
+    if(l){ const want = same ? "불러온 원본 (편집 없음)" : "처음 불러온 원본"; if(l.textContent !== want) l.textContent = want; }
+    m.querySelectorAll("#statsSpeakerRows tr").forEach(tr => {
+      const td = tr.lastElementChild; if(!td) return;
+      const p = parseFloat(td.textContent) || 0;
+      if(!td.classList.contains("hspBar")) td.classList.add("hspBar");
+      const want = String(Math.max(1, Math.min(100, p))); if(td.style.getPropertyValue("--p") !== want) td.style.setProperty("--p", want);
+    });
+  }
+
+  // 3) 프리셋: 촘촘한 목록, 고른 줄에 [사용][덮어쓰기][⋯], 위에 '+ 새 프리셋으로 저장', 설명 두 줄
+  function presetInit(){
+    const root = $("czPanelPreset"), list = $("presetList"); if(!root || !list || root.dataset.rleHsp) return; root.dataset.rleHsp = "1";
+    root.classList.add("hspMode");
+    const api = () => window.__rlePresetApi;
+    const nb = document.createElement("button"); nb.type = "button"; nb.className = "btn small hspNewBtn"; nb.textContent = "+ 현재 설정을 새 프리셋으로 저장";
+    list.parentNode.insertBefore(nb, list);
+    const bar = root.querySelector(".presetActionBar");
+    const metaSave = document.createElement("button"); metaSave.type = "button"; metaSave.className = "btn small primary hspMetaSave"; metaSave.textContent = "이름·설명 저장";
+    const cancel = document.createElement("button"); cancel.type = "button"; cancel.className = "btn small hspCancel"; cancel.textContent = "취소";
+    bar?.append(metaSave, cancel);
+    const editor = root.querySelector(".presetEditorPanel");
+    const openEditor = cls => { root.classList.remove("hspNew", "hspEdit"); root.classList.add(cls); editor?.classList.remove("czFolded"); setTimeout(() => { try{ $("presetName")?.focus({preventScroll:false}); }catch(_){} editor?.scrollIntoView?.({block:"nearest"}); }, 0); };
+    const closeEditor = () => root.classList.remove("hspNew", "hspEdit");
+    nb.addEventListener("click", () => {
+      if(api()?.selected){ const b = $("btnPresetCreateNew"); if(b){ b.disabled = false; b.click(); } }
+      if(!api()?.selected) openEditor("hspNew");
+    });
+    cancel.addEventListener("click", () => { if(root.classList.contains("hspEdit")){ const p = api()?.byId(api()?.selected); if(p){ $("presetName").value = p.name || ""; $("presetDesc").value = p.desc || ""; } } closeEditor(); });
+    $("btnPresetSaveNew")?.addEventListener("click", () => setTimeout(() => { if(api()?.selected) closeEditor(); }, 0));
+    metaSave.addEventListener("click", () => {
+      const a = api(); const id = a?.selected; if(!id) return;
+      const l = a.loadPresets(); const i = l.findIndex(x => x.id === id); if(i < 0) return;
+      const name = ($("presetName")?.value || "").trim() || l[i].name;
+      const desc = twoLines(($("presetDesc")?.value || "").trim());
+      l[i] = a.normalize({...l[i], name, desc, updatedAt: Date.now()});
+      a.savePresets(l, {reason:"이름·설명 변경"}); a.select(id); closeEditor();
+      window.setStatusMini?.("프리셋 이름·설명 저장", "ok");
+    });
+    const twoLines = s => String(s).split(/\r?\n/).slice(0, 2).join("\n");
+    const d = $("presetDesc");
+    if(d){ d.rows = 2; d.placeholder = "용도나 메모 (두 줄까지, 목록엔 첫 줄만 보여요)"; d.addEventListener("input", () => { const t = twoLines(d.value); if(t !== d.value){ const pos = Math.min(d.selectionStart, t.length); d.value = t; d.setSelectionRange(pos, pos); } }); }
+    const decorate = () => {
+      list.querySelectorAll(".presetItem:not(.active) .hspActs").forEach(e => e.remove());
+      const act = list.querySelector(".presetItem.active");
+      if(!act || act.querySelector(".hspActs")) return;
+      const a = document.createElement("div"); a.className = "hspActs";
+      a.innerHTML = '<button type="button" class="btn small hspUse">이 프리셋 사용</button><button type="button" class="btn small hspOver">현재 설정으로 덮어쓰기</button><button type="button" class="btn small hspMore" aria-label="더 보기" title="이름·설명 고치기 · 복제 · 삭제">⋯</button>'
+        + '<div class="hspMenu" hidden><button type="button" data-m="edit">이름·설명 고치기</button><button type="button" data-m="dup">복제</button><button type="button" data-m="del" class="danger">삭제</button></div>';
+      a.addEventListener("click", e => {
+        e.stopPropagation();
+        const b = e.target.closest("button"); if(!b) return;
+        if(b.classList.contains("hspUse")) $("btnPresetApply")?.click();
+        else if(b.classList.contains("hspOver")){ if(confirm("선택한 프리셋을 현재 설정으로 덮어쓸까요?")) $("btnPresetOverwrite")?.click(); }
+        else if(b.classList.contains("hspMore")){ const mm = a.querySelector(".hspMenu"); mm.hidden = !mm.hidden; }
+        else if(b.dataset.m === "edit"){ openEditor("hspEdit"); }
+        else if(b.dataset.m === "dup"){
+          const x = api(); const p = x?.byId(x.selected); if(!p) return;
+          const now = Date.now(); const id = "p_" + Math.random().toString(36).slice(2) + "_" + now;
+          const l = x.loadPresets(); l.unshift(x.normalize({...p, id, name:(p.name || "프리셋") + " 복사본", createdAt:now, updatedAt:now}));
+          x.savePresets(l, {reason:"복제"}); x.select(id); window.setStatusMini?.("프리셋 복제 완료", "ok");
+        }
+        else if(b.dataset.m === "del"){ $("btnPresetDelete")?.click(); }
+      });
+      a.addEventListener("dblclick", e => e.stopPropagation());
+      act.appendChild(a);
+    };
+    new MutationObserver(decorate).observe(list, {childList:true, subtree:true, attributes:true, attributeFilter:["class"]});
+    decorate();
+  }
+
+  function run(){
+    HEADS.forEach(([m, c]) => group(m, c));
+    statsInit(); presetInit();
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+  setTimeout(run, 1200);
+})();
+
+// ===== 12-16 사용자 승인: 발췌 모드 리모컨을 바로 편집 리모컨처럼 흰 세로형으로 =====
+(function(){
+  const $ = id => document.getElementById(id);
+  function init(){
+    const bar = $("excerptModeBar"); if(!bar || bar.dataset.xm) return; bar.dataset.xm = "1";
+    bar.classList.add("xmV11");
+    const head = bar.querySelector(".excerptRemoteHead");
+    const cnt = $("excerptModeCount"), bAll = $("btnExcerptSelectAll"), bClr = $("btnExcerptClear"), bMk = $("btnExcerptCreate"), bExit = $("btnExcerptExit");
+    const hint = bar.querySelector(".excerptModeHint");
+    if(!head || !cnt || !bAll || !bClr || !bMk || !bExit || !hint) return;
+    const x = document.createElement("button"); x.type = "button"; x.className = "xmX"; x.title = "발췌 종료"; x.setAttribute("aria-label","발췌 종료"); x.textContent = "✕";
+    x.addEventListener("click", e => { e.stopPropagation(); bExit.click(); });
+    x.addEventListener("pointerdown", e => e.stopPropagation());
+    x.addEventListener("mousedown", e => e.stopPropagation());
+    head.appendChild(x);
+    hint.innerHTML = "<b>문장을 눌러 고르기</b><span>미리보기에서 문장을 누르세요. Shift+클릭은 범위, 다시 누르면 빠져요.</span>";
+    const body = document.createElement("div"); body.className = "xmBody";
+    const sel = document.createElement("div"); sel.className = "xmSel";
+    const grp = document.createElement("div"); grp.className = "xmGrp"; grp.innerHTML = '<div class="xmTitle">선택</div><div class="xmGrid"></div>';
+    grp.querySelector(".xmGrid").append(bAll, bClr);
+    sel.appendChild(cnt);
+    const cw = document.createElement("div"); cw.className = "xmCreateWrap"; cw.appendChild(bMk);
+    const foot = document.createElement("div"); foot.className = "xmFoot"; foot.textContent = "이미지 만들기에서 꾸밈·크기를 고를 수 있어요";
+    body.append(hint, sel, grp, cw, foot);
+    bar.appendChild(body);
+    const ROSE = "html.rleExcerptMode .rleMsgTop:hover{outline-color:rgba(194,65,122,.5)!important;}"
+      + "html.rleExcerptMode .rleMsgTop.rleExcerptSelected{outline:3px solid #c2417a!important;outline-offset:-3px!important;background-image:linear-gradient(rgba(194,65,122,.07),rgba(194,65,122,.07))!important;}"
+      + "html.rleExcerptMode .rleMsgTop.rleExcerptSelected::after{background:#c2417a!important;}";
+    function roseFrame(){
+      const d = $("preview")?.contentDocument; if(!d?.head) return;
+      if(!d.getElementById("rle-xm-rose")){ const s = d.createElement("style"); s.id = "rle-xm-rose"; s.textContent = ROSE; d.head.appendChild(s); }
+    }
+    function sync(){
+      const n = parseInt(cnt.textContent, 10) || 0;
+      bar.classList.toggle("xmNoSel", !n);
+      if(!bar.hidden) roseFrame();
+    }
+    new MutationObserver(sync).observe(cnt, {childList:true, characterData:true, subtree:true});
+    let wasHidden = bar.hidden;
+    new MutationObserver(() => {
+      if(bar.hidden && !wasHidden){ try{ localStorage.removeItem("rle_excerpt_remote_position_v9304"); }catch(_){} }
+      wasHidden = bar.hidden; sync();
+    }).observe(bar, {attributes:true, attributeFilter:["hidden"]});
+    $("preview")?.addEventListener("load", () => setTimeout(sync, 50));
+    // 이전 판에서 저장해 둔 자리는 한 번 지워 오른쪽 위에서 시작
+    try{ if(!localStorage.getItem("rle_xm_pos_reset_v11")){ localStorage.removeItem("rle_excerpt_remote_position_v9304"); localStorage.setItem("rle_xm_pos_reset_v11","1"); } }catch(_){}
+    sync();
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  setTimeout(init, 1200);
 })();
 </script>
 </body>
