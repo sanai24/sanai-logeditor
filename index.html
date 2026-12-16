@@ -2,7 +2,7 @@
 
 <html lang="ko">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrKIB5biefm3a+1uZ6raduQh8VQEkfnvcFidcQez52w=' 'sha256-HcYfeu8raUwZNgHzGPHerK8q9k/eevgb0xldtXK6Xco=' 'sha256-1Q/cIGPwNSIp91hQLf7yZsBQkPL+HT4hWmpG1j0mXW8=' 'sha256-PjWXMk+pxuWicLFsbVKiL4apmTaNvSQmnW00+aiaaNU=' 'sha256-gPwH/PwzbsIU79qTL8RKKEUHs4faHUkrkw1DBmaLcPU=' 'sha256-DgUHYJTmIxk1TzY1E+LNO5le2NGjBfB3+2kK+IO4bts=' 'sha256-rhPcvV3pZKX+AArxigX5qQigfEX+L9HMvgUPHkdTwh8='; script-src-attr 'none'; style-src 'unsafe-inline' https:; img-src https: http: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrKIB5biefm3a+1uZ6raduQh8VQEkfnvcFidcQez52w=' 'sha256-HcYfeu8raUwZNgHzGPHerK8q9k/eevgb0xldtXK6Xco=' 'sha256-1Q/cIGPwNSIp91hQLf7yZsBQkPL+HT4hWmpG1j0mXW8=' 'sha256-PQvG92pKFXu1vWIF/L9/A1YljskPeUzZ6QG3ZfOYGRw=' 'sha256-gPwH/PwzbsIU79qTL8RKKEUHs4faHUkrkw1DBmaLcPU=' 'sha256-DgUHYJTmIxk1TzY1E+LNO5le2NGjBfB3+2kK+IO4bts=' 'sha256-rhPcvV3pZKX+AArxigX5qQigfEX+L9HMvgUPHkdTwh8='; script-src-attr 'none'; style-src 'unsafe-inline' https:; img-src https: http: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -5866,10 +5866,10 @@ body.light-mode #frModal .frTabBar{background:#fff;}
 /* --- 꾸미기 2단계(메시지 종류별 블록): 색 글자 + 이름 밑 2px 선, 코드는 작은 회색 --- */
 #fontModal .csBlock{--blk:#7a8bd8;}
 #fontModal .csBlock:has([data-area="general"]){--blk:#4f7fe0;}
-#fontModal .csBlock:has([data-area="name"]){--blk:#2f8a5f;}
-#fontModal .csBlock:has([data-area="desc"]){--blk:#c94a80;}
-#fontModal .csBlock:has([data-area="emote"]){--blk:#7d55c7;}
-#fontModal .csBlock:has([data-area="private"]){--blk:#b57a1c;}
+#fontModal .csBlock:has([data-area="name"]){--blk:#c94a80;}
+#fontModal .csBlock:has([data-area="desc"]){--blk:#5f6670;}
+#fontModal .csBlock:has([data-area="emote"]){--blk:#d9822b;}
+#fontModal .csBlock:has([data-area="private"]){--blk:#a8960f;}
 #fontModal .csBlockHeader,#fontModal .csBlock > .csBlockTitle{display:flex!important;align-items:center!important;flex-wrap:wrap;gap:4px 14px;
   padding:0 0 4px!important;margin:0 0 8px!important;min-height:0;border-radius:0;background:none!important;box-shadow:none!important;
   border-bottom:1px solid color-mix(in srgb,var(--blk) 30%,transparent);}
@@ -5943,6 +5943,114 @@ html body .actionMenu > .menuPopover.rleFlipRight{left:auto!important;right:0!im
   #fontModal select[id$="_preset"] option::checkmark{content:"✓";font-family:var(--sans);font-size:11px;margin-right:2px;}
   #fontModal select[id$="_preset"]:focus-visible{outline:2px solid var(--modal-accent,var(--accent));outline-offset:1px;}
 }
+
+/* ===== v11 직접 입력(웹폰트) 안내(12-16) ===== */
+#fontModal .czOptHint{font-size:10.5px;color:var(--muted);margin-left:2px;}
+#fontModal .czCustomHelp{grid-column:2 / -1;display:flex;flex-direction:column;gap:4px;margin-top:2px;font-size:11px;color:var(--muted);line-height:1.45;}
+#fontModal .czCustomHelp[hidden]{display:none!important;}
+#fontModal .czCustomLine{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+#fontModal .czCustomLine .btn{font-size:11px!important;min-height:22px;padding:0 8px;}
+#fontModal .czCustomNote{color:var(--success-text,#1a7f37);}
+#fontModal .czCustomNote[hidden], #fontModal .czCustomChips[hidden]{display:none!important;}
+#fontModal .czCustomChips{display:flex;flex-wrap:wrap;gap:4px;}
+#fontModal .czCustomChips::before{content:"추가 CSS의 글꼴:";align-self:center;margin-right:2px;}
+#fontModal .czFamChip{font:inherit;font-size:11px;padding:1px 8px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--text);cursor:pointer;}
+#fontModal .czFamChip:hover{border-color:var(--modal-accent,var(--accent));}
+#fontModal .czFamChip.on{border-color:var(--modal-accent,var(--accent));color:color-mix(in srgb,var(--modal-accent,var(--accent)) 80%,var(--text));font-weight:700;}
+
+/* ===== v11 화자 탭·정렬 다듬기(12-16) ===== */
+/* 화자 선택 상자(z-index 4)가 고정된 탭 줄(3)을 덮던 문제 */
+#fontModal .czTabBar{z-index:9!important;}
+/* 제목 옆 부연 설명: 제목 글자와 세로 가운데 */
+#fontModal .csPanelTitle > .hdTxt > span, #frModal .frQuickTitle > .hdTxt > span{display:inline-flex;align-items:center;line-height:1.2;margin:0!important;vertical-align:middle;position:static!important;top:auto!important;}
+/* 접기 표시 */
+#fontModal summary.csPanelTitle{cursor:pointer;list-style:none;}
+#fontModal summary.csPanelTitle::-webkit-details-marker{display:none;}
+#fontModal summary.csPanelTitle, #fontModal .czFoldable .csPanelTitle{position:relative;}
+/* 12-16: 버튼 모양 대신 줄 끝, 선 위에 작은 글자 */
+#fontModal .czFold{position:absolute;right:0;bottom:5px;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1;background:transparent;}
+#fontModal .czFold::before{content:"접기";}
+#fontModal .czFold::after{content:"";width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-bottom:4.5px solid currentColor;}
+#fontModal details:not([open]) > summary .czFold::before, #fontModal .czFolded .czFold::before{content:"펼치기";}
+#fontModal details:not([open]) > summary .czFold::after, #fontModal .czFolded .czFold::after{border-bottom:0;border-top:4.5px solid currentColor;}
+#fontModal summary.csPanelTitle:hover .czFold, #fontModal .czFoldable .csPanelTitle:hover .czFold{color:var(--modal-accent);}
+#fontModal .czFoldable .csPanelTitle{cursor:pointer;}
+#fontModal .czFoldable .csPanelTitle:focus-visible{outline:2px solid var(--modal-accent);outline-offset:2px;}
+#fontModal .czFolded > *:not(.czFoldHead):not(.csPanelTitle){display:none!important;}
+/* ▾ 대신 CSS 삼각형(세로 가운데) */
+.rleHasCaret{display:inline-flex!important;align-items:center!important;}
+.rleHasCaret::after{content:"";display:inline-block;width:0;height:0;margin-left:6px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;opacity:.8;transition:transform .15s;}
+details[open] > .rleHasCaret::after{transform:rotate(180deg);}
+/* 프리셋 탭: 제목 오른쪽 묶음(수정일·새로 만들기·접기), 선 위에 작게 */
+#fontModal .csPanelTitle > .czHeadRight{position:absolute;right:0;bottom:5px;display:inline-flex;align-items:center;gap:10px;color:var(--muted)!important;font-weight:600;letter-spacing:0;}
+#fontModal .czHeadRight .czFold{position:static;}
+#fontModal .czHeadRight .presetPanelHeadActions{display:inline-flex;align-items:center;gap:8px;margin:0;}
+#fontModal .czHeadRight .presetMetaLine{font-size:10.5px;color:var(--muted)!important;font-weight:500;}
+#fontModal .czHeadRight .btn.tiny{min-height:0!important;height:auto!important;padding:2px 7px!important;font-size:10.5px!important;line-height:1.2!important;color:var(--modal-accent)!important;background:transparent!important;border:1px solid color-mix(in srgb,var(--modal-accent) 45%,transparent)!important;}
+#fontModal .czHeadRight .btn.tiny:hover{background:var(--modal-accent)!important;color:#fff!important;}
+#fontModal .czHeadRight .btn.tiny:disabled{display:none!important;}
+#fontModal .presetPanelHead{cursor:pointer;}
+/* 글자·색 전체 초기화: 마우스 올리면 빨갛게 채움(라이트 모드 흰 버튼 규칙이 덮던 것) */
+body #fontModal #cs_reset_all.danger{line-height:1.2!important;align-items:center!important;transition:background .12s,color .12s,border-color .12s;}
+body #fontModal #cs_reset_all.danger:hover, body #fontModal #cs_reset_all.danger:focus-visible{color:#fff!important;background:var(--ui-red)!important;border-color:var(--ui-red)!important;}
+body #fontModal .csBottomDock{align-items:center!important;}
+/* 메시지 종류 블록(12-16 사용자 배치): 1줄 [폰트][글꼴][굵기][크기][초기화], 2줄 글씨색·구분선·배경색 세 칸(이름 위, 색 칸 아래) */
+#fontModal .csBlock .csTextRow{gap:6px!important;}
+#fontModal .csBlock .csTextRow > .csLine{margin:0!important;}
+html body #fontModal .csTextRow .csLine.csLineFont{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 5px!important;}
+html body #fontModal .csLineFont > span.muted:first-child{flex:0 0 44px;}
+html body #fontModal .csLineFont > .csPreset{flex:1 1 130px;min-width:0;width:auto!important;}
+html body #fontModal .csLineFont > .csWeight{flex:0 0 84px;width:84px!important;}
+html body #fontModal .csLineFont > .csSizeInput{flex:0 0 62px;width:62px!important;min-width:0;}
+html body #fontModal .csLineFont > .btn{flex:none;}
+html body #fontModal .csLineFont > .csCustomFamilyInput, html body #fontModal .csLineFont > .czCustomHelp{flex:1 0 calc(100% - 49px);margin-left:49px!important;}
+html body #fontModal .csBlock .czColorPair{display:flex!important;flex-wrap:wrap;align-items:flex-start;gap:6px 18px!important;margin-top:8px!important;}
+html body #fontModal .csBlock .czColorPair .csRow{display:flex!important;flex-direction:column;align-items:flex-start;gap:3px!important;margin:0!important;}
+html body #fontModal .csBlock .czColorPair .csLabel{font-size:11px;line-height:1.2;color:var(--muted);min-width:0;width:auto;}
+html body #fontModal .csBlock .czColorPair .csControls{display:grid!important;grid-template-columns:28px 80px!important;gap:4px!important;align-items:center;}
+html body #fontModal .csBlock .czColorPair .czTextColor .csControls{grid-template-columns:28px 80px!important;}
+html body #fontModal .csBlock .czColorPair .csControls > input[type=text]{width:80px!important;min-width:0;}
+html body #fontModal .csBlock .czColorPair .czTextColor .csControls > *{grid-column:auto!important;grid-row:auto!important;margin:0!important;}
+html body #fontModal .csBlock .czColorPair .csControls > input[type=color]{width:28px!important;height:28px!important;}
+/* 12-16: 캐릭터명처럼 글씨색만 있는 블록은 폰트 줄과 같은 가로 배치 */
+html body #fontModal .csBlock .czColorPair:has(> .czTextColor:only-child){display:block!important;}
+html body #fontModal .csBlock .czColorPair > .czTextColor:only-child{flex-direction:row!important;align-items:center!important;gap:5px!important;}
+html body #fontModal .csBlock .czColorPair > .czTextColor:only-child .csLabel{flex:0 0 44px;font-size:11px;}
+/* 12-16: 블록 초기화는 머리줄(구분선) 오른쪽 끝 각진 버튼, 블록 색. 폰트 줄의 초기화는 숨김 */
+html body #fontModal .csLineFont > [id$="_reset"]{display:none!important;}
+html body #fontModal .csBlockHeader{position:relative;}
+html body #fontModal .csBlockHeader > .czBlockReset{margin-left:auto!important;border-radius:0!important;min-height:0!important;height:auto!important;padding:2px 7px!important;
+  font-size:10.5px!important;font-weight:700!important;line-height:1.2!important;background:transparent!important;
+  color:color-mix(in srgb,var(--blk) 80%,#000)!important;border:1px solid color-mix(in srgb,var(--blk) 60%,transparent)!important;box-shadow:none!important;}
+body:not(.light-mode) #fontModal .csBlockHeader > .czBlockReset{color:color-mix(in srgb,var(--blk) 65%,#fff)!important;}
+html body #fontModal .csBlockHeader > .czBlockReset:hover, html body #fontModal .csBlockHeader > .czBlockReset:focus-visible{background:var(--blk)!important;color:#fff!important;border-color:var(--blk)!important;}
+/* 12-16: 행동지문 흐리기는 대사 본문 블록 안으로 */
+html body #fontModal .csBlock > .czParenWrap{margin-top:8px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--blk) 30%,transparent);}
+html body #fontModal .czParenWrap .csParenSetting{margin:0!important;padding:0!important;border:0!important;}
+/* 12-16: 코드블럭 블록(귓속말 아래) */
+#fontModal .csBlock.czCodeBlock{--blk:#c7254e;}
+html body #fontModal .czCodeBlock .czColorPair .csControls > [id$="_apply"]{display:none!important;}
+html body #fontModal .czCodeBlock .czColorPair .csLabel{white-space:nowrap;}
+html body #fontModal .csPanelCode[hidden]{display:none!important;}
+html body #fontModal .csPanelText.czFoldable > .csPanelTitle, html body #fontModal .csPanelCommon.czFoldable > .csPanelTitle{cursor:pointer;}
+/* 12-16: 색 칸 비우기 ✕ — HEX 입력칸 안쪽 오른쪽, 칸이 비면 숨김. ↺ 버튼은 숨김 */
+html body #fontModal .czColorPair > .csRow.czHasClear .csControls > [id$="_reset"]{display:none!important;}
+html body #fontModal .czColorPair .csControls{grid-template-columns:28px 80px!important;}
+html body #fontModal .czHexWrap{position:relative;display:block;width:80px;}
+html body #fontModal .czHexWrap > input[type=text]{width:100%!important;box-sizing:border-box;}
+html body #fontModal .czHexWrap > input[type=text]:not(:placeholder-shown){padding-right:18px!important;}
+html body #fontModal .czClearX{all:unset;position:absolute;right:6px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:9px;line-height:1;padding:2px;color:var(--muted);opacity:.6;}
+html body #fontModal .czHexWrap > input:placeholder-shown + .czClearX{display:none;}
+html body #fontModal .czClearX:hover, html body #fontModal .czClearX:focus-visible{color:var(--ui-red);opacity:1;}
+html body #fontModal .czClearX:focus-visible{outline:2px solid var(--modal-accent);outline-offset:1px;}
+html body #fontModal .czColorPair > .czTextColor:only-child > .csLabel{flex:0 0 44px;align-self:center;}
+/* 행동지문 흐리기: 체크박스·글자·선택칸 세로 가운데 */
+html body #fontModal .czParenWrap .csParenSetting{display:flex!important;align-items:center!important;gap:6px!important;flex-wrap:wrap;}
+html body #fontModal .czParenWrap .csParenSetting > label.csInlineToggle{display:inline-flex!important;align-items:center!important;gap:5px!important;margin:0!important;padding:0!important;line-height:1.2!important;height:28px;}
+html body #fontModal .czParenWrap .csParenSetting > label.csInlineToggle input{margin:0!important;flex:none;align-self:center;position:static!important;top:auto!important;}
+html body #fontModal .czParenWrap .csParenSetting > label.csInlineToggle span{display:inline-flex;align-items:center;line-height:1.2;font-size:11.5px;}
+html body #fontModal .czParenWrap .csParenSetting > input[type=text]{width:80px!important;}
+html body #fontModal .czParenWrap .csUnquotedSetting label{align-items:center!important;}
 
 </style>
 <style id="rle-v1101">
@@ -6382,20 +6490,6 @@ html body .modal.rle-minimized .modalHeader .rleWinCtl button{display:inline-fle
 <option value="off">보존 안 함(일반과 동일)</option>
 </select>
 </div>
-</div>
-</div>
-<div class="opt">
-<input checked="" id="optRemoveUnnecessary" type="checkbox"/>
-<div>
-<label for="optRemoveUnnecessary">불필요 태그·스타일 제거</label>
-<small>표시에 큰 영향이 없는 태그·속성·스타일을 정리하여 경량화합니다.</small>
-</div>
-</div>
-<div class="opt">
-<input checked="" id="optCompactLongBackground" type="checkbox"/>
-<div>
-<label for="optCompactLongBackground">긴 background 속성 축약</label>
-<small>background: none 0% 0% / auto repeat scroll padding-box border-box rgb(...)처럼 긴 배경 표기를 background-color:rgb(...)로 짧게 변환합니다. 이미지/그라데이션 배경은 건드리지 않습니다.</small>
 </div>
 </div>
 </section>
@@ -7412,7 +7506,7 @@ html body .modal.rle-minimized .modalHeader .rleWinCtl button{display:inline-fle
 </div>
 <div class="csSpeakerHelpList">
   <div class="csSpeakerHelpItem">감지된 화자명을 선택해 특정 캐릭터명 색상만 덮어씁니다. 전체 캐릭터명 폰트·크기·굵기는 오른쪽의 캐릭터명 설정을 그대로 따릅니다.</div>
-  <div class="csSpeakerHelpItem">클래스명(선택·식별용)은 최종 HTML에서 해당 화자를 쉽게 구분하기 위한 값입니다. 비워두면 자동으로 생성됩니다.
+  <div class="csSpeakerHelpItem">클래스명(선택·식별용)은 최종 HTML에서 해당 화자를 쉽게 구분하기 위한 값입니다. 비워둘 시 자동 생성.
     <div class="csSpeakerHelpExample">예: <code>sanai</code> → <code>&lt;span class="by sanai"&gt;사나이:&lt;/span&gt;</code></div>
     <div class="csSpeakerHelpNote">※ 클래스명에는 영문, 숫자, <code>-</code>, <code>_</code>만 사용할 수 있습니다.</div>
   </div>
@@ -7592,7 +7686,7 @@ html body .modal.rle-minimized .modalHeader .rleWinCtl button{display:inline-fle
       <span>폰트</span>
       <select id="cs_roll_dice_preset"></select>
       <select id="cs_roll_dice_weight"></select>
-      <input class="csRollFamily" id="cs_roll_dice_customFamily" type="text" placeholder="추가 CSS의 font-family 이름 입력" hidden/>
+      <input class="csRollFamily" id="cs_roll_dice_customFamily" type="text" placeholder="글꼴 이름, 또는 눈누 CSS를 통째로 붙여넣기" hidden/>
     </div>
     <div class="csRollFieldGrid">
       <div class="csRollSubLabel csRollSubMetric csRollDetailedOnly">크기 · 여백</div>
@@ -7639,7 +7733,7 @@ html body .modal.rle-minimized .modalHeader .rleWinCtl button{display:inline-fle
       <span>폰트</span>
       <select id="cs_roll_table_preset"></select>
       <select id="cs_roll_table_weight"></select>
-      <input class="csRollFamily" id="cs_roll_table_customFamily" type="text" placeholder="추가 CSS의 font-family 이름 입력" hidden/>
+      <input class="csRollFamily" id="cs_roll_table_customFamily" type="text" placeholder="글꼴 이름, 또는 눈누 CSS를 통째로 붙여넣기" hidden/>
     </div>
     <div class="csRollFieldGrid">
       <div class="csRollSubLabel csRollSubMetric csRollDetailedOnly">크기 · 여백</div>
@@ -11078,7 +11172,7 @@ html.rleSnapOn .rleMsgTop, body.rleSnapOn .rleMsgTop{ scroll-snap-align: start; 
 @font-face{font-family:'GMarketSans';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');font-weight:500;font-display:swap;}
 @font-face{font-family:'GMarketSans';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');font-weight:700;font-display:swap;}`
     },
-    "custom": { label:"직접 입력", family:"", weights:[100,200,300,400,500,600,700,800,900], loader:"" },
+    "custom": { label:"직접 입력 (웹폰트)", family:"", weights:[100,200,300,400,500,600,700,800,900], loader:"" },
   };
 
   const DEFAULT_CUSTOM_STYLE = {
@@ -18488,7 +18582,7 @@ function syncConditionalInputs(){
       const n = parseFloat(value(id));
       return Number.isFinite(n) ? n : fallback;
     };
-    const removeUnnecessary = checked("optRemoveUnnecessary", true);
+    const removeUnnecessary = true; // v11: 늘 켬
     const legacyFull = checked("optFullLightweight");
     const legacyExternal = checked("optExternalCss");
     const rawCssMode = value("optRoll20CssMode");
@@ -18500,7 +18594,7 @@ function syncConditionalInputs(){
       removeFlyout: removeUnnecessary,
       removeDataMessageid: removeUnnecessary,
       removeRoll20PasteNoise: removeUnnecessary,
-      compactLongBackground: checked("optCompactLongBackground", true),
+      compactLongBackground: true, // v11: 늘 켬
       unwrapImgurLink: checked("optUnwrapImgurLink", true),
       removeFixedTableWidth: checked("optRemoveFixedTableWidth"),
       rollResultTidy: checked("optRollResultTidy"),
@@ -20651,7 +20745,7 @@ window.__rleCzPresetEnter = openPresetModal; window.__rleCzPresetLeave = closePr
         <select class="csWeight" id="cs_${area}_weight"></select>
         <span class="muted spacer"></span>
         <button class="btn tiny" id="cs_${area}_reset">초기화</button>
-        <input class="csCustomFamily csCustomFamilyInput" id="cs_${area}_customFamily" type="text" placeholder="추가 CSS에 @import/@font-face 추가 뒤 font-family 입력">
+        <input class="csCustomFamily csCustomFamilyInput" id="cs_${area}_customFamily" type="text" placeholder="글꼴 이름, 또는 눈누 CSS를 통째로 붙여넣기">
       </div>
 
       <div class="csLine csLineSize">
@@ -22979,7 +23073,8 @@ btnBox.appendChild(btnDl);
       }
       // 아래 'CSS 미리보기 · 추가 CSS'와 범위 설정은 글자·색 쪽 설정이라 시트 탭에선 숨김
       const bw = modal.querySelector(".csBottomWrap");
-      if(bw) bw.hidden = key === "sheet" || key === "preset";
+      // 12-16: 화자·주사위 탭에서도 숨김(글자 쪽 설정과 묶여 있어 헷갈림) → 글자·배경 탭에서만
+      if(bw) bw.hidden = key !== "text";
       // 프리셋 탭: 들어갈 때 목록을 새로 그리고, 나갈 때 임시 미리보기를 끝냄
       if(key === "preset" && !presetOn){ presetOn = true; try{ window.__rleCzPresetEnter?.(); }catch(err){ console.error("[customize] preset open failed:", err); } }
       else if(key !== "preset" && presetOn){ presetOn = false; try{ window.__rleCzPresetLeave?.(); }catch(_){ } }
@@ -23353,7 +23448,7 @@ btnBox.appendChild(btnDl);
     const SEL = '#fontModal select[id$="_preset"]';
     let loaded = false;
     function loadFonts(){
-      if(loaded) return; loaded = true;
+      if(loaded) return loadedP; loaded = true;
       const imports = [], faces = [];
       for(const p of Object.values(FONT_PRESETS)){
         const css = String(p && p.loader || "");
@@ -23364,22 +23459,384 @@ btnBox.appendChild(btnDl);
       const st = document.createElement("style");
       st.id = "rleFontPickerFonts";
       st.textContent = imports.join("\n") + "\n" + faces.join("\n");
+      // @import로 부르는 글꼴 CSS가 도착해야 글꼴 목록에 올라감 → load(가져온 CSS까지 끝)를 기다릴 수 있게
+      loadedP = new Promise(res => { st.addEventListener("load", res, {once:true}); st.addEventListener("error", res, {once:true}); setTimeout(res, 8000); });
       document.head.appendChild(st);
+      return loadedP;
     }
+    let loadedP = null;
     function decorate(sel){
       for(const opt of sel.options){
         const p = FONT_PRESETS[opt.value];
         if(p && p.family) opt.style.fontFamily = `'${p.family}', var(--sans)`;
+        if(opt.value === "custom" && !opt.querySelector(".czOptHint")){
+          opt.textContent = "직접 입력 ";
+          const hint = document.createElement("span"); hint.className = "czOptHint"; hint.textContent = "(웹폰트)";
+          opt.appendChild(hint);
+        }
       }
+    }
+    // 12-16: 목록을 처음 누를 때 불러오기 시작하면, 이미 펼쳐진 목록은 글꼴이 도착해도 다시 그려지지 않아
+    // 일부가 기본 글꼴로 남음 → 꾸미기 창이 열릴 때 미리 불러오고(항목 글자에 필요한 조각까지), 끝나면 항목을 다시 칠함
+    let warmed = false;
+    function warm(){
+      if(warmed) return; warmed = true;
+      Promise.resolve(loadFonts()).then(warmFaces);
+    }
+    function warmFaces(){
+      const sample = document.querySelector(SEL);
+      const jobs = [];
+      for(const [id, p] of Object.entries(FONT_PRESETS)){
+        if(!p || !p.family) continue;
+        const opt = sample && [...sample.options].find(o => o.value === id);
+        const text = (opt ? opt.textContent : "") + "가나다Aa1";
+        jobs.push(document.fonts.load(`400 13px '${p.family}'`, text).catch(() => null));
+      }
+      Promise.all(jobs).then(repaint);
+      document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", repaint);
+    }
+    function repaint(){
+      document.querySelectorAll(SEL).forEach(sel => {
+        decorate(sel);
+        for(const o of sel.options){ const f = o.style.fontFamily; if(f){ o.style.fontFamily = ""; void o.offsetWidth; o.style.fontFamily = f; } }
+      });
+    }
+    const modalEl = document.getElementById("fontModal");
+    if(modalEl){
+      const check = () => { if(!warmed && modalEl.getClientRects().length && getComputedStyle(modalEl).display !== "none" && !modalEl.hidden) warm(); };
+      new MutationObserver(check).observe(modalEl, {attributes:true, attributeFilter:["class", "style", "hidden", "open", "aria-hidden"]});
+      check();
     }
     const prep = e => {
       const sel = e.target && e.target.closest && e.target.closest(SEL);
       if(!sel) return;
-      loadFonts(); decorate(sel);
+      warm(); decorate(sel);
     };
+    document.addEventListener("pointerover", prep, true);
     document.addEventListener("pointerdown", prep, true);
     document.addEventListener("focusin", prep, true);
     document.addEventListener("keydown", prep, true);
+  })();
+
+  // ===== v11 직접 입력(웹폰트) 쉽게(12-16) =====
+  // 칸에 눈누 CSS를 통째로 붙여넣으면 추가 CSS로 옮기고 글꼴 이름만 남김. 칸 아래 한 줄 안내 + 추가 CSS에 있는 글꼴 이름 칩.
+  (function(){
+    const INPUTS = '#fontModal .csCustomFamilyInput, #fontModal .csRollFamily';
+    const CSS_RE = /@font-face|@import/i;
+    const extra = () => document.getElementById("cs_extra_css");
+    const fire = (el) => { el.dispatchEvent(new Event("input", {bubbles:true})); el.dispatchEvent(new Event("change", {bubbles:true})); };
+    function familiesIn(css){
+      const out = [];
+      String(css || "").replace(/@font-face\s*\{[^}]*?font-family\s*:\s*(['"]?)([^;'"}]+)\1/gi, (m, q, name) => { name = name.trim(); if(name && !out.includes(name)) out.push(name); return m; });
+      return out;
+    }
+    function moveCss(input){
+      const raw = input.value;
+      if(!CSS_RE.test(raw)) return;
+      const ta = extra();
+      const css = raw.trim();
+      if(ta && !ta.value.includes(css)){ ta.value = (ta.value.trim() ? ta.value.replace(/\s+$/, "") + "\n\n" : "") + css + "\n"; fire(ta); }
+      const fams = familiesIn(css);
+      input.value = fams[0] || "";
+      const help = input.__czHelp;
+      if(help){
+        const note = help.querySelector(".czCustomNote");
+        note.textContent = fams[0] ? `CSS는 아래 ‘추가 CSS’에 넣고 ‘${fams[0]}’로 연결했어요.` : "CSS는 아래 ‘추가 CSS’에 넣었어요. 글꼴 이름을 찾지 못했으니 아래에서 고르거나 이름을 적어 주세요.";
+        note.hidden = false;
+        refreshChips(input);
+      }
+    }
+    function refreshChips(input){
+      const help = input.__czHelp; if(!help) return;
+      const box = help.querySelector(".czCustomChips");
+      box.textContent = "";
+      const fams = familiesIn(extra()?.value);
+      for(const f of fams){
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "czFamChip"; b.textContent = f;
+        b.title = `‘${f}’ 글꼴 쓰기`;
+        if(input.value.trim() === f) b.classList.add("on");
+        b.addEventListener("click", () => { input.value = f; fire(input); refreshChips(input); });
+        box.appendChild(b);
+      }
+      box.hidden = !fams.length;
+    }
+    function ensureHelp(input){
+      if(input.__czHelp) return input.__czHelp;
+      const help = document.createElement("div");
+      help.className = "czCustomHelp";
+      const line = document.createElement("div"); line.className = "czCustomLine";
+      const txt = document.createElement("span");
+      txt.textContent = "웹폰트 CSS를 위 칸에 통째로 붙여넣으면 자동으로 연결돼요.";
+      const btn = document.createElement("button");
+      btn.type = "button"; btn.className = "btn tiny"; btn.textContent = "눈누에서 찾기";
+      btn.addEventListener("click", () => document.getElementById("cs_open_noonnu")?.click());
+      line.append(txt, btn);
+      const note = document.createElement("div"); note.className = "czCustomNote"; note.hidden = true; note.setAttribute("role", "status");
+      const chips = document.createElement("div"); chips.className = "czCustomChips"; chips.hidden = true;
+      help.append(line, note, chips);
+      input.insertAdjacentElement("afterend", help);
+      input.__czHelp = help;
+      const sync = () => { help.hidden = input.hidden || input.style.display === "none" || getComputedStyle(input).display === "none"; if(!help.hidden) refreshChips(input); };
+      new MutationObserver(sync).observe(input, {attributes:true, attributeFilter:["style", "hidden", "class"]});
+      sync();
+      return help;
+    }
+    function setupAll(){ document.querySelectorAll(INPUTS).forEach(ensureHelp); }
+    // 칸 자체 리스너보다 먼저(캡처) CSS를 이름으로 바꿔 둠
+    // 입력 지연 처리(document 캡처)보다 먼저 돌도록 window 캡처
+    window.addEventListener("input", e => { const t = e.target; if(t && t.matches && t.matches(INPUTS) && CSS_RE.test(t.value)){ ensureHelp(t); moveCss(t); } }, true);
+    document.addEventListener("focusin", e => { const t = e.target; if(t && t.matches && t.matches(INPUTS)){ ensureHelp(t); refreshChips(t); } }, true);
+    document.addEventListener("input", e => { if(e.target && e.target.id === "cs_extra_css") document.querySelectorAll(INPUTS).forEach(i => i.__czHelp && refreshChips(i)); });
+    const fm = document.getElementById("fontModal");
+    if(fm) new MutationObserver(() => { if(fm.style.display !== "none") setupAll(); }).observe(fm, {attributes:true, attributeFilter:["style"]});
+    setupAll();
+  })();
+
+  // ===== v11 화자 탭 접기 표시·정렬(12-16) =====
+  (function(){
+    const modal = document.getElementById("fontModal"); if(!modal) return;
+    function fold(){ const s = document.createElement("span"); s.className = "czFold"; s.setAttribute("aria-hidden", "true"); return s; }
+    // 1) 진행 화자 꾸밈(details): 제목 끝에 '펼치기/접기' 표시
+    modal.querySelectorAll("details.csPanel > summary.csPanelTitle").forEach(sum => { if(!sum.querySelector(".czFold")) sum.appendChild(fold()); });
+    // 2) 화자별 이름 색상: 제목을 눌러 접기·펼치기(기본 펼침, 상태 기억)
+    const KEY = "rle_cz_speaker_fold_v11";
+    const panel = modal.querySelector(".csSpeakerColorPanel");
+    const title = panel && panel.querySelector(".csPanelTitle");
+    if(panel && title && !panel.classList.contains("czFoldable")){
+      const head = title.parentElement === panel ? title : title.parentElement;
+      head.classList.add("czFoldHead");
+      panel.classList.add("czFoldable");
+      title.appendChild(fold());
+      title.setAttribute("role", "button"); title.tabIndex = 0;
+      title.title = "눌러서 접기·펼치기";
+      const set = (folded, save) => {
+        panel.classList.toggle("czFolded", folded);
+        title.setAttribute("aria-expanded", String(!folded));
+        if(save){ try{ localStorage.setItem(KEY, folded ? "1" : "0"); }catch(_){ } }
+      };
+      let saved = "0"; try{ saved = localStorage.getItem(KEY) || "0"; }catch(_){ }
+      set(saved === "1", false);
+      title.addEventListener("click", e => { if(e.target.closest("button, a, input, select")) return; set(!panel.classList.contains("czFolded"), true); });
+      title.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); set(!panel.classList.contains("czFolded"), true); } });
+    }
+  })();
+
+  // ===== v11 ▾ 표시를 CSS 삼각형으로(12-16): 글꼴마다 ▾ 위치가 낮아 버튼 글자와 세로 가운데가 안 맞음 =====
+  (function(){
+    const fix = s => {
+      const t = s.textContent;
+      if(/\s*[▾▴]\s*$/.test(t)){
+        // 글자 노드만 고쳐 다른 자식 요소는 그대로
+        for(const n of [...s.childNodes].reverse()){ if(n.nodeType === 3 && /[▾▴]/.test(n.nodeValue)){ n.nodeValue = n.nodeValue.replace(/\s*[▾▴]\s*$/, ""); break; } }
+        s.classList.add("rleHasCaret");
+      }
+    };
+    const watch = s => { fix(s); new MutationObserver(() => fix(s)).observe(s, {childList:true, characterData:true, subtree:true}); };
+    const scan = () => document.querySelectorAll("details.actionMenu > summary").forEach(sm => { if(!sm.__rleCaret){ sm.__rleCaret = true; watch(sm); } });
+    scan(); setTimeout(scan, 0); setTimeout(scan, 1500); window.addEventListener("load", scan);
+  })();
+
+  // ===== v11 프리셋 탭 제목 접기 + 제목 오른쪽 버튼 정리(12-16) =====
+  (function(){
+    const root = document.getElementById("czPanelPreset"); if(!root) return;
+    root.querySelectorAll("section.csPanel").forEach((panel, i) => {
+      const title = panel.querySelector(":scope > .csPanelTitle");
+      if(!title || panel.classList.contains("czFoldable")) return;
+      // 오른쪽 묶음: (수정일·새로 만들기) + 접기 표시. 사선 태그 안에 있으면 흰 글자라 안 보임 → 태그 밖으로
+      const right = document.createElement("span"); right.className = "czHeadRight";
+      const acts = title.querySelector(".presetPanelHeadActions");
+      if(acts) right.appendChild(acts);
+      const fold = document.createElement("span"); fold.className = "czFold"; fold.setAttribute("aria-hidden", "true");
+      right.appendChild(fold); title.appendChild(right);
+      panel.classList.add("czFoldable"); title.classList.add("czFoldHead");
+      title.setAttribute("role", "button"); title.tabIndex = 0; title.title = "눌러서 접기·펼치기";
+      const KEY = "rle_cz_preset_fold_v11_" + (panel.classList.contains("presetEditorPanel") ? "edit" : "list");
+      const set = (folded, save) => {
+        panel.classList.toggle("czFolded", folded);
+        title.setAttribute("aria-expanded", String(!folded));
+        if(save){ try{ localStorage.setItem(KEY, folded ? "1" : "0"); }catch(_){ } }
+      };
+      let saved = "0"; try{ saved = localStorage.getItem(KEY) || "0"; }catch(_){ }
+      set(saved === "1", false);
+      title.addEventListener("click", e => { if(e.target.closest("button, a, input, select")) return; set(!panel.classList.contains("czFolded"), true); });
+      title.addEventListener("keydown", e => { if(e.target !== title) return; if(e.key === "Enter" || e.key === " "){ e.preventDefault(); set(!panel.classList.contains("czFolded"), true); } });
+      // 안쪽에 초점이 가면(명령 찾기 등) 자동 펼침
+      panel.addEventListener("focusin", e => { if(panel.classList.contains("czFolded") && !title.contains(e.target)) set(false, false); });
+    });
+  })();
+
+  // ===== v11 메시지 블록 배치(12-16 사용자): 크기는 굵기 옆, 글씨색은 구분선·배경색과 나란히 =====
+  // buildTextRow가 줄을 innerHTML로 다시 그리므로, 그릴 때마다(MutationObserver) 다시 옮김
+  (function(){
+    const modal = document.getElementById("fontModal"); if(!modal) return;
+    function layout(row){
+      const font = row.querySelector(":scope > .csLineFont"), size = row.querySelector(":scope > .csLineSize");
+      if(!font || !size) return;
+      const block = row.closest(".csBlock") || row.parentElement;
+      block.querySelectorAll(":scope > .czColorPair > .czTextColor").forEach(el => el.remove());
+      const sz = size.querySelector(".csSizeInput"), pick = size.querySelector(".csColorPicker"), hex = size.querySelector(".csHexInput");
+      const reset = font.querySelector(":scope > .btn");
+      if(sz){ sz.placeholder = "크기"; font.insertBefore(sz, reset || null); }
+      if(pick && hex){
+        let pair = block.querySelector(":scope > .czColorPair");
+        if(!pair){ pair = document.createElement("div"); pair.className = "czColorPair"; row.after(pair); }
+        const cr = document.createElement("div"); cr.className = "csRow czTextColor";
+        const lb = document.createElement("div"); lb.className = "csLabel"; lb.textContent = "글씨색";
+        const ct = document.createElement("div"); ct.className = "csControls";
+        ct.append(pick, hex); cr.append(lb, ct); pair.insertBefore(cr, pair.firstChild);
+      }
+      if(!size.querySelector("input, select, button")) size.remove();
+    }
+    modal.querySelectorAll(".csTextRow").forEach(row => {
+      layout(row);
+      new MutationObserver(() => layout(row)).observe(row, {childList:true});
+    });
+  })();
+
+  // ===== v11 메시지 블록 정리 2(12-16 사용자): 블록 초기화는 머리줄 오른쪽, 행동지문 흐리기는 대사 본문 블록으로 =====
+  (function(){
+    const modal = document.getElementById("fontModal"); if(!modal) return;
+    modal.querySelectorAll(".csTextRow[data-area]").forEach(row => {
+      const area = row.dataset.area;
+      const block = row.closest(".csBlock"); if(!block) return;
+      let head = block.querySelector(":scope > .csBlockHeader");
+      if(!head){
+        const t = block.querySelector(":scope > .csBlockTitle"); if(!t) return;
+        head = document.createElement("div"); head.className = "csBlockHeader";
+        block.insertBefore(head, t); head.appendChild(t);
+      }
+      if(head.querySelector(".czBlockReset")) return;
+      const b = document.createElement("button"); b.type = "button"; b.className = "btn tiny czBlockReset"; b.textContent = "초기화";
+      const parts = ["cs_" + area + "_spacer_reset", "cs_" + area + "_bg_reset"].filter(id => document.getElementById(id));
+      b.title = parts.length ? "이 블록의 글꼴·굵기·크기·글씨색·구분선·배경색을 모두 초기화합니다." : "이 블록의 글꼴·굵기·크기·글씨색을 초기화합니다.";
+      b.setAttribute("aria-label", (block.querySelector(".csBlockName")?.textContent || area) + " 블록 초기화");
+      b.addEventListener("click", () => {
+        document.getElementById("cs_" + area + "_reset")?.click();
+        parts.forEach(id => document.getElementById(id)?.click());
+      });
+      head.appendChild(b);
+    });
+    const gen = modal.querySelector('.csTextRow[data-area="general"]')?.closest(".csBlock");
+    const paren = modal.querySelector(".csParenSetting"), unq = document.getElementById("cs_unquoted_setting");
+    if(gen && paren){
+      const w = document.createElement("div"); w.className = "czParenWrap";
+      w.appendChild(paren); if(unq) w.appendChild(unq);
+      gen.appendChild(w);
+    }
+  })();
+
+  // ===== v11 코드블럭을 메시지 블록처럼(귓속말 아래), 큰 제목 접기(12-16 사용자) =====
+  (function(){
+    const modal = document.getElementById("fontModal"); if(!modal) return;
+    const old = modal.querySelector(".csPanelCode");
+    const priv = modal.querySelector('.csTextRow[data-area="private"]')?.closest(".csBlock");
+    if(old && priv && !modal.querySelector(".czCodeBlock")){
+      const blk = document.createElement("div"); blk.className = "csBlock czCodeBlock";
+      const head = document.createElement("div"); head.className = "csBlockHeader";
+      const t = document.createElement("div"); t.className = "csBlockTitle";
+      t.innerHTML = '<span class="csBlockName">코드블럭</span><code class="csBlockCode">``내용``</code>';
+      head.appendChild(t);
+      const rb = document.createElement("button"); rb.type = "button"; rb.className = "btn tiny czBlockReset"; rb.textContent = "초기화";
+      rb.title = "코드블럭 글씨색·박스 배경색을 초기화합니다."; rb.setAttribute("aria-label", "코드블럭 블록 초기화");
+      rb.addEventListener("click", () => { document.getElementById("cs_code_text_reset")?.click(); document.getElementById("cs_code_bg_reset")?.click(); });
+      head.appendChild(rb);
+      const pair = document.createElement("div"); pair.className = "czColorPair";
+      old.querySelectorAll(".csRow").forEach(r => {
+        const lb = r.querySelector(".csLabel"); if(lb && lb.textContent.trim() === "텍스트 색") lb.textContent = "글씨색";
+        r.querySelectorAll('[id$="_apply"]').forEach(b => b.hidden = true);
+        r.querySelectorAll('[id$="_reset"]').forEach(b => { b.textContent = "↺"; b.classList.add("czResetIcon"); b.setAttribute("aria-label", (lb ? lb.textContent : "") + " 초기화"); b.title = "이 항목의 색상 설정을 초기화합니다."; });
+        pair.appendChild(r);
+      });
+      blk.append(head, pair);
+      priv.after(blk);
+      old.hidden = true; old.style.display = "none";
+    }
+    // 큰 제목(메시지별 글자·배경, 줄간격·자간) 접기
+    [[".csPanelText", "text"], [".csPanelCommon", "common"]].forEach(([sel, k]) => {
+      const panel = modal.querySelector(sel); const title = panel && panel.querySelector(":scope > .csPanelTitle");
+      if(!title || panel.classList.contains("czFoldable")) return;
+      const right = document.createElement("span"); right.className = "czHeadRight";
+      const fold = document.createElement("span"); fold.className = "czFold"; fold.setAttribute("aria-hidden", "true");
+      right.appendChild(fold); title.appendChild(right);
+      panel.classList.add("czFoldable"); title.classList.add("czFoldHead");
+      title.setAttribute("role", "button"); title.tabIndex = 0; title.title = "눌러서 접기·펼치기";
+      const KEY = "rle_cz_fold_v11_" + k;
+      const set = (folded, save) => {
+        panel.classList.toggle("czFolded", folded); title.setAttribute("aria-expanded", String(!folded));
+        if(save){ try{ localStorage.setItem(KEY, folded ? "1" : "0"); }catch(_){ } }
+      };
+      let saved = "0"; try{ saved = localStorage.getItem(KEY) || "0"; }catch(_){ }
+      set(saved === "1", false);
+      title.addEventListener("click", e => { if(e.target.closest("button, a, input, select")) return; set(!panel.classList.contains("czFolded"), true); });
+      title.addEventListener("keydown", e => { if(e.target !== title) return; if(e.key === "Enter" || e.key === " "){ e.preventDefault(); set(!panel.classList.contains("czFolded"), true); } });
+      panel.addEventListener("focusin", e => { if(panel.classList.contains("czFolded") && !title.contains(e.target)) set(false, false); });
+    });
+  })();
+
+  // ===== v11 색 칸 비우기 ✕(12-16 사용자): 버튼 모양 ↺ 대신 항목 이름 오른쪽 끝에 작은 ✕ =====
+  (function(){
+    const modal = document.getElementById("fontModal"); if(!modal) return;
+    const fire = el => { el.dispatchEvent(new Event("input", {bubbles:true})); el.dispatchEvent(new Event("change", {bubbles:true})); };
+    function attach(row){
+      if(row.__czClear) return;
+      const lb = row.querySelector(":scope > .csLabel"); const ct = row.querySelector(":scope > .csControls");
+      const hex = ct && ct.querySelector('input[type="text"]'); if(!lb || !hex) return;
+      row.__czClear = true;
+      const name = lb.textContent.trim();
+      const x = document.createElement("button"); x.type = "button"; x.className = "czClearX"; x.textContent = "✕";
+      x.title = name + " 비우기(기본값으로)"; x.setAttribute("aria-label", name + " 비우기");
+      x.addEventListener("click", () => {
+        const rb = ct.querySelector('[id$="_reset"]');
+        if(rb) rb.click(); else { hex.value = ""; fire(hex); }
+      });
+      // 입력칸 안쪽 오른쪽에(칸이 비면 CSS :placeholder-shown으로 숨김)
+      const wrap = document.createElement("span"); wrap.className = "czHexWrap";
+      hex.before(wrap); wrap.append(hex, x); row.classList.add("czHasClear");
+    }
+    const scan = () => modal.querySelectorAll(".csBlock .czColorPair > .csRow").forEach(attach);
+    scan();
+    // 글씨색 칸은 줄을 다시 그릴 때 새로 만들어지므로 다시 붙임
+    new MutationObserver(scan).observe(modal, {childList:true, subtree:true});
+  })();
+
+  // ===== v11 롤 결과·레이아웃 순서(12-16 사용자): 판정 카드 너비 → 표 너비 → 고정폭 제거 → /roll 한 줄 =====
+  // 'Rolltemplate에도 같은 너비 적용'은 숨기고, 켜져 있던 설정은 판정 카드 너비(사용자 지정)로 옮김(출력 같음)
+  (function(){
+    const g = id => document.getElementById(id);
+    const optOf = id => g(id)?.closest(".opt");
+    const rt = optOf("optSheetResultWidthMode"), tb = optOf("optTableWidthMode"), fx = optOf("optRemoveFixedTableWidth"), rl = optOf("optRollResultTidy");
+    const sec = rt && rt.parentElement;
+    if(sec && tb && fx && rl && [tb, fx, rl].every(el => el.parentElement === sec)){
+      const anchor = [rt, tb, fx, rl].reduce((a, el) => (a.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING) ? el : a);
+      const ph = document.createComment("rle-roll-order"); sec.insertBefore(ph, anchor);
+      [rt, tb, fx, rl].forEach(el => sec.insertBefore(el, ph)); ph.remove();
+    }
+    const link = g("sheetResultTableLink");
+    if(link){
+      link.hidden = true; link.style.display = "none";
+      const note = link.nextElementSibling; if(note && note.tagName === "SMALL" && /같은 너비/.test(note.textContent)){ note.hidden = true; note.style.display = "none"; }
+    }
+    // 안내문의 '위의 공통 너비보다 우선'은 순서가 바뀌어 맞지 않음 → 문구에서 뺌
+    const note = g("optSheetResultWidthNote");
+    if(note){
+      const fixNote = () => { const t = note.textContent; if(/위의 공통 너비보다 우선/.test(t)) note.textContent = t.replace(/\s*위의 공통 너비보다 우선하며/, "").replace(/\s*위의 공통 너비보다 우선합니다\./, "").replace(/적용되며\s+/, "적용됩니다. ").replace(/맞춥니다\.\s*커스텀/, "맞춥니다. 커스텀"); };
+      fixNote(); new MutationObserver(fixNote).observe(note, {childList:true, characterData:true, subtree:true});
+    }
+    function migrate(){
+      const inc = g("optTableWidthIncludeRolltemplate"); if(!inc || !inc.checked) return;
+      const tMode = g("optTableWidthMode")?.value || "off";
+      const sMode = g("optSheetResultWidthMode");
+      if(tMode !== "off" && sMode && sMode.value === "off"){
+        const w = tMode === "custom" ? (g("optTableWidth")?.value || "400") : "400";
+        sMode.value = "custom"; const sw = g("optSheetResultWidth"); if(sw) sw.value = w;
+        sMode.dispatchEvent(new Event("change", {bubbles:true}));
+        if(sw){ sw.dispatchEvent(new Event("input", {bubbles:true})); sw.dispatchEvent(new Event("change", {bubbles:true})); }
+      }
+      inc.checked = false; inc.dispatchEvent(new Event("change", {bubbles:true}));
+    }
+    setTimeout(migrate, 0); setTimeout(migrate, 1500); window.addEventListener("load", () => setTimeout(migrate, 300));
+    document.addEventListener("change", e => { if(e.target && e.target.id !== "optTableWidthIncludeRolltemplate") setTimeout(migrate, 0); }, true);
   })();
 
 
