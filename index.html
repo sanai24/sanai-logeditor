@@ -2,7 +2,7 @@
 
 <html lang="ko">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrKIB5biefm3a+1uZ6raduQh8VQEkfnvcFidcQez52w=' 'sha256-qFh2/rdP2jka6zTHNA8Q5jBWvgwrFrnsQF5KGUFhDpQ=' 'sha256-1Q/cIGPwNSIp91hQLf7yZsBQkPL+HT4hWmpG1j0mXW8=' 'sha256-ViwRwxUToXe3NnedM/UvWHCsl6MHju2idg+FD/ulBS0=' 'sha256-gPwH/PwzbsIU79qTL8RKKEUHs4faHUkrkw1DBmaLcPU=' 'sha256-DgUHYJTmIxk1TzY1E+LNO5le2NGjBfB3+2kK+IO4bts=' 'sha256-rhPcvV3pZKX+AArxigX5qQigfEX+L9HMvgUPHkdTwh8=' 'sha256-3rh6oiUXXzjZ0yDMrJUctyTHjSALIiTILolZrAdzXZA='; script-src-attr 'none'; style-src 'unsafe-inline' https:; img-src https: http: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrKIB5biefm3a+1uZ6raduQh8VQEkfnvcFidcQez52w=' 'sha256-qFh2/rdP2jka6zTHNA8Q5jBWvgwrFrnsQF5KGUFhDpQ=' 'sha256-1Q/cIGPwNSIp91hQLf7yZsBQkPL+HT4hWmpG1j0mXW8=' 'sha256-DzPyE3LSgWAZISvcHwkIwxk8ap8tyszY77u5JgsCQx8=' 'sha256-gPwH/PwzbsIU79qTL8RKKEUHs4faHUkrkw1DBmaLcPU=' 'sha256-DgUHYJTmIxk1TzY1E+LNO5le2NGjBfB3+2kK+IO4bts=' 'sha256-rhPcvV3pZKX+AArxigX5qQigfEX+L9HMvgUPHkdTwh8=' 'sha256-3rh6oiUXXzjZ0yDMrJUctyTHjSALIiTILolZrAdzXZA='; script-src-attr 'none'; style-src 'unsafe-inline' https:; img-src https: http: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -7531,6 +7531,19 @@ html body #btnClear:not(:hover):not(:focus-visible){color:var(--muted)!important
 </label>
 </div>
 <span class="frStatus" id="frSentenceSpaceStatus"></span>
+<div class="frQuickDivider" aria-hidden="true"></div>
+<div class="frPunctSetting">
+<div class="frPunctCopy">
+<div class="frPunctName">말꼬리 하이픈을 대시로 <span class="frBetaBadge">문장부호</span></div>
+<div class="frQuickDesc">일반 메시지에서 말을 늘이거나 끊는 <code>-</code>를 <code>—</code>(em dash)로 바꿉니다. <code>hp-1</code>·<code>san-10d100</code>처럼 숫자·영문 옆, <code>-_-</code>·<code>-&gt;</code> 같은 기호, 줄 맨 앞 <code>- </code>는 그대로 둡니다. 코드·주소·주사위·시트 결과는 제외합니다. (기본 OFF)</div>
+</div>
+<label class="frPunctSwitch" title="그래-그런 거야-- → 그래—그런 거야——">
+<input id="frDashToggle" type="checkbox" aria-label="말꼬리 하이픈을 대시로 바꾸기 사용"/>
+<span class="frPunctSwitchTrack" aria-hidden="true"><span class="frPunctSwitchThumb"></span></span>
+<span class="frPunctSwitchText"><span class="off">FALSE</span><span class="on">TRUE</span></span>
+</label>
+</div>
+<span class="frStatus" id="frDashStatus"></span>
 <div class="frReviewPanel" id="frReviewPanel">
 <div class="frReviewMeta"><strong id="frReviewCount">0 / 0</strong><span id="frReviewSpeaker">현재 화면 위치부터 검토</span><button class="btn tiny" id="btnFrReviewStop" type="button" title="마침표 보정은 유지하고 일반 치환 키보드 검토로 돌아갑니다.">검사 종료</button></div>
 <div class="frReviewSnippet" id="frReviewSnippet">검토할 문장이 없습니다.</div>
@@ -20827,6 +20840,7 @@ window.__rleCzPresetEnter = openPresetModal; window.__rleCzPresetLeave = closePr
   const frParenSpaceToggle = $("frParenSpaceToggle");
   const frSentenceSpaceStatus = $("frSentenceSpaceStatus");
   const frSentenceSpaceToggle = $("frSentenceSpaceToggle");
+  const frDashToggle = $("frDashToggle"), frDashStatus = $("frDashStatus");
   const frRules = [];
   const frTerminalFixes = [];
   const frRuleHistory = { undo: [], redo: [] };
@@ -24997,6 +25011,100 @@ $("btnFindReplace").addEventListener("click", openFrModal);
     }
     parts.push(source.slice(cursor));rule.lastCount=count;return parts.join('');
   }
+  // 하이픈 판정: 양옆 글자로 판단(숫자·라틴 문자·기호면 그대로)
+  const RLE_DASH_KEEP = /[\u3131-\u318E0-9A-Za-z\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A_^=<>+*/\\|#@&%$:;\[\]{}`-]/;
+  function rleDashOffsets(text){
+    const out=[],emo=new Set();
+    for(const m of text.matchAll(/-[^\s\uAC00-\uD7A3-]{1,3}-/g)){emo.add(m.index);emo.add(m.index+m[0].length-1);}
+    for(const m of text.matchAll(/-+/g)){
+      const s=m.index,e=s+m[0].length,prev=text[s-1]||'',next=text[e]||'';
+      if(emo.has(s)||emo.has(e-1))continue;
+      const prevNS=(text.slice(0,s).match(/(\S)\s*$/)||[])[1]||'',nextNS=(text.slice(e).match(/^\s*(\S)/)||[])[1]||'';
+      if(prevNS && RLE_DASH_KEEP.test(prevNS))continue;
+      if(nextNS && RLE_DASH_KEEP.test(nextNS))continue;
+      if(/[\uFF0D\u2212]/.test(prev+next))continue;
+      const lineStart=!text.slice(0,s).replace(/[ \t\u00a0]+$/,'') || /\n[ \t\u00a0]*$/.test(text.slice(0,s));
+      if(lineStart && (!next || /\s/.test(next)))continue;           // 목록 기호 '- '
+      if((!prev || /\s/.test(prev)) && (!next || /\s/.test(next)) && (!prevNS || !nextNS))continue;  // 앞뒤 한쪽이 비고 띄어 쓴 외톨이 '-'
+      for(let i=s;i<e;i++)out.push(i);
+    }
+    return out;
+  }
+  window.__rleDashOffsets = rleDashOffsets;
+  const frDashCache=new Map();
+  function frDashRoot(root){
+    const excluded=".by,.avatar,.spacer,a,code,pre,.diceroll,.inlinerollresult,script,style,.rle-toolbar,.rle-imgsize-popover,[data-rle-ui],[class*='rolltemplate'],.tstamp,.flyout";
+    const boundaries=new Set(['BR','DIV','P','LI','UL','OL','TABLE','TR','TD','TH','BLOCKQUOTE','SECTION','ARTICLE','H1','H2','H3','H4','H5','H6','HR','IMG','INPUT','TEXTAREA','SELECT','BUTTON']);
+    let count=0;
+    for(const message of root.querySelectorAll('.message.general')){
+      if(message.closest(excluded))continue;
+      let entries=[],text='';
+      const flush=()=>{
+        if(!entries.length)return;
+        const urls=[...text.matchAll(/(?:[a-z][a-z\d+.-]*:\/\/|\bwww\.)[^\s<>"「」『』]+/gi)].map(m=>[m.index,m.index+m[0].length]);
+        const edits=new Map();let entryIndex=0;
+        for(const off of rleDashOffsets(text)){
+          if(urls.some(u=>u[0]<=off && off<u[1]))continue;
+          while(entryIndex<entries.length && entries[entryIndex].end<=off)entryIndex++;
+          const entry=entries[entryIndex];if(!entry)continue;
+          if(!edits.has(entry.node))edits.set(entry.node,[]);
+          edits.get(entry.node).push(off-entry.start);count++;
+        }
+        for(const [node,offsets] of edits){
+          let value=node.nodeValue;
+          for(const o of offsets)value=value.slice(0,o)+'\u2014'+value.slice(o+1);
+          node.nodeValue=value;
+        }
+        entries=[];text='';
+      };
+      const visit=node=>{
+        if(node.nodeType===3){const value=node.nodeValue||'';if(value){entries.push({node,start:text.length,end:text.length+value.length});text+=value;}return;}
+        if(node.nodeType!==1)return;
+        if(node.matches(excluded) || node.classList.contains('message')){flush();return;}
+        const boundary=boundaries.has(node.tagName);if(boundary)flush();
+        for(const child of node.childNodes)visit(child);
+        if(boundary)flush();
+      };
+      for(const child of message.childNodes)visit(child);flush();
+    }
+    return count;
+  }
+  function frDashBlock(block){
+    const cached=frDashCache.get(block);if(cached)return cached;
+    let result={html:block,count:0};
+    if(block.includes('-')){
+      const visible=frVisibleTextSegments(block).map(part=>frDecodeVisibleText(part.text)).join('');
+      if(visible.includes('-')){
+        const doc=RLESecurity.parseHTML(`<body>${block}</body>`,'text/html');
+        const count=frDashRoot(doc.body);
+        if(count)result={html:doc.body.innerHTML,count};
+      }
+    }
+    if(block.length<=65536){frDashCache.set(block,result);if(frDashCache.size>4096)frDashCache.delete(frDashCache.keys().next().value);}
+    return result;
+  }
+  function frApplyDashRule(html,rule){
+    const source=String(html||''),ranges=buildMessageRanges(source);
+    if(ranges.some((range,i)=>i && range.start<ranges[i-1].end)){const r=frDashBlock(source);rule.lastCount=r.count;return r.html;}
+    const parts=[];let cursor=0,count=0;
+    for(const range of ranges){
+      const block=source.slice(range.start,range.end),r=frDashBlock(block);
+      count+=r.count;
+      if(r.html!==block){parts.push(source.slice(cursor,range.start),r.html);cursor=range.end;}
+    }
+    parts.push(source.slice(cursor));rule.lastCount=count;return parts.join('');
+  }
+  function frSetDashRule(enabled){
+    const existing=frRules.find(rule=>rule.type==='emDash');
+    if((enabled && existing?.enabled!==false && existing) || (!enabled && !existing)){syncFrPunctuationToggle();return;}
+    const quickRefresh=frCaptureQuickRuleRefresh();
+    rememberFindReplaceRuleChange();
+    if(existing)existing.enabled=enabled;
+    else if(enabled)frRules.push({id:'fr_em_dash_'+Date.now().toString(36),type:'emDash',find:'말꼬리 하이픈',replace:'—',caseSensitive:true,regex:false,scope:'text',mode:'all',occurrence:0,enabled:true,lastCount:0});
+    if(frDashStatus)frDashStatus.textContent=enabled?'말꼬리 하이픈을 대시로 바꾸기를 켰습니다.':'말꼬리 하이픈을 대시로 바꾸기를 껐습니다.';
+    if(!frQuickRuleRefresh(quickRefresh))refresh();
+    syncFrPunctuationToggle();
+  }
   function frSetSentenceSpacingRule(enabled){
     const existing=frRules.find(rule=>rule.type==='sentenceSpacing');
     if((enabled && existing?.enabled!==false && existing) || (!enabled && !existing)){syncFrPunctuationToggle();return;}
@@ -25378,6 +25486,7 @@ $("btnFindReplace").addEventListener("click", openFrModal);
     if(rule.type === "punctNormalize") return frApplyPunctuationRule(source,rule);
     if(rule.type === "parenSpacing") return frApplyParenSpacingRule(source,rule);
     if(rule.type === "sentenceSpacing") return frApplySentenceSpacingRule(source,rule);
+    if(rule.type === "emDash") return frApplyDashRule(source,rule);
     if(!rule.find) return source;
     const matches = frCollectRuleMatches(source, rule, rule.scope);
     rule.lastCount = matches.length;
@@ -25550,12 +25659,14 @@ $("btnFindReplace").addEventListener("click", openFrModal);
     if(rule.type === "punctNormalize") return "문장부호";
     if(rule.type === "parenSpacing") return "괄호 공백";
     if(rule.type === "sentenceSpacing") return "물음표·느낌표 공백";
+    if(rule.type === "emDash") return "하이픈 → 대시";
     const scope = rule.scope === "html" ? "HTML 코드" : "표시 문구";
     const count = rule.mode === "one" ? (rule.occurrence + 1) + "번째" : "모두";
     return scope + " · " + count;
   }
 
   function syncFrPunctuationToggle(){
+    if(frDashToggle){frDashToggle.checked=frRules.some(rule=>rule.type==='emDash' && rule.enabled!==false);frDashToggle.setAttribute('aria-checked',String(frDashToggle.checked));}
     if(frSentenceSpaceToggle){
       frSentenceSpaceToggle.checked=frRules.some(rule=>rule.type==='sentenceSpacing' && rule.enabled!==false);
       frSentenceSpaceToggle.setAttribute('aria-checked',String(frSentenceSpaceToggle.checked));
@@ -25661,31 +25772,32 @@ $("btnFindReplace").addEventListener("click", openFrModal);
         frStatus.textContent = rule.enabled ? "규칙을 다시 적용했습니다." : "규칙을 잠시 껐습니다.";
       });
       const badge = document.createElement("span");
-      badge.className = "frRuleBadge" + (["punctNormalize","parenSpacing","sentenceSpacing"].includes(rule.type) ? " is-punctuation" : "");
+      badge.className = "frRuleBadge" + (["punctNormalize","parenSpacing","sentenceSpacing","emDash"].includes(rule.type) ? " is-punctuation" : "");
       badge.textContent = frStoredRuleLabel(rule);
       const text = document.createElement("div");
       text.className = "frRuleText";
       const findCode = document.createElement("code");
       findCode.textContent = rule.type === "punctNormalize"
         ? "연속 마침표·말줄임표 정리"
-        : (rule.type === "parenSpacing" ? "괄호·대사 사이 공백" : rule.type === "sentenceSpacing" ? "물음표·느낌표 뒤 공백" : rule.find);
+        : (rule.type === "parenSpacing" ? "괄호·대사 사이 공백" : rule.type === "sentenceSpacing" ? "물음표·느낌표 뒤 공백" : rule.type === "emDash" ? "말꼬리 하이픈 -" : rule.find);
       const arrow = document.createTextNode(" → ");
       const replaceCode = document.createElement("code");
       replaceCode.textContent = rule.type === "punctNormalize"
         ? "…만 사용"
-        : (["parenSpacing","sentenceSpacing"].includes(rule.type) ? "한 칸 띄우기" : (rule.replace || "(삭제)"));
+        : (["parenSpacing","sentenceSpacing"].includes(rule.type) ? "한 칸 띄우기" : rule.type === "emDash" ? "—" : (rule.replace || "(삭제)"));
       text.append(findCode,arrow,replaceCode);
       text.title = rule.type === "punctNormalize"
         ? "단독 마침표는 유지하고 연속된 점 구간을 말줄임표로 정리합니다."
         : (rule.type === "parenSpacing"
           ? "일반 메시지에서 괄호 서술과 앞뒤 문구가 붙어 있으면 한 칸 띄웁니다."
+          : rule.type === "emDash" ? "말을 늘이거나 끊는 하이픈을 em dash로 바꿉니다. 숫자·영문 옆, 이모티콘·화살표, 목록 기호, 코드·주사위·시트 결과는 그대로 둡니다."
           : rule.type === "sentenceSpacing" ? "물음표·느낌표 묶음 뒤에 글자·숫자가 붙었을 때만 한 칸 띄웁니다. URL·코드·주사위·시트 결과와 닫는 괄호·따옴표 앞은 유지합니다."
           : rule.find + " → " + (rule.replace || "(삭제)") + (rule.regex ? " · 정규식" : ""));
       const edit = document.createElement("button");
       edit.type = "button";
       edit.className = "btn tiny frRuleEdit";
       edit.textContent = "편집";
-      edit.hidden = ["punctNormalize","parenSpacing","sentenceSpacing"].includes(rule.type);
+      edit.hidden = ["punctNormalize","parenSpacing","sentenceSpacing","emDash"].includes(rule.type);
       edit.addEventListener("click", () => {
         frEditingRuleId = rule.id;
         frFind.value = rule.find; frReplace.value = rule.replace;
@@ -26518,6 +26630,7 @@ $("btnFindReplace").addEventListener("click", openFrModal);
   frPunctToggle?.addEventListener("change", () => frSetPunctuationRule(frPunctToggle.checked));
   frParenSpaceToggle?.addEventListener("change", () => frSetParenSpacingRule(frParenSpaceToggle.checked));
   frSentenceSpaceToggle?.addEventListener("change", () => frSetSentenceSpacingRule(frSentenceSpaceToggle.checked));
+  frDashToggle?.addEventListener("change", () => frSetDashRule(frDashToggle.checked));
   $("btnFrStartReview")?.addEventListener("click", startFrTerminalReview);
   $("btnFrReviewPrev")?.addEventListener("click", () => moveFrReview(-1));
   $("btnFrReviewNext")?.addEventListener("click", () => moveFrReview(1));
