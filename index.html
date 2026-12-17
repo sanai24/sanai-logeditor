@@ -2,7 +2,7 @@
 
 <html lang="ko">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrKIB5biefm3a+1uZ6raduQh8VQEkfnvcFidcQez52w=' 'sha256-qFh2/rdP2jka6zTHNA8Q5jBWvgwrFrnsQF5KGUFhDpQ=' 'sha256-1Q/cIGPwNSIp91hQLf7yZsBQkPL+HT4hWmpG1j0mXW8=' 'sha256-DzPyE3LSgWAZISvcHwkIwxk8ap8tyszY77u5JgsCQx8=' 'sha256-gPwH/PwzbsIU79qTL8RKKEUHs4faHUkrkw1DBmaLcPU=' 'sha256-DgUHYJTmIxk1TzY1E+LNO5le2NGjBfB3+2kK+IO4bts=' 'sha256-rhPcvV3pZKX+AArxigX5qQigfEX+L9HMvgUPHkdTwh8=' 'sha256-3rh6oiUXXzjZ0yDMrJUctyTHjSALIiTILolZrAdzXZA='; script-src-attr 'none'; style-src 'unsafe-inline' https:; img-src https: http: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrKIB5biefm3a+1uZ6raduQh8VQEkfnvcFidcQez52w=' 'sha256-RMi9QyFsWgAJU89R7VlBebzSEjBLL8P3Ac99g50geA4=' 'sha256-1Q/cIGPwNSIp91hQLf7yZsBQkPL+HT4hWmpG1j0mXW8=' 'sha256-6DQO5mWhyq4w5hTvLX2r3Hnm5rN1gG3o+Gd4FvuCO7c=' 'sha256-gPwH/PwzbsIU79qTL8RKKEUHs4faHUkrkw1DBmaLcPU=' 'sha256-DgUHYJTmIxk1TzY1E+LNO5le2NGjBfB3+2kK+IO4bts=' 'sha256-rhPcvV3pZKX+AArxigX5qQigfEX+L9HMvgUPHkdTwh8=' 'sha256-3rh6oiUXXzjZ0yDMrJUctyTHjSALIiTILolZrAdzXZA='; script-src-attr 'none'; style-src 'unsafe-inline' https:; img-src https: http: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -6188,6 +6188,9 @@ html body .rleWidthPopover .rleWRow .pvCustomInput{width:44px!important;height:2
 html body:not(.light-mode) .rleWidthPopover .rleWRow .pvCustomInput{background:#1c1f26!important;color:#dfe3ea!important;}
 html body .rleWidthPopover .rleWRow .pvCustomUnit{font-size:10.5px;color:#9aa0a9;padding:0 0 0 3px;line-height:1;}
 
+/* 옵션 체크박스: 설명이 길면 눌려 작아지던 것 */
+.opt > input[type="checkbox"],.opt > input[type="radio"]{flex:0 0 auto}
+
 </style>
 <style id="rle-v1101">
 /* ===== v11.0.1 (12-16 사용자 선택) ===== */
@@ -6446,11 +6449,11 @@ html body #btnClear:not(:hover):not(:focus-visible){color:var(--muted)!important
 <body class="light-mode">
 <header>
 <div class="title">
-<h1 aria-label="사나이 Roll20 로그 편집기 v11.0.2">
+<h1 aria-label="사나이 Roll20 로그 편집기 v11.1.0">
 <span class="headerName" title="사나이 Roll20 로그 편집기">
 <span class="headerNameFull" aria-hidden="true">사나이 Roll20 로그 편집기</span><span class="headerNameCompact" aria-hidden="true">로그 편집기</span>
 </span>
-<span class="headerVersion">v11.0.2</span>
+<span class="headerVersion">v11.1.0</span>
 </h1>
 <div class="sub">Roll20·코코포리아 로그를 경량화해 티스토리 등에 가볍게 백업할 수 있는 다기능 편집기입니다.</div>
 </div>
@@ -7493,7 +7496,7 @@ html body #btnClear:not(:hover):not(:focus-visible){color:var(--muted)!important
 <div class="frPunctSetting">
 <div class="frPunctCopy">
 <div class="frPunctName">연속 마침표·말줄임표 자동 정리 <span class="frBetaBadge">문장부호</span></div>
-<div class="frQuickDesc">연속된 <code>.</code>과 <code>…</code>를 말줄임표로 정리합니다. 단독 마침표, 이미 확정한 <code>….</code>, 숫자 범위(<code>1..10</code>)와 주소·코드·주사위 결과는 그대로 둡니다.</div>
+<div class="frQuickDesc">연속된 <code>.</code>·<code>…</code>를 말줄임표 하나로 맞춥니다.<br>주소·HTML 코드는 그대로 둡니다.</div>
 </div>
 <label class="frPunctSwitch" title="현재 로그에 연속 마침표·말줄임표 자동 정리 규칙을 적용합니다.">
 <input id="frPunctToggle" type="checkbox" aria-label="연속 마침표·말줄임표 자동 정리 사용"/>
@@ -7509,7 +7512,7 @@ html body #btnClear:not(:hover):not(:focus-visible){color:var(--muted)!important
 <div class="frPunctSetting">
 <div class="frPunctCopy">
 <div class="frPunctName">괄호·대사 사이 공백 정리 <span class="frBetaBadge">문장부호</span></div>
-<div class="frQuickDesc">일반 메시지의 괄호 서술과 앞뒤 문구 사이를 한 칸 띄웁니다. 괄호 안이 문장부호(. · … · ? · ! 등)로 끝나면 띄우기를 우선하고, 그 외에는 조사·복합 조사(은·는·로도·으로도 등)를 붙여 둡니다. 기존 공백·줄바꿈과 뒤따르는 문장부호는 유지합니다.</div>
+<div class="frQuickDesc">괄호 서술과 대사 사이를 한 칸 띄웁니다.<br>괄호 뒤 조사(은·는·로도 등), <code>(?)</code>가 오는 경우엔 붙여 둡니다.</div>
 </div>
 <label class="frPunctSwitch" title="일반 메시지의 표시 문구에서 괄호 서술과 앞뒤 대사 사이를 한 칸 띄웁니다.">
 <input id="frParenSpaceToggle" type="checkbox" aria-label="괄호·대사 사이 공백 정리 사용"/>
@@ -7522,7 +7525,7 @@ html body #btnClear:not(:hover):not(:focus-visible){color:var(--muted)!important
 <div class="frPunctSetting">
 <div class="frPunctCopy">
 <div class="frPunctName">물음표·느낌표 뒤 공백 정리 <span class="frBetaBadge">문장부호</span></div>
-<div class="frQuickDesc">일반 메시지에서 <code>?</code>·<code>!</code> 뒤에 글자나 숫자가 붙으면 한 칸 띄웁니다. 닫는 괄호·따옴표, 기존 공백·줄바꿈, 마침표·말줄임표는 유지합니다. URL·코드·주사위·시트 결과는 제외합니다. (기본 OFF)</div>
+<div class="frQuickDesc"><code>?</code>·<code>!</code> 뒤에 글자가 붙으면 한 칸 띄웁니다.<br>닫는 괄호·따옴표 앞은 그대로 둡니다.</div>
 </div>
 <label class="frPunctSwitch" title="뭐?!정말로 → 뭐?! 정말로. 닫는 괄호·따옴표 앞은 띄우지 않습니다.">
 <input id="frSentenceSpaceToggle" type="checkbox" aria-label="물음표·느낌표 뒤 공백 정리 사용"/>
@@ -7534,11 +7537,11 @@ html body #btnClear:not(:hover):not(:focus-visible){color:var(--muted)!important
 <div class="frQuickDivider" aria-hidden="true"></div>
 <div class="frPunctSetting">
 <div class="frPunctCopy">
-<div class="frPunctName">말꼬리 하이픈을 대시로 <span class="frBetaBadge">문장부호</span></div>
-<div class="frQuickDesc">일반 메시지에서 말을 늘이거나 끊는 <code>-</code>를 <code>—</code>(em dash)로 바꿉니다. <code>hp-1</code>·<code>san-10d100</code>처럼 숫자·영문 옆, <code>-_-</code>·<code>-&gt;</code> 같은 기호, 줄 맨 앞 <code>- </code>는 그대로 둡니다. 코드·주소·주사위·시트 결과는 제외합니다. (기본 OFF)</div>
+<div class="frPunctName">대사 하이픈을 대시로 <span class="frBetaBadge">문장부호</span></div>
+<div class="frQuickDesc">대사 내 <code>-</code>를 <code>—</code>로 바꿉니다.<br><code>hp-1</code>·<code>san-1d4</code> 같은 수식, <code>-_-</code> 같은 이모티콘은 그대로 둡니다.</div>
 </div>
-<label class="frPunctSwitch" title="그래-그런 거야-- → 그래—그런 거야——">
-<input id="frDashToggle" type="checkbox" aria-label="말꼬리 하이픈을 대시로 바꾸기 사용"/>
+<label class="frPunctSwitch" title="그래-그런 거야-- → 그래—그런 거야——. 숫자·영문 옆, 화살표(->), 줄 맨 앞 '- ', 코드·주소·주사위·시트 결과도 그대로 둡니다.">
+<input id="frDashToggle" type="checkbox" aria-label="대사 하이픈을 대시로 바꾸기 사용"/>
 <span class="frPunctSwitchTrack" aria-hidden="true"><span class="frPunctSwitchThumb"></span></span>
 <span class="frPunctSwitchText"><span class="off">FALSE</span><span class="on">TRUE</span></span>
 </label>
@@ -8581,7 +8584,8 @@ const RLESecurity = (() => {
     // Legacy executable CSS and markup-closing sequences are never needed for Roll20 styles.
     if (/(?:expression\s*\(|-moz-binding|(?:^|[;{])\s*behavior\s*:|<\s*\/\s*style|javascript\s*:|vbscript\s*:)/i.test(decoded)) return '';
     // Escaped URL/import spellings cannot bypass URL checks. Ordinary escaped font names remain valid.
-    if (/\\/.test(s) && /(?:url\s*\(|@import)/i.test(decoded)) return '';
+    const bare = s.replace(/\/\* rle-settings-v1j:([^*]*?) \*\//g, (all, p) => { try { const o = JSON.parse(p); return o && o.version === 1 ? '' : all; } catch (_) { return all; } });
+    if (/\\/.test(bare) && /(?:url\s*\(|@import)/i.test(decoded)) return '';
     s = s.replace(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/gi, (_,a,b,c) => {
       const u = String(a ?? b ?? c ?? '').trim();
       return resourceURL(u) ? `url("${u.replace(/"/g,'%22')}")` : 'url("")';
@@ -23916,7 +23920,7 @@ btnBox.appendChild(btnDl);
       if(qb && actions){
         const sec = document.createElement("div"); sec.className = "frReviewSection";
         const t = document.createElement("div"); t.className = "frQuickTitle"; t.textContent = "말줄임표 뒤 마침표 검토";
-        const d = document.createElement("div"); d.className = "frQuickDesc"; d.textContent = "문장 끝이나 괄호 앞의 말줄임표를 하나씩 보면서 마침표를 붙일지 정해요.";
+        const d = document.createElement("div"); d.className = "frQuickDesc"; d.textContent = "문장 끝 말줄임표를 하나씩 보며, 빠진 마침표를 붙일 수 있습니다.";
         sec.append(t, d, actions); if(review) sec.appendChild(review);
         quick.appendChild(sec);
       }
@@ -25100,8 +25104,8 @@ $("btnFindReplace").addEventListener("click", openFrModal);
     const quickRefresh=frCaptureQuickRuleRefresh();
     rememberFindReplaceRuleChange();
     if(existing)existing.enabled=enabled;
-    else if(enabled)frRules.push({id:'fr_em_dash_'+Date.now().toString(36),type:'emDash',find:'말꼬리 하이픈',replace:'—',caseSensitive:true,regex:false,scope:'text',mode:'all',occurrence:0,enabled:true,lastCount:0});
-    if(frDashStatus)frDashStatus.textContent=enabled?'말꼬리 하이픈을 대시로 바꾸기를 켰습니다.':'말꼬리 하이픈을 대시로 바꾸기를 껐습니다.';
+    else if(enabled)frRules.push({id:'fr_em_dash_'+Date.now().toString(36),type:'emDash',find:'대사 하이픈',replace:'—',caseSensitive:true,regex:false,scope:'text',mode:'all',occurrence:0,enabled:true,lastCount:0});
+    if(frDashStatus)frDashStatus.textContent=enabled?'대사 하이픈을 대시로 바꾸기를 켰습니다.':'대사 하이픈을 대시로 바꾸기를 껐습니다.';
     if(!frQuickRuleRefresh(quickRefresh))refresh();
     syncFrPunctuationToggle();
   }
@@ -25779,7 +25783,7 @@ $("btnFindReplace").addEventListener("click", openFrModal);
       const findCode = document.createElement("code");
       findCode.textContent = rule.type === "punctNormalize"
         ? "연속 마침표·말줄임표 정리"
-        : (rule.type === "parenSpacing" ? "괄호·대사 사이 공백" : rule.type === "sentenceSpacing" ? "물음표·느낌표 뒤 공백" : rule.type === "emDash" ? "말꼬리 하이픈 -" : rule.find);
+        : (rule.type === "parenSpacing" ? "괄호·대사 사이 공백" : rule.type === "sentenceSpacing" ? "물음표·느낌표 뒤 공백" : rule.type === "emDash" ? "대사 하이픈 -" : rule.find);
       const arrow = document.createTextNode(" → ");
       const replaceCode = document.createElement("code");
       replaceCode.textContent = rule.type === "punctNormalize"
