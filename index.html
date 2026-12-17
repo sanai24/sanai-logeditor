@@ -2,7 +2,7 @@
 
 <html lang="ko">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrKIB5biefm3a+1uZ6raduQh8VQEkfnvcFidcQez52w=' 'sha256-RMi9QyFsWgAJU89R7VlBebzSEjBLL8P3Ac99g50geA4=' 'sha256-1Q/cIGPwNSIp91hQLf7yZsBQkPL+HT4hWmpG1j0mXW8=' 'sha256-6DQO5mWhyq4w5hTvLX2r3Hnm5rN1gG3o+Gd4FvuCO7c=' 'sha256-gPwH/PwzbsIU79qTL8RKKEUHs4faHUkrkw1DBmaLcPU=' 'sha256-DgUHYJTmIxk1TzY1E+LNO5le2NGjBfB3+2kK+IO4bts=' 'sha256-rhPcvV3pZKX+AArxigX5qQigfEX+L9HMvgUPHkdTwh8=' 'sha256-3rh6oiUXXzjZ0yDMrJUctyTHjSALIiTILolZrAdzXZA='; script-src-attr 'none'; style-src 'unsafe-inline' https:; img-src https: http: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrKIB5biefm3a+1uZ6raduQh8VQEkfnvcFidcQez52w=' 'sha256-RMi9QyFsWgAJU89R7VlBebzSEjBLL8P3Ac99g50geA4=' 'sha256-1Q/cIGPwNSIp91hQLf7yZsBQkPL+HT4hWmpG1j0mXW8=' 'sha256-RbwByimX5FCRMBVNOh5RCcG9QgDcXxoAyPOjszDmnDI=' 'sha256-gPwH/PwzbsIU79qTL8RKKEUHs4faHUkrkw1DBmaLcPU=' 'sha256-DgUHYJTmIxk1TzY1E+LNO5le2NGjBfB3+2kK+IO4bts=' 'sha256-rhPcvV3pZKX+AArxigX5qQigfEX+L9HMvgUPHkdTwh8=' 'sha256-3rh6oiUXXzjZ0yDMrJUctyTHjSALIiTILolZrAdzXZA='; script-src-attr 'none'; style-src 'unsafe-inline' https:; img-src https: http: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -6191,6 +6191,50 @@ html body .rleWidthPopover .rleWRow .pvCustomUnit{font-size:10.5px;color:#9aa0a9
 /* 옵션 체크박스: 설명이 길면 눌려 작아지던 것 */
 .opt > input[type="checkbox"],.opt > input[type="radio"]{flex:0 0 auto}
 
+/* 12-17 미리보기 폭: 넓으면 툴바에 버튼으로 펼침(customize_module.js 끝) */
+.rleWInline{display:none}
+.previewToolbar.rleWInlineOn .rleWidthMenu{display:none!important}
+.previewToolbar.rleWInlineOn .rleWInline{display:inline-flex;flex:0 0 auto;align-items:center;gap:6px;min-width:0}
+html body .rleWInline .pvSizeGroup{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:0!important;flex-wrap:nowrap!important;border-radius:8px;box-shadow:inset 0 0 0 1px var(--border,rgba(0,0,0,.14));overflow:hidden}
+html body .rleWInline .pvSizeBtn{display:inline-flex!important;align-items:center;height:26px;min-height:0;margin:0!important;padding:0 9px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--muted,#5f6670)!important;font-size:11.5px!important;font-weight:600;white-space:nowrap;text-align:center}
+html body .rleWInline .pvSizeBtn + .pvSizeBtn,html body .rleWInline .rleWRow{border-left:1px solid var(--border,rgba(0,0,0,.14))!important}
+html body .rleWInline .pvSizeBtn:hover{background:rgba(128,128,128,.10)!important;color:var(--text)!important}
+html body .rleWInline .pvSizeBtn.active{background:var(--panel,#fff)!important;color:var(--rose-t,#c2417a)!important;box-shadow:inset 0 -2px 0 var(--rose-t,#c2417a)!important}
+html body .rleWInline .rleWHint{display:none!important}
+html body .rleWInline .rleWRow{display:inline-flex;align-items:center;border-top:0!important;border-right:0!important;border-bottom:0!important;border-radius:0!important}
+html body .rleWInline .rleWRow .pvCustomWrap{display:none!important}
+html body #previewPanel.size-custom .rleWInline .rleWRow .pvCustomWrap{display:inline-flex!important;align-items:center;gap:3px;height:auto!important;margin:0 6px 0 2px!important;padding:0!important;border:0!important;background:transparent!important}
+html body .rleWInline .pvCustomInput{box-sizing:border-box;width:46px!important;min-width:0!important;height:20px!important;min-height:0!important;margin:0!important;padding:0 5px!important;border:1px solid var(--border,rgba(0,0,0,.18))!important;border-radius:5px!important;background:var(--panel,#fff)!important;box-shadow:none!important;color:var(--text)!important;font:600 11.5px/18px var(--sans,inherit)!important;font-variant-numeric:tabular-nums;text-align:right;-moz-appearance:textfield;appearance:textfield}
+html body .rleWInline .pvCustomInput::-webkit-outer-spin-button,html body .rleWInline .pvCustomInput::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+html body .rleWInline .pvCustomInput:focus{outline:none!important;border-color:var(--rose-t,#c2417a)!important}
+html body .rleWInline .pvCustomUnit{font-size:10.5px!important;color:var(--muted,#8a9099)!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important}
+/* 12-17 사용자 입력 고르면 버튼+입력칸을 한 칸으로: 강조(흰 바탕·아래 선)를 줄 전체에 */
+html body #previewPanel.size-custom .rleWInline .rleWRow{background:var(--panel,#fff)!important;box-shadow:inset 0 -2px 0 var(--rose-t,#c2417a)!important}
+html body #previewPanel.size-custom .rleWInline .rleWRow .pvSizeBtn.active{background:transparent!important;box-shadow:none!important;padding-right:4px!important}
+html body #previewPanel.size-custom .rleWInline .rleWRow .pvCustomWrap{margin:0 9px 0 0!important;gap:2px}
+html body .rleWInline .pvCustomInput{width:40px!important;height:18px!important;padding:0 3px!important;border:0!important;border-bottom:1px dashed var(--rose-t,#c2417a)!important;border-radius:0!important;background:transparent!important;color:var(--rose-t,#c2417a)!important;text-align:center}
+html body .rleWInline .pvCustomInput:focus{border-bottom-style:solid!important;background:rgba(194,65,122,.06)!important}
+html body .rleWInline .pvCustomUnit{color:var(--rose-t,#c2417a)!important;opacity:.7;font-weight:600}
+html body .rleWInline .pvSizeGroup{box-shadow:none!important;border:1px solid var(--border,rgba(0,0,0,.14))!important}
+html body .rleWInline .pvSizeBtn{height:24px}
+
+/* 12-17 로그 설정 불러오기 창 A안 */
+#logSettingsChoice .lcCard{box-sizing:border-box;width:100%;max-width:340px;padding:18px;border:1px solid var(--line,#888);border-radius:14px;background:var(--panel,#fff);color:var(--text,#222);box-shadow:0 12px 48px #0005;font-family:var(--sans)}
+#logSettingsChoice .lcTitle{display:block;margin:0 0 4px;font-size:15px;font-weight:800;letter-spacing:-.01em}
+#logSettingsChoice .lcSub{margin:0 0 12px;font-size:12px;line-height:1.5;color:var(--muted)}
+#logSettingsChoice .lcChips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+#logSettingsChoice .lcChip{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:11px;background:rgba(194,65,122,.08);color:var(--text);font-size:11.5px;font-weight:600}
+#logSettingsChoice .lcChip b{margin-left:3px;color:var(--rose-t,#c2417a)}
+#logSettingsChoice #logNarrationChoiceWrap{display:block;margin:0 0 12px;font-size:11.5px;line-height:1.5}
+#logSettingsChoice #logNarrationChoiceWrap[hidden]{display:none}
+#logSettingsChoice #logNarrationChoice{width:100%}
+html body #logSettingsChoice .lcBig{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:0;border-radius:10px!important;font-size:14px!important;font-weight:800!important}
+html body #logSettingsChoice .lcRow{display:flex;gap:8px;margin-top:8px}
+html body #logSettingsChoice .lcRow .btn{flex:1;height:32px;min-height:0;margin:0;border-radius:8px!important;font-size:12px!important;font-weight:600}
+html body #logSettingsChoice .lcRow .lcGhost{flex:0 0 64px;border-color:transparent!important;background:transparent!important;color:var(--muted)!important}
+html body #logSettingsChoice .lcRow .lcGhost:hover{background:rgba(128,128,128,.1)!important;color:var(--text)!important}
+#logSettingsChoice .lcNote{margin:12px 0 0;font-size:10.5px;line-height:1.5;color:var(--muted)}
+
 </style>
 <style id="rle-v1101">
 /* ===== v11.0.1 (12-16 사용자 선택) ===== */
@@ -6449,11 +6493,11 @@ html body #btnClear:not(:hover):not(:focus-visible){color:var(--muted)!important
 <body class="light-mode">
 <header>
 <div class="title">
-<h1 aria-label="사나이 Roll20 로그 편집기 v11.1.0">
+<h1 aria-label="사나이 Roll20 로그 편집기 v11.2.1">
 <span class="headerName" title="사나이 Roll20 로그 편집기">
 <span class="headerNameFull" aria-hidden="true">사나이 Roll20 로그 편집기</span><span class="headerNameCompact" aria-hidden="true">로그 편집기</span>
 </span>
-<span class="headerVersion">v11.1.0</span>
+<span class="headerVersion">v11.2.1</span>
 </h1>
 <div class="sub">Roll20·코코포리아 로그를 경량화해 티스토리 등에 가볍게 백업할 수 있는 다기능 편집기입니다.</div>
 </div>
@@ -8488,13 +8532,15 @@ html body #btnClear:not(:hover):not(:focus-visible){color:var(--muted)!important
 
 <div id="rleFileDropHint" hidden role="status" style="position:fixed;inset:12px;z-index:100200;pointer-events:none;border:2px dashed #a888df;border-radius:12px;background:#eee7ffeb;color:#4a326e;align-items:center;justify-content:center;font:600 14px system-ui">HTML·HTM·TXT 로그 파일 한 개를 여기에 놓으세요</div>
 <div id="logSettingsChoice" hidden role="dialog" aria-modal="true" aria-labelledby="logSettingsChoiceTitle" style="display:none;position:fixed;inset:0;z-index:100100;background:#0008;align-items:center;justify-content:center;padding:16px">
-<div style="background:var(--panel,#fff);color:var(--text,#222);border:1px solid var(--line,#888);border-radius:12px;padding:20px;max-width:510px;width:100%;box-shadow:0 12px 48px #0005">
-<strong id="logSettingsChoiceTitle">로그의 폰트·색상 설정을 불러올까요?</strong>
-<p id="logSettingsDetails" style="font-size:12px;line-height:1.6"></p>
-<p style="font-size:11px;color:var(--muted)">이 로그 편집에만 사용합니다. 시트 CSS와 원래 적용 순서는 유지됩니다. 다른 PC에서는 폰트 설치 또는 웹폰트 연결이 필요할 수 있습니다.</p>
+<div class="lcCard">
+<strong id="logSettingsChoiceTitle" class="lcTitle">이 로그의 꾸미기 설정을 쓸까요?</strong>
+<p id="logSettingsDetails" class="lcSub"></p>
+<div id="logSettingsChips" class="lcChips"></div>
 <label id="logNarrationChoiceWrap" hidden style="font-size:11px;margin-top:10px">행동지문 표시 흔적은 있지만 처리 방식을 확정하지 못했어요. 사용할 방식을 선택해 주세요.
 <select id="logNarrationChoice" style="display:block;margin-top:5px"><option value="">방식 선택</option><option value="parentheses">대사 (지문)</option><option value="outsideQuotes">“대사” 지문</option></select></label>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button id="btnLogSettingsUse" type="button" class="btn small primary">로그 설정 사용</button><button id="btnLogSettingsKeep" type="button" class="btn small">현재 설정 사용</button><button id="btnLogSettingsCancel" type="button" class="btn small">취소</button></div>
+<button id="btnLogSettingsUse" type="button" class="btn primary lcBig">로그 설정 사용</button>
+<div class="lcRow"><button id="btnLogSettingsKeep" type="button" class="btn small" title="지금 꾸미기 그대로 두고, 로그의 화자 이름색만 가져와요">현재 설정 유지</button><button id="btnLogSettingsCancel" type="button" class="btn small lcGhost">취소</button></div>
+<p class="lcNote">이 로그에만 적용되고 프리셋은 바뀌지 않아요. 다른 PC에선 폰트가 없으면 기본 글꼴로 보일 수 있어요.</p>
 </div></div>
 <script>/*! @license DOMPurify 3.4.16 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.4.16/LICENSE */
 (function(e,t){typeof exports==`object`&&typeof module<`u`?module.exports=t():typeof define==`function`&&define.amd?define([],t):(e=typeof globalThis<`u`?globalThis:e||self,e.DOMPurify=t())})(this,function(){"use strict";function e(e,t){this.v=e,this.k=t}function t(e,t){(t==null||t>e.length)&&(t=e.length);for(var n=0,r=Array(t);n<t;n++)r[n]=e[n];return r}function n(e){if(Array.isArray(e))return e}function r(e,t){var n=e==null?null:typeof Symbol<`u`&&e[Symbol.iterator]||e[`@@iterator`];if(n!=null){var r,i,a,o,s=[],c=!0,l=!1;try{if(a=(n=n.call(e)).next,t===0){if(Object(n)!==n)return;c=!1}else for(;!(c=(r=a.call(n)).done)&&(s.push(r.value),s.length!==t);c=!0);}catch(e){l=!0,i=e}finally{try{if(!c&&n.return!=null&&(o=n.return(),Object(o)!==o))return}finally{if(l)throw i}}return s}}function i(){throw TypeError(`Invalid attempt to destructure non-iterable instance.
@@ -11248,8 +11294,11 @@ function rleRestoreLogSettings(render=true){
 }
 let rleLogChoiceResolve=null,rleLogChoiceFocus=null;
 function rleChooseLogSettings(result){
-  const modal=$('logSettingsChoice');$('logSettingsDetails').textContent=(result.partial?'CSS에서 일부 설정을 복원했습니다. 판별하지 못한 규칙은 추가 CSS에 보존합니다.':'저장된 폰트·색상·클래스명 설정을 복원할 수 있습니다.')+` 이름색 ${Object.keys(result.style.speakerColors).length}명 · 시트 CSS ${result.sheet.items.length}개. 기존 프리셋은 바뀌지 않습니다.`;
-  if(result.narration)$('logSettingsDetails').textContent+=' 행동지문: '+(result.narration.ambiguous?'방식 확인 필요':(result.narration.mode==='outsideQuotes'?'“대사” 지문':'대사 (지문)')+'으로 추정')+'.';
+  const modal=$('logSettingsChoice');$('logSettingsDetails').textContent=result.partial?'일부만 알아봤어요. 모르는 규칙은 추가 CSS에 남겨 둬요.':'저장할 때 쓰던 폰트·색상을 그대로 불러옵니다.';
+  const chips=$('logSettingsChips');chips.textContent='';
+  const chip=(label,value)=>{const c=document.createElement('span');c.className='lcChip';c.append(label+' ');const b=document.createElement('b');b.textContent=value;c.append(b);chips.append(c);};
+  chip('이름색',Object.keys(result.style.speakerColors).length+'명');chip('시트 CSS',result.sheet.items.length+'개');
+  if(result.narration)chip('행동지문',result.narration.ambiguous?'확인 필요':(result.narration.mode==='outsideQuotes'?'“대사” 지문':'대사 (지문)'));
   $('logNarrationChoiceWrap').hidden=!result.narration?.ambiguous;$('logNarrationChoice').value='';$('btnLogSettingsUse').disabled=!!result.narration?.ambiguous;
   const onNarrationChoice=()=>{
     const mode=$('logNarrationChoice').value;$('btnLogSettingsUse').disabled=!mode;
@@ -16587,7 +16636,7 @@ ${RLE_HOVER_CSS}
         if(isIgnorableRoll20ColonButton(node)){flush();continue;}
         if(directMarkdownSafe(node)){run.push(node);continue;}
         flush();
-        if(!['SPAN','P','DIV','STRONG','B','EM','I','U','S','SMALL','FONT'].includes(node.tagName)){valid=false;continue;}
+        if(!['SPAN','P','DIV','STRONG','B','EM','I','U','S','SMALL','FONT','A'].includes(node.tagName)){valid=false;continue;}
         // Preserve these containers and their attributes; only text/BR runs change.
         visit(Array.from(node.childNodes));
       }
@@ -16595,8 +16644,6 @@ ${RLE_HOVER_CSS}
     };
     visit(directBodyNodes(message));
     if(!valid||!groups.length)return null;
-    const signatures=new Set(groups.map(group=>JSON.stringify(group.style)));
-    if(signatures.size!==1)return null;
     return {groups,locked};
   }
   function applyDirectGroupNodes(nodes,text,plain=false){
@@ -16994,7 +17041,7 @@ textarea.rle-direct-preserved{display:inline-block;vertical-align:middle;max-wid
     doc.addEventListener('pointerdown',event=>{
       if(!directEditMode || !directEditSession || event.button!==0)return;
       const target=event.target;
-      if(target?.closest?.('.rle-direct-editor,.rle-direct-segment,.by,.avatar,.spacer,.rle-toolbar,.rle-block-handle,a,button,input,select,textarea,[data-rle-ui]'))return;
+      if(target?.closest?.('.rle-direct-editor,.rle-direct-segment,.by,.avatar,.spacer,.rle-toolbar,.rle-block-handle,a[href],button,input,select,textarea,[data-rle-ui]'))return;
       const message=target?.closest?.('.message:is(.general,.desc,.emote,.private,.whisper)');
       if(!message || message===directEditSession.message)return;
       const index=directCaretIndex(message,event);
@@ -17006,7 +17053,7 @@ textarea.rle-direct-preserved{display:inline-block;vertical-align:middle;max-wid
       const target=event.target;
       if(target?.closest?.('.rle-direct-editor,.rle-direct-segment'))return;
       if(target?.closest?.(DIRECT_LOCKED)){event.preventDefault();event.stopImmediatePropagation();saveDirectEdit(false);directEditNote('다이스 결과는 고정되어 있습니다.');return;}
-      if(target?.closest?.('.by,.avatar,.spacer,.rle-toolbar,.rle-block-handle,a,button,input,select,textarea,[data-rle-ui]')){saveDirectEdit(true);return;}
+      if(target?.closest?.('.by,.avatar,.spacer,.rle-toolbar,.rle-block-handle,a[href],button,input,select,textarea,[data-rle-ui]')){saveDirectEdit(true);return;}
       const message=target?.closest?.('.message');
       const table=target?.closest?.('table'),cell=target?.closest?.('th,td');
       if(table && editableTextTables(message).includes(table)){event.preventDefault();event.stopImmediatePropagation();if(beginTableTextEdit(message))cell?.querySelector('textarea.rle-direct-text')?.focus({preventScroll:true});return;}
@@ -24596,6 +24643,56 @@ btnBox.appendChild(btnDl);
       });
     };
     icons();
+  })();
+
+  // ===== 12-17 미리보기 폭: 툴바에 자리가 넉넉하면 버튼으로 펼치고, 모자라면 '폭' 메뉴로 접기 =====
+  (function(){
+    let tries = 0;
+    const bind = () => {
+      const toolbar = document.querySelector("#previewPanel .previewToolbar"), menu = document.querySelector(".rleWidthMenu"), group = document.getElementById("pvSizeGroup");
+      if(!toolbar || !menu || !group){ if(tries++ < 40) setTimeout(bind, 250); return; }
+      if(document.getElementById("rleWInline")) return;
+      const pop = group.parentElement, host = document.createElement("div");
+      host.id = "rleWInline"; host.className = "rleWInline"; host.setAttribute("role", "group"); host.setAttribute("aria-label", "미리보기 폭");
+      menu.after(host);
+      const actions = toolbar.querySelector(".pvActionGroup");
+      const overflow = () => {
+        if(toolbar.scrollWidth > toolbar.clientWidth + 1 || (actions && actions.scrollWidth > actions.clientWidth + 1)) return true;
+        // 줄이 넘어가 두 줄이 되면(감싸기) 접음
+        const kids = [...toolbar.children, ...(actions ? actions.children : [])].filter(el => el.offsetParent && el.getBoundingClientRect().width > 0);
+        const tops = kids.map(el => Math.round(el.getBoundingClientRect().top + el.getBoundingClientRect().height / 2));
+        return tops.length > 1 && Math.max(...tops) - Math.min(...tops) > 8;
+      };
+      let inline = false;
+      const set = on => {
+        if(on === inline) return; inline = on;
+        if(on){ if(menu.open) menu.open = false; host.append(group); }
+        else pop.append(group);
+        toolbar.classList.toggle("rleWInlineOn", on);
+      };
+      let busy = false;
+      const fit = () => {
+        if(!inline && (menu.open || getComputedStyle(menu).display === "none")) return;   // 접힌 메뉴가 열려 있거나 휴대폰 배치면 그대로
+        busy = true;
+        try{
+          if(!inline) set(true);
+          if(overflow() || getComputedStyle(host).display === "none") set(false);
+        } finally { mo.takeRecords(); busy = false; }
+      };
+      let raf = 0;
+      const queue = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); };
+      let lastW = 0;
+      new ResizeObserver(() => { const w = toolbar.clientWidth; if(w !== lastW){ lastW = w; queue(); } }).observe(toolbar);
+      // 툴바 안 다른 것(바로 편집 안내 등)이 나타나거나 사라질 때만 다시 맞춤(폭 메뉴·버튼 자체의 변화는 무시)
+      const mo = new MutationObserver(recs => {
+        if(busy) return;
+        if(recs.some(r => r.target !== toolbar && !menu.contains(r.target) && !host.contains(r.target))) queue();
+      });
+      mo.observe(toolbar, {subtree:true, attributes:true, attributeFilter:["hidden","class"], childList:true});
+      menu.addEventListener("toggle", () => { if(!menu.open) queue(); });
+      fit();
+    };
+    bind();
   })();
 
 
