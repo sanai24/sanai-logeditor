@@ -2,7 +2,7 @@
 
 <html lang="ko">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrKIB5biefm3a+1uZ6raduQh8VQEkfnvcFidcQez52w=' 'sha256-RMi9QyFsWgAJU89R7VlBebzSEjBLL8P3Ac99g50geA4=' 'sha256-1Q/cIGPwNSIp91hQLf7yZsBQkPL+HT4hWmpG1j0mXW8=' 'sha256-RbwByimX5FCRMBVNOh5RCcG9QgDcXxoAyPOjszDmnDI=' 'sha256-gPwH/PwzbsIU79qTL8RKKEUHs4faHUkrkw1DBmaLcPU=' 'sha256-DgUHYJTmIxk1TzY1E+LNO5le2NGjBfB3+2kK+IO4bts=' 'sha256-rhPcvV3pZKX+AArxigX5qQigfEX+L9HMvgUPHkdTwh8=' 'sha256-3rh6oiUXXzjZ0yDMrJUctyTHjSALIiTILolZrAdzXZA='; script-src-attr 'none'; style-src 'unsafe-inline' https:; img-src https: http: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrKIB5biefm3a+1uZ6raduQh8VQEkfnvcFidcQez52w=' 'sha256-RMi9QyFsWgAJU89R7VlBebzSEjBLL8P3Ac99g50geA4=' 'sha256-1Q/cIGPwNSIp91hQLf7yZsBQkPL+HT4hWmpG1j0mXW8=' 'sha256-3v4pHACg1d5VP87md3Vldwd9xqD7PeEdiri8Pzv4uOU=' 'sha256-gPwH/PwzbsIU79qTL8RKKEUHs4faHUkrkw1DBmaLcPU=' 'sha256-DgUHYJTmIxk1TzY1E+LNO5le2NGjBfB3+2kK+IO4bts=' 'sha256-rhPcvV3pZKX+AArxigX5qQigfEX+L9HMvgUPHkdTwh8=' 'sha256-3rh6oiUXXzjZ0yDMrJUctyTHjSALIiTILolZrAdzXZA='; script-src-attr 'none'; style-src 'unsafe-inline' https:; img-src https: http: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -6493,11 +6493,11 @@ html body #btnClear:not(:hover):not(:focus-visible){color:var(--muted)!important
 <body class="light-mode">
 <header>
 <div class="title">
-<h1 aria-label="사나이 Roll20 로그 편집기 v11.2.1">
+<h1 aria-label="사나이 Roll20 로그 편집기 v11.2.2">
 <span class="headerName" title="사나이 Roll20 로그 편집기">
 <span class="headerNameFull" aria-hidden="true">사나이 Roll20 로그 편집기</span><span class="headerNameCompact" aria-hidden="true">로그 편집기</span>
 </span>
-<span class="headerVersion">v11.2.1</span>
+<span class="headerVersion">v11.2.2</span>
 </h1>
 <div class="sub">Roll20·코코포리아 로그를 경량화해 티스토리 등에 가볍게 백업할 수 있는 다기능 편집기입니다.</div>
 </div>
@@ -11394,7 +11394,7 @@ html.rleSnapOn .rleMsgTop, body.rleSnapOn .rleMsgTop{ scroll-snap-align: start; 
     color:#111;
     cursor:pointer;
   }
-  .rle-toolbar button:hover{filter:brightness(.97);}
+  .rle-toolbar button:hover{filter:brightness(.97);}.rle-toolbar{gap:0!important;top:5px!important;right:6px!important;padding:1px!important;background:rgba(255,255,255,.78)!important;border:1px solid #e1e3e8;border-radius:7px;box-shadow:0 1px 4px rgba(0,0,0,.10);opacity:.72!important;backdrop-filter:blur(2px);transition:opacity .12s ease}.rle-toolbar:hover,.rle-toolbar:focus-within{opacity:1!important;background:#fff!important}.rle-toolbar button{display:inline-flex;align-items:center;gap:2px;height:18px;padding:0 5px!important;border:0!important;border-radius:5px!important;background:transparent!important;color:#4f5661!important;font:600 10px/1 Pretendard,system-ui,sans-serif!important;filter:none!important;cursor:pointer}.rle-toolbar button+button{margin-left:1px}.rle-toolbar button:hover{background:#f1f2f5!important;color:#1f2329!important}.rle-toolbar button.edit{color:#c2417a!important}.rle-toolbar button.edit:hover{background:rgba(194,65,122,.10)!important}.rle-toolbar button.del{color:#c62f2f!important}.rle-toolbar button.del:hover{background:#d33!important;color:#fff!important}.rle-toolbar button.edit::before{content:'✎';font-size:9px}.rle-toolbar button.speaker::before{content:'+';font-size:11px}.rle-toolbar button.del::before{content:'✕';font-size:9px}.rle-toolbar button.codelocate{font-size:0!important;gap:0}.rle-toolbar button.codelocate::before{content:'‹/›';font-size:9.5px;opacity:.85}
   .rle-toolbar button.danger{
     background:rgba(255,110,110,.95);
   }
@@ -32318,7 +32318,7 @@ function doResetAllDefaults(){
         const doc=message.ownerDocument;
         actions=doc.createElement("div");actions.className="rle-block-actions";actions.dataset.rleUi="block-actions";
         actions.setAttribute("role","group");actions.setAttribute("aria-label","선택 블록 작업");
-        for(const [action,label] of (window.__rleHybridEdit?[["up","↑"],["down","↓"],["duplicate","⧉"],["delete","✕"]]:[["edit","편집"],["duplicate","복제"],["delete","삭제"]])){
+        for(const [action,label] of (window.__rleHybridEdit?[["up","↑"],["delete","✕"],["down","↓"],["duplicate","⧉"]]:[["edit","편집"],["duplicate","복제"],["delete","삭제"]])){
           const button=doc.createElement("button");button.type="button";button.dataset.blockAction=action;button.textContent=label;actions.appendChild(button);
         }
         message.insertBefore(actions,message.firstChild);
@@ -32360,7 +32360,7 @@ html.rleBlockEditMode .rleMsgTop.rle-block-selected{outline:3px solid #9d71ed!im
 html.rleBlockEditMode .rle-block-handle{display:block;pointer-events:auto}
 html.rleBlockEditMode .rleMsgTop:hover>.rle-block-handle,html.rleBlockEditMode .rleMsgTop.rle-block-selected>.rle-block-handle,.rle-block-handle:hover{opacity:1}
 .rle-block-actions{position:absolute;right:3px;top:3px;z-index:10003;display:flex;gap:2px;margin:0;padding:0;border:0;background:transparent;line-height:normal;max-width:calc(100% - 24px);opacity:.65;transition:opacity .12s ease}
-.rle-block-actions:hover,.rle-block-actions:focus-within{opacity:1}html.rleHybrid .rle-block-actions{left:2px!important;right:auto!important;top:27px!important;display:grid!important;grid-template-columns:20px 20px!important;gap:2px!important;padding:2px!important;opacity:1!important;max-width:none!important;background:#fff!important;border:1px solid rgba(194,65,122,.35)!important;border-radius:6px!important;box-shadow:0 2px 8px rgba(0,0,0,.14)!important}html.rleHybrid .rle-block-actions button{width:20px!important;height:20px!important;min-height:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;font:700 11px/1 system-ui,sans-serif!important;border:0!important;border-radius:4px!important;background:transparent!important;color:#4f5661!important}html.rleHybrid .rle-block-actions button:hover{background:rgba(194,65,122,.12)!important;color:#c2417a!important}html.rleHybrid .rle-block-actions button[data-block-action=duplicate]{font-size:12px!important}html.rleHybrid .rle-block-actions button[data-block-action=delete]{color:#c62f2f!important}html.rleHybrid .rle-block-actions button[data-block-action=delete]:hover{background:#d33!important;color:#fff!important}
+.rle-block-actions:hover,.rle-block-actions:focus-within{opacity:1}html.rleHybrid .rle-block-actions{left:22px!important;right:auto!important;top:1px!important;display:grid!important;grid-template-columns:20px 20px!important;gap:2px!important;padding:2px!important;opacity:1!important;max-width:none!important;background:#fff!important;border:1px solid rgba(194,65,122,.35)!important;border-radius:6px!important;box-shadow:0 2px 8px rgba(0,0,0,.14)!important}html.rleHybrid .rle-block-actions button{width:20px!important;height:20px!important;min-height:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;font:700 11px/1 system-ui,sans-serif!important;border:0!important;border-radius:4px!important;background:transparent!important;color:#4f5661!important}html.rleHybrid .rle-block-actions button:hover{background:rgba(194,65,122,.12)!important;color:#c2417a!important}html.rleHybrid .rle-block-actions button[data-block-action=duplicate]{font-size:12px!important}html.rleHybrid .rle-block-actions button[data-block-action=delete]{color:#c62f2f!important}html.rleHybrid .rle-block-actions button[data-block-action=delete]:hover{background:#d33!important;color:#fff!important}
 .rle-block-actions button{font:500 10px/1.3 system-ui,sans-serif;white-space:nowrap;padding:2px 4px;min-width:0;min-height:18px;border:1px solid rgba(168,138,222,.5);border-radius:4px;background:rgba(244,239,255,.7);color:#44315e;cursor:pointer;box-shadow:none;letter-spacing:normal}
 .rle-block-actions button[data-block-action=delete]{background:rgba(255,231,237,.7);color:#9b2848;border-color:rgba(220,148,169,.5)}
 .rle-block-actions button:hover{background:rgba(244,239,255,.94)}
