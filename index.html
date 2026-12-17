@@ -2,7 +2,7 @@
 
 <html lang="ko">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrKIB5biefm3a+1uZ6raduQh8VQEkfnvcFidcQez52w=' 'sha256-HcYfeu8raUwZNgHzGPHerK8q9k/eevgb0xldtXK6Xco=' 'sha256-1Q/cIGPwNSIp91hQLf7yZsBQkPL+HT4hWmpG1j0mXW8=' 'sha256-/l5upOVhUjtjD25lf3IQ5lACxXZQ8m90+bSufZLNZF8=' 'sha256-gPwH/PwzbsIU79qTL8RKKEUHs4faHUkrkw1DBmaLcPU=' 'sha256-DgUHYJTmIxk1TzY1E+LNO5le2NGjBfB3+2kK+IO4bts=' 'sha256-rhPcvV3pZKX+AArxigX5qQigfEX+L9HMvgUPHkdTwh8=' 'sha256-jllDVQv1HoR+BuJKx9zRoMB8NJ1Zpw405fQIACUB+xY='; script-src-attr 'none'; style-src 'unsafe-inline' https:; img-src https: http: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrKIB5biefm3a+1uZ6raduQh8VQEkfnvcFidcQez52w=' 'sha256-qFh2/rdP2jka6zTHNA8Q5jBWvgwrFrnsQF5KGUFhDpQ=' 'sha256-1Q/cIGPwNSIp91hQLf7yZsBQkPL+HT4hWmpG1j0mXW8=' 'sha256-ViwRwxUToXe3NnedM/UvWHCsl6MHju2idg+FD/ulBS0=' 'sha256-gPwH/PwzbsIU79qTL8RKKEUHs4faHUkrkw1DBmaLcPU=' 'sha256-DgUHYJTmIxk1TzY1E+LNO5le2NGjBfB3+2kK+IO4bts=' 'sha256-rhPcvV3pZKX+AArxigX5qQigfEX+L9HMvgUPHkdTwh8=' 'sha256-3rh6oiUXXzjZ0yDMrJUctyTHjSALIiTILolZrAdzXZA='; script-src-attr 'none'; style-src 'unsafe-inline' https:; img-src https: http: data: blob:; font-src https: data:; media-src https: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -6397,6 +6397,34 @@ body:not(.light-mode) #excerptModeBar.xmV11 .xmFoot{border-color:#2c313a;}
   #excerptModeBar.xmV11.xmNoSel .xmGrp{grid-column:1/-1;}
 }
 
+/* 12-17 찾기·바꾸기: 탭 줄이 붙을 때 위·옆 여백(11px)으로 아래 내용이 비쳐 겹쳐 보이던 것 → 여백까지 덮음 */
+html body #frModal .frTabBar{top:-11px;margin-left:-11px;margin-right:-11px;padding-left:11px;padding-right:11px;box-shadow:0 -11px 0 0 var(--panel,#1b1f27);}
+html body.light-mode #frModal .frTabBar{box-shadow:0 -11px 0 0 #fff;}
+/* 좁은 창에서 머리가 세 줄로 꺾이던 것 → 한 줄 유지(부제·단축키는 말줄임) */
+html body #frModal .modalHeader{flex-wrap:nowrap;}
+html body #frModal .modalHeader .title{flex:1 1 auto;min-width:0;overflow:hidden;}
+html body #frModal .modalHeader .title span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+html body #frModal .modalHeader .modalHeaderActions{flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap;}
+html body #frModal .modalHeader .modalHeaderActions span{overflow:hidden;text-overflow:ellipsis;}
+html body #frModal .modalHeader .rleWinCtl{flex:0 0 auto;}
+
+/* 12-17 찾기·바꾸기 컴팩트: 기본 폭 400, 최소 340, 좁아도 찾을 ▶ 바꿀 좌우 배치 */
+html body #frModal .modal{width:min(400px,calc(100vw - 24px));min-width:min(340px,calc(100vw - 16px));}
+html body #frModal .frFieldGrid{grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr)!important;gap:4px!important;}
+html body #frModal .frFlowArrow{transform:none!important;height:32px!important;display:flex;align-items:center;justify-content:center;font-size:10px;}
+html body #frModal #frModeNote{font-size:10.5px!important;line-height:1.45;padding:6px 8px!important;}
+html body #frModal .frOptionRow{gap:6px 10px!important;flex-wrap:wrap;}
+html body #frModal .frOptionRow .frField{flex:1 1 150px;min-width:0;}
+html body #frModal .frOptionRow .frField select{width:100%;min-width:0;flex:0 0 auto;}
+html body #frModal .frOptionRow > label:not(.frField){white-space:nowrap;}
+html body #frModal .modalHeader .title > span{display:none;}
+html body #frModal .frActionRow{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px!important;}
+html body #frModal .frActionRow .btn{min-width:0;padding:0 4px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-content:center;}
+html body #frModal .frActionRow #btnFrReplaceAll,html body #frModal .frActionRow .frStatus{grid-column:1/-1;}
+html body #frModal .modalHeader .title{flex:0 0 auto;min-width:max-content;}
+html body #frModal .modalHeader .modalHeaderActions{flex:1 1 auto;justify-content:flex-end;}
+html body #frModal .modal{height:min(520px,calc(100vh - 40px));}
+
 /* ===== 12-16 장밋빛 강조색 '전부'(사용자 선택) ===== */
 :root{--rose-t:#c2417a;}
 html body:not(.light-mode){--rose-t:#f08fb8;}
@@ -8583,18 +8611,51 @@ const RLESecurity = (() => {
     return root;
   }
   // v10.0.0: 같은 입력을 여러 번 소독하지 않도록 최근 결과를 기억합니다(입력이 같으면 결과도 같습니다).
-  const cleanMemo = new Map();
+  const cleanMemo = new Map(), cleanMemoSmall = new Map();
   function clean(value, ui = false, whole = false, output = false) {
     if (!value) return '';
     const memoKey = (ui ? 1 : 0) + (whole ? 2 : 0) + (output ? 4 : 0) + '|' + value;
-    const hit = cleanMemo.get(memoKey);
-    if (hit !== undefined) { cleanMemo.delete(memoKey); cleanMemo.set(memoKey, hit); return hit; }
+    const big = memoKey.length > 20000, memo = big ? cleanMemo : cleanMemoSmall;
+    const hit = memo.get(memoKey);
+    if (hit !== undefined) { memo.delete(memoKey); memo.set(memoKey, hit); return hit; }
     const result = cleanUncached(value, ui, whole, output);
-    cleanMemo.set(memoKey, result);
-    if (cleanMemo.size > 12) cleanMemo.delete(cleanMemo.keys().next().value);
+    memo.set(memoKey, result);
+    if (memo.size > (big ? 24 : 600)) memo.delete(memo.keys().next().value);
     return result;
   }
+  let rleChunkMemo = new Map(), rleChunkMemoOld = new Map();
   function cleanUncached(value, ui = false, whole = false, output = false) {
+    const str = String(value);
+    if (str.length < 150000 || !/class\s*=\s*["']?[^"'>]*\bmessage\b/.test(str)) return cleanUncachedRaw(str, ui, whole, output);
+    try {
+      if (!whole && /<(?:html|head|body)\b/i.test(str)) return cleanUncachedRaw(str, ui, whole, output);
+      const doc = parser.parseFromString(whole ? str : '<!doctype html><body>' + str, 'text/html');
+      if (whole && [...doc.childNodes].some(n => n !== doc.documentElement && n.nodeType !== 10)) return cleanUncachedRaw(str, ui, whole, output);
+      const tops = [...doc.querySelectorAll('.message')].filter(el => !el.parentElement?.closest('.message') && !el.closest('style,textarea,title,noscript,template,svg,math,select,table,form'));
+      if (tops.length < 40) return cleanUncachedRaw(str, ui, whole, output);
+      const tag = '\uE000rle' + Math.random().toString(36).slice(2) + '\uE001';
+      if (str.includes(tag) || str.includes('\uE002')) return cleanUncachedRaw(str, ui, whole, output);
+      const flags = (ui ? 1 : 0) + (output ? 4 : 0) + '|';
+      const parts = tops.map(el => {
+        const raw = el.outerHTML, key = flags + raw;
+        let safe = rleChunkMemo.get(key);
+        if (safe === undefined) { safe = rleChunkMemoOld.get(key); if (safe === undefined) safe = cleanUncachedRaw(raw, ui, false, output); rleChunkMemo.set(key, safe); }
+        el.replaceWith(doc.createTextNode(tag));
+        return safe;
+      });
+      if (rleChunkMemo.size > 24000) { rleChunkMemoOld = rleChunkMemo; rleChunkMemo = new Map(); }
+      const hasDoctype = /^\s*(?:<!--[\s\S]*?-->\s*)*<!doctype\b/i.test(str);
+      const skeletonSrc = whole ? (hasDoctype ? '<!doctype html>' : '') + doc.documentElement.outerHTML : doc.body.innerHTML;
+      const skKey = (whole ? 2 : 0) + flags + skeletonSrc.split(tag).join('\\uE002');
+      let skSafe = rleChunkMemo.get(skKey); if (skSafe === undefined) { const raw0 = cleanUncachedRaw(skeletonSrc.split(tag).join('\\uE002'), ui, whole, output); skSafe = raw0; rleChunkMemo.set(skKey, skSafe); }
+      const skel = skSafe.split('\\uE002');
+      if (skel.length !== parts.length + 1) return cleanUncachedRaw(str, ui, whole, output);
+      let out = skel[0];
+      for (let i = 0; i < parts.length; i++) out += parts[i] + skel[i + 1];
+      return out;
+    } catch (_) { return cleanUncachedRaw(str, ui, whole, output); }
+  }
+  function cleanUncachedRaw(value, ui = false, whole = false, output = false) {
     const safe = purifier.sanitize(String(value), {
       RETURN_DOM: true,
       WHOLE_DOCUMENT: whole,
@@ -12909,6 +12970,22 @@ function isInsertFinalComments(){
 
 
   const inputEl = $("input");
+  (() => {
+    const el = inputEl; if(!el) return;
+    const D = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value");
+    let pending = null, timer = 0;
+    const push = () => { clearTimeout(timer); timer = 0; if(pending === null) return; const v = pending; pending = null; D.set.call(el, v); };
+    Object.defineProperty(el, "value", { configurable: true,
+      get(){ return pending !== null ? pending : D.get.call(el); },
+      set(v){
+        v = v == null ? "" : String(v);
+        const hidden = !el.offsetParent;
+        if(v.length < 300000 || hidden || document.activeElement === el){ pending = null; clearTimeout(timer); D.set.call(el, v); return; }
+        pending = v; clearTimeout(timer); timer = setTimeout(() => { const run = () => push(); (window.requestIdleCallback || setTimeout)(run, { timeout: 2500 }); }, 1200);
+      } });
+    for(const ev of ["focus","pointerdown","keydown","paste","drop","dragenter","select"]) el.addEventListener(ev, push, true);
+    window.__rleFlushInput = push;
+  })();
   const outEl = $("output");
   const iframe = $("preview");
   const statusBar = $("statusBar");
@@ -13472,7 +13549,7 @@ function isInsertFinalComments(){
   function markStatisticsDirty(finalHtml){
     latestStatsHtml = String(finalHtml ?? outEl.value ?? "");
     statsDirty = true;
-    const isOpen = statsModal && getComputedStyle(statsModal).display !== "none";
+    const isOpen = statsModal && statsModal.style.display !== "none" && !statsModal.hidden;
     if(!isOpen || statsUpdateRaf) return;
     statsUpdateRaf = requestAnimationFrame(() => {
       statsUpdateRaf = 0;
@@ -14840,6 +14917,109 @@ if(k === "font-family" && isRoll20DefaultDescFontFamily(v)) return true;
     }
   }
 
+
+  const RLE_PV_UI_SEL = '.rle-toolbar,.rle-imgsize-popover,.rle-block-handle,.rle-block-actions,[data-rle-ui],style[id^="rle-"],.rleXmUi';
+  const RLE_PV_RUNTIME_CLS = new Set(['rle-direct-mode','rle-direct-editing','rle-table-editing','rleMsgTop','rleExcerptSelected','rle-hover','rle-active','rle-find-active','rle-speaker-target','rle-compare-match','rle-block-selected','rle-block-drop-before','rle-block-drop-after','rle-review-bookmarked','rle-review-split','rle-link-edit-highlight','rle-chatter-hidden','rle-chatter-continuation','rle-block-anchor','rle-block-hover']);
+  const RLE_PV_IGNORE_ATTR = /^(?:data-rle-|data-r20pt-record$|aria-|contenteditable$|spellcheck$|draggable$|tabindex$|title$)/;
+  function rlePvTops(doc){ return Array.from(doc.querySelectorAll('.message')).filter(el => !el.parentElement?.closest('.message')); }
+  function rlePvTopOf(node){ let el = node && (node.nodeType === 1 ? node : node.parentElement), top = null; while(el){ if(el.classList?.contains('message')) top = el; el = el.parentElement; } return top; }
+  function rlePvIsUi(n){ return n.nodeType === 3 ? !n.nodeValue.trim() : n.nodeType === 8 ? false : !!(n.matches?.(RLE_PV_UI_SEL)); }
+  function rlePvStripCls(v){ return String(v || '').split(/\s+/).filter(c => c && !RLE_PV_RUNTIME_CLS.has(c)).join(' '); }
+  function rlePvSer(n){ return n.nodeType === 1 ? n.outerHTML : n.nodeType === 8 ? '<!--' + n.data + '-->' : n.nodeType === 3 ? '#' + n.data : ''; }
+  function rlePvContSkel(parent){ const c = parent.cloneNode(true); rlePvTops(c).forEach(t => { if(t.parentElement === c) t.remove(); }); c.querySelectorAll(RLE_PV_UI_SEL).forEach(n => n.remove()); return c.outerHTML; }
+  function rlePvTrack(frame, fresh, known){
+    const doc = frame.contentDocument; if(!doc?.body){ frame.__rleP = null; return; }
+    try{ frame.__rleP?.mo?.disconnect(); }catch(_){}
+    const tops = known ? known.live : rlePvTops(doc), parent = tops[0]?.parentElement || null;
+    if(tops.length < 40 || tops.some(t => t.parentElement !== parent)){ frame.__rleP = null; return; }
+    const st = { doc, head: doc.head.innerHTML, parent, live: tops, strMap: new Map(tops.map((t, i) => [t, known ? known.str[i] : t.outerHTML])), dirty: new Set(), struct: false, relist: false, mo: null };
+    if(parent.parentElement !== doc.body){ frame.__rleP = null; return; }
+    st.cont = rlePvContSkel(parent);
+    st.other = Array.from(doc.body.childNodes).filter(n => n !== parent && !rlePvIsUi(n));
+    st.otherStr = st.other.map(rlePvSer);
+    if(fresh) doc.head.childNodes.forEach(n => { n.__rleW = 1; });
+    st.headNodes = Array.from(doc.head.childNodes).filter(n => n.__rleW);
+    st.headStr = st.headNodes.map(rlePvSer);
+    st.handle = recs => {
+      for(const r of recs){
+        const top = rlePvTopOf(r.target);
+        if(r.type === 'attributes'){
+          if(RLE_PV_IGNORE_ATTR.test(r.attributeName)) continue;
+          if(r.attributeName === 'class' && rlePvStripCls(r.oldValue) === rlePvStripCls(r.target.getAttribute?.('class'))) continue;
+          if(!top){ if(r.target === doc.body || r.target === doc.documentElement) continue; st.struct = true; continue; }
+          st.dirty.add(top); continue;
+        }
+        if(r.type === 'childList' && [...r.addedNodes, ...r.removedNodes].every(rlePvIsUi)) continue;
+        if(r.type === 'childList' && r.target === st.parent && [...r.addedNodes, ...r.removedNodes].every(n => rlePvIsUi(n) || n.classList?.contains('message'))){ st.relist = true; continue; }
+        if(!top){ if(r.target === doc.head || r.target.closest?.('head')) continue; st.struct = true; continue; }
+        st.dirty.add(top);
+      }
+    };
+    st.mo = new MutationObserver(st.handle);
+    st.mo.observe(doc.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeOldValue: true });
+    frame.__rleP = st;
+  }
+  function rlePvSkel(body){
+    const tops = rlePvTops(body);
+    if(!tops.length) return null;
+    const parent = tops[0].parentElement;
+    if(tops.some(t => t.parentElement !== parent)) return null;
+    tops.forEach(t => t.remove());
+    body.querySelectorAll(RLE_PV_UI_SEL).forEach(n => n.remove());
+    return body.innerHTML;
+  }
+  function rlePvPatch(frame, safeHtml){
+    const st = frame.__rleP, doc = frame.contentDocument;
+    if(!st || !doc || st.doc !== doc || st.struct || !doc.body || doc.readyState !== 'complete') return (frame.__rlePvWhy=1, false);
+    if(!st.parent.isConnected) return (frame.__rlePvWhy=2, false);
+    st.handle(st.mo.takeRecords());
+    if(st.struct) return (frame.__rlePvWhy=3, false);
+    if(st.relist){ st.live = rlePvTops(doc); if(st.live.some(n => n.parentElement !== st.parent)) return (frame.__rlePvWhy=4, false); }
+    if(st.live.some(n => !n.isConnected || n.parentElement !== st.parent)) return (frame.__rlePvWhy=5, false);
+    const nd = new DOMParser().parseFromString(safeHtml, 'text/html');
+    const nHead = Array.from(nd.head.childNodes), nHeadStr = nHead.map(rlePvSer);
+    if(nHead.length !== st.headNodes.length || st.headNodes.some(n => !n.isConnected)) return (frame.__rlePvWhy=6, false);
+    const ntops = rlePvTops(nd);
+    if(ntops.length < 40) return (frame.__rlePvWhy=7, false);
+    const nparent = ntops[0].parentElement;
+    if(ntops.some(t => t.parentElement !== nparent)) return (frame.__rlePvWhy=8, false);
+    const nstr = ntops.map(t => t.outerHTML);
+    if(nparent.parentElement !== nd.body || rlePvContSkel(nparent) !== st.cont) return (frame.__rlePvWhy=9, false);
+    const nOther = Array.from(nd.body.childNodes).filter(n => n !== nparent && !rlePvIsUi(n)), nOtherStr = nOther.map(rlePvSer);
+    if(nOther.length !== st.other.length || st.other.some(n => !n.isConnected)) return (frame.__rlePvWhy=11, false);
+    const bodyIdx = n => Array.prototype.indexOf.call(n.parentNode.childNodes, n);
+    if(nOther.some((n, i) => (bodyIdx(n) < bodyIdx(nparent)) !== (bodyIdx(st.other[i]) < bodyIdx(st.parent)))) return (frame.__rlePvWhy=12, false);
+    const cleanOf = node => { const c = node.cloneNode(true); const w = doc.createElement('div'); w.append(c); try{ cleanEditedPreviewFragment(w); }catch(_){} return w.innerHTML; };
+    const same = (i, j) => { const n = st.live[i], o = st.strMap.get(n); return o === undefined ? cleanOf(n) === nstr[j] : nstr[j] === o && (!st.dirty.has(n) || cleanOf(n) === nstr[j]); };
+    const L = st.live.length, N = nstr.length;
+    let p = 0; while(p < L && p < N && same(p, p)) p++;
+    let s = 0; while(s < L - p && s < N - p && same(L - 1 - s, N - 1 - s)) s++;
+    // 가운데에서 길이가 같으면 하나씩 비교해 바뀐 것만
+    const repl = [];
+    if(L - p - s === N - p - s){ for(let k = p; k < L - s; k++) if(!same(k, k)) repl.push([k, k, 1]); }
+    else repl.push([p, p, 0]);
+    let work = 0; for(const r of repl) work += r[2] ? 1 : Math.max(L - p - s, N - p - s);
+    frame.__rlePvDbg = [L, N, p, s, repl.length, work];
+    if(work > Math.max(600, N * 0.4)){ rlePvTrack(frame); return (frame.__rlePvWhy=10, false); }
+    try{ st.mo.disconnect(); }catch(_){}
+    const newLive = st.live.slice();
+    if(repl.length && !repl[0][2]){
+      const oldMid = st.live.slice(p, L - s), anchor = st.live[L - s] || null, before = st.live[p - 1] || null;
+      const frag = doc.createDocumentFragment();
+      const added = ntops.slice(p, N - s).map(n => doc.importNode(n, true));
+      added.forEach(n => frag.append(n));
+      if(anchor) anchor.before(frag); else if(before) before.after(frag); else return (frame.__rlePvWhy=99, rlePvTrack(frame), false);
+      oldMid.forEach(n => n.remove());
+      newLive.splice(p, L - p - s, ...added);
+    } else {
+      for(const [k] of repl){ const n = doc.importNode(ntops[k], true); st.live[k].replaceWith(n); newLive[k] = n; }
+    }
+    nHeadStr.forEach((h, i) => { if(h !== st.headStr[i]) { const x = doc.importNode(nHead[i], true); x.__rleW = 1; st.headNodes[i].replaceWith(x); } });
+    nOtherStr.forEach((h, i) => { if(h !== st.otherStr[i]) st.other[i].replaceWith(doc.importNode(nOther[i], true)); });
+    rlePvTrack(frame, false, { live: newLive, str: nstr });
+    frame.__rlePvWhy = 0;
+    return true;
+  }
   function renderPreview(html) {
     const reviewGeneration=++frPreviewRenderGeneration;
     const restoreReview=()=>{
@@ -14860,12 +15040,21 @@ ${RLE_HOVER_CSS}
 
     // More robust than srcdoc alone: some environments occasionally fail to repaint srcdoc updates.
     // We primarily write into the iframe document (same-origin about:blank), and fall back to srcdoc.
-    try{
+    let rlePatched = false;
+    const rleSafeDoc = RLESecurity.document(docHtml);
+    try{ rlePatched = window.__rleNoPreviewPatch ? false : rlePvPatch(iframe, rleSafeDoc); }catch(_){ rlePatched = false; }
+    if(!rlePatched && window.__rleLazyScroll){ const lz = window.__rleLazyScroll; try{ window.__rle_previewScrollRestore = makePreviewScrollRestore(lz.snap || capturePreviewScroll()); }catch(_){} }
+    window.__rleLazyScroll = null;
+    if(rlePatched){
+      window.__rle_previewScrollRestore = null;
+      setTimeout(() => { try{ iframe.dispatchEvent(new Event('load')); }catch(_){} }, 0);
+    } else try{
       const doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
       if(doc){
         doc.open();
-        doc.write(RLESecurity.document(docHtml));
+        doc.write(rleSafeDoc);
         doc.close();
+        try{ rlePvTrack(iframe, true); }catch(_){ iframe.__rleP = null; }
       } else {
         // fallback
         iframe.srcdoc = RLESecurity.document(docHtml);
@@ -19050,7 +19239,7 @@ function refresh() {
         outEl.value = RLESecurity.exportHTML(liveHtml);
         renderFrRuleList();
       }
-      try{ const snap = arguments[1]?.previewScrollSnapshot || capturePreviewScroll(); window.__rle_previewScrollRestore = makePreviewScrollRestore(snap); }catch(_){ }
+      window.__rle_previewScrollRestore = null; window.__rleLazyScroll = { snap: arguments[1]?.previewScrollSnapshot || null };
       renderPreview(frLiveBase !== null ? liveHtml : decorateHtmlWithUserStyles(liveHtml, true, false, customStyleState, customSheetState, getRoll20CssMode()));
       markStatisticsDirty(liveHtml);
       updateDetectedImages();
@@ -19104,8 +19293,7 @@ function refresh() {
 
     // Keep preview scroll position across re-renders (when "프리뷰 따라가기" is ON, we also avoid forced scroll).
     try{
-      const snap = arguments[1]?.previewScrollSnapshot || capturePreviewScroll();
-      window.__rle_previewScrollRestore = makePreviewScrollRestore(snap);
+      window.__rle_previewScrollRestore = null; window.__rleLazyScroll = { snap: arguments[1]?.previewScrollSnapshot || null };
     }catch(_){}
 
     renderPreview(out || "<div style='padding:12px;color:#666;font-family:sans-serif;'>미리보기 없음 (입력/옵션을 확인해줘)</div>");
@@ -28864,7 +29052,7 @@ function rleExportBodyByBlocks(body){
   try{
     if(rleBlockExportMemo.size>40000)rleBlockExportMemo.clear();
     const parts=[];let holder=null;
-    const flush=()=>{if(holder){const h=holder.innerHTML;if(h)parts.push(RLESecurity.exportHTML(h));holder=null;}};
+    const flush=()=>{if(holder){const h=holder.innerHTML;if(h){let sf=rleBlockExportMemo.get(h);if(sf===undefined){sf=RLESecurity.exportHTML(h);rleBlockExportMemo.set(h,sf);}parts.push(sf);}holder=null;}};
     const walk=nodes=>{
       for(const n of nodes){
         if(n.nodeType===1&&n.classList.contains("message")){
@@ -28897,7 +29085,7 @@ function rleWarmBlockExportMemo(){
     collect(clone.children);
     let i=0;const later=window.requestIdleCallback||(f=>setTimeout(f,16));
     const step=()=>{
-      if(gen!==rleWarmGen||rleCurrentMode()!=="block")return;
+      if(gen!==rleWarmGen||!window.__rleBlockEditIsOn?.())return;
       const until=performance.now()+12;
       while(i<list.length&&performance.now()<until){const raw=list[i++].outerHTML;if(!rleBlockExportMemo.has(raw))rleBlockExportMemo.set(raw,RLESecurity.exportHTML(raw));}
       if(i<list.length)later(step);
@@ -29152,7 +29340,7 @@ function rleV10Init(){
   rleCompactToolbar();
   document.addEventListener("keydown",rleGlobalKeys,true);
   window.addEventListener("rle:mode-change",rleSyncModeUI);
-  window.addEventListener("rle:mode-change",()=>{if(rleCurrentMode()==="block")rleWarmBlockExportMemo();});
+  window.addEventListener("rle:mode-change",()=>{if(window.__rleBlockEditIsOn?.())rleWarmBlockExportMemo();});
   const frame=$("preview");
   frame?.addEventListener("load",()=>{rleBindPreviewShortcuts();rleSyncModeUI();});
   rleBindPreviewShortcuts();
@@ -30759,7 +30947,7 @@ rleV10Init();
     sheetModal:{minWidth:560,minHeight:380},
     presetModal:{minWidth:620,minHeight:420},
     statsModal:{minWidth:420,minHeight:320},
-    frModal:{minWidth:420,minHeight:440},
+    frModal:{minWidth:340,minHeight:400},
     excerptModal:{minWidth:620,minHeight:460},
     editModal:{minWidth:420,minHeight:320},
     linkModal:{minWidth:380,minHeight:300}
@@ -31855,10 +32043,11 @@ function doResetAllDefaults(){
     const pending=pendingSpeakerHydration;pendingSpeakerHydration=null;
     if(!pending?.length)return;
     const seen=new Set();
+    const now=getMessages(),pos=new Map(now.map((m,i)=>[m,i]));
     for(const {el,speaker} of pending){
       if(seen.has(el) || !el.isConnected || directSpeaker(el))continue;
       seen.add(el);
-      const now=getMessages(),index=now.indexOf(el);
+      const index=pos.has(el)?pos.get(el):-1;
       if(index<0)continue;
       if(effectiveSpeaker(now,index)?.name!==speaker.name)injectSpeaker(el,speaker);
     }
@@ -33224,7 +33413,13 @@ html.rleBlockEditMode .rleMsgTop:hover>.rle-block-handle,html.rleBlockEditMode .
     if(analysis)refreshUI({...analysis,html:output.value||""});
   };
   window.__rleApplyChatterFilterToPreview = applyToPreviewDocument;
-  window.__rleChatterToolsRefresh = refreshUI;
+  let rleChatterStale = false;
+  window.__rleChatterToolsRefresh = (...a) => {
+    const m = $("chatterModal");
+    if(!hideEnabled && m && m.style.display === "none"){ rleChatterStale = true; return; }
+    rleChatterStale = false; return refreshUI(...a);
+  };
+  try{ const m = $("chatterModal"); if(m) new MutationObserver(() => { if(rleChatterStale && m.style.display !== "none"){ rleChatterStale = false; refreshUI(); } }).observe(m, {attributes:true, attributeFilter:["style"]}); }catch(_){}
   window.__rleChatterToolsSnapshot = () => ({speakers:Array.from(selectedSpeakers), hideEnabled});
   window.__rleChatterToolsRestore = snapshot => {
     selectedSpeakers = new Set(Array.isArray(snapshot?.speakers) ? snapshot.speakers.map(normalizeSpeaker).filter(Boolean) : []);
@@ -33237,7 +33432,7 @@ html.rleBlockEditMode .rleMsgTop:hover>.rle-block-handle,html.rleBlockEditMode .
     applyToPreviews();
   };
 
-  preview?.addEventListener("load", () => setTimeout(() => applyToPreviewDocument(preview.contentDocument), 0));
+  preview?.addEventListener("load", () => setTimeout(() => { const d = preview.contentDocument; if(!hideEnabled && !d?.querySelector?.(".rle-chatter-hidden,.rle-chatter-continuation")){ ensurePreviewStyle(d); return; } applyToPreviewDocument(d); }, 0));
   previewLeft?.addEventListener("load", () => setTimeout(() => applyToPreviewDocument(previewLeft.contentDocument), 0));
   applyToPreviews();
 })();
@@ -34697,6 +34892,14 @@ ${toc.map((t, i) => `<navPoint id="np${i + 1}" playOrder="${i + 1}"><navLabel><t
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
   setTimeout(init, 1200);
+})();
+
+// 12-17 찾기·바꾸기 버튼 글자 짧게(자세한 설명은 마우스 올리면 나오는 title에 그대로)
+(function(){
+  const L = { btnFrFindPrev: "← 이전", btnFrFindNext: "다음 →" };
+  function run(){ for(const id in L){ const b = document.getElementById(id); if(b && !b.dataset.rleShort){ b.dataset.rleShort = "1"; b.textContent = L[id]; } } }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+  setTimeout(run, 1200);
 })();
 </script>
 </body>
